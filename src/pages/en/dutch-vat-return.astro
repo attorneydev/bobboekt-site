@@ -2,7 +2,9 @@
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
+import BobMark from '~/components/ui/BobMark.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
 
 const metadata = {
   title: 'Dutch quarterly VAT return (btw-aangifte) made clear | bob',
@@ -143,8 +145,8 @@ const faqSchema = {
         Your Dutch quarterly VAT return, ready before the deadline.
       </h1>
       <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
-        Upload invoices as you go. <span class="font-brand">bob</span> assigns every line to the right Dutch quarterly VAT
-        return (btw-aangifte) box from 1a to 5g and prepares the rounded totals for Mijn Belastingdienst.
+        Upload invoices as you go.{' '}<BobMark />{' '}assigns every line to the right Dutch quarterly VAT return
+        (btw-aangifte) box from 1a to 5g and prepares the rounded totals for Mijn Belastingdienst.
       </p>
       <div class="mt-7 sm:mt-8">
         <a
@@ -165,8 +167,8 @@ const faqSchema = {
           Exact Mijn Belastingdienst box layout
         </h2>
         <p class="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-muted text-pretty">
-          No generic summaries you have to translate yourself. <span class="font-brand">bob</span> follows the official Dutch
-          tax office rounding rules for every sole proprietorship (eenmanszaak).
+          No generic summaries you have to translate yourself.{' '}<BobMark />{' '}follows the official Dutch tax office
+          rounding rules for every sole proprietorship (eenmanszaak).
         </p>
       </div>
 
@@ -202,7 +204,7 @@ const faqSchema = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
       <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
         <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
-          Where freelancers usually trip up, and how <span class="font-brand">bob</span> prevents it
+          Where freelancers usually trip up, and how{' '}<BobMark />{' '}prevents it
         </h2>
       </div>
 
@@ -215,7 +217,7 @@ const faqSchema = {
                 <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
               </div>
               <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
-                {parts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                {parts.map((part) => (part === 'bob' ? <BobMark /> : part))}
               </p>
             </div>
           ))
@@ -227,7 +229,7 @@ const faqSchema = {
           href="/en/moneybird-alternative"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
         >
-          <span>Compare <span class="font-brand">bob</span> with Moneybird</span>
+          <span>Compare{' '}<BobMark />{' '}with Moneybird</span>
           <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
         </a>
       </div>
@@ -239,7 +241,7 @@ const faqSchema = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
       <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
         <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
-          Questions about Dutch VAT returns with <span class="font-brand">bob</span>
+          Questions about Dutch VAT returns with{' '}<BobMark />
         </h2>
       </div>
 
@@ -249,7 +251,7 @@ const faqSchema = {
             <details class="group" name="faq-vat-en">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
                 <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
-                  {item.questionParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.questionParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </h3>
                 <Icon
                   name="tabler:chevron-down"
@@ -258,7 +260,7 @@ const faqSchema = {
               </summary>
               <div class="pb-5 pr-8">
                 <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
-                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.answerParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </p>
               </div>
             </details>
@@ -273,7 +275,7 @@ const faqSchema = {
     id="waitlist"
     lang="en"
     title="Ready to finish next quarter's VAT faster?"
-    subtitle="Join the bob waitlist and get early access to the beta for Dutch freelancers."
+    subtitle={`Join the ${BOB_MARK_HTML} waitlist and get early access to the beta for Dutch freelancers.`}
     buttonLabel="Join the waitlist"
   />
 </Layout>

@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import bobMascotLight from '~/assets/images/bob-mascot-light.png';
+import bobMascotDark from '~/assets/images/bob-mascot-dark.png';
+
+export interface Props {
+  possessive?: boolean;
+  suffix?: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { possessive = false, suffix, class: className = '', eager = false } = Astro.props;
+const resolvedSuffix = suffix ?? (possessive ? '’s' : '');
+const loading = eager ? 'eager' : 'lazy';
+const decoding = eager ? 'sync' : 'async';
+---
+
+<span class:list={['not-prose whitespace-nowrap', className]}
+  ><span class="inline-flex items-baseline gap-[0.22em]"
+    ><span
+      class="inline-flex h-[1.02em] w-[1.02em] shrink-0 translate-y-[0.12em] items-center justify-center rounded-full bg-neutral-950 p-[0.13em] dark:bg-neutral-200"
+      aria-hidden="true"
+      ><Image
+        src={bobMascotDark}
+        alt=""
+        width={64}
+        height={64}
+        loading={loading}
+        decoding={decoding}
+        class="m-0 block h-full w-full rounded-none object-contain shadow-none dark:hidden"
+      /><Image
+        src={bobMascotLight}
+        alt=""
+        width={64}
+        height={64}
+        loading={loading}
+        decoding={decoding}
+        class="m-0 hidden h-full w-full rounded-none object-contain shadow-none dark:block"
+      /></span
+    ><span class="font-brand">bob</span></span
+  >{resolvedSuffix}</span
+>

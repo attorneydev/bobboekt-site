@@ -2,6 +2,7 @@
 import { Icon } from 'astro-icon/components';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
 
 export interface Props {
   id?: string;
@@ -25,10 +26,10 @@ const {
 const copy =
   lang === 'en'
     ? {
-        headlineTitle: 'What other tools miss, and <span class="font-brand">bob</span> handles',
+        headlineTitle: `What other tools miss, and ${BOB_MARK_HTML} handles`,
         headlineSubtitle: 'Pick what you use today and see where the real difference is.',
         tablistLabel: 'Compare bob with alternatives',
-        bobLabel: '<span class="font-brand">bob</span>',
+        bobLabel: BOB_MARK_HTML,
         footnote: 'Honest about v1: bank feed syncing and direct Digipoort filing come after v1.',
         comparisons: [
           {
@@ -44,7 +45,7 @@ const copy =
               {
                 topic: 'Booking proposals',
                 other: 'Clicking through ledgers, categories, and VAT codes manually for every single invoice.',
-                bob: '<span class="font-brand">bob</span> reads the PDF, finds the contact in your own ledger, and prepares a complete booking proposal.',
+                bob: `${BOB_MARK_HTML} reads the PDF, finds the contact in your own ledger, and prepares a complete booking proposal.`,
               },
               {
                 topic: 'Fixed assets & KIA',
@@ -76,7 +77,7 @@ const copy =
               {
                 topic: 'Recording receipts & invoices',
                 other: 'Renaming files, dragging them into folders, and retyping amounts line by line.',
-                bob: 'Upload a PDF or photo: <span class="font-brand">bob</span> parses it, links contacts, and archives every file with SHA-256.',
+                bob: `Upload a PDF or photo: ${BOB_MARK_HTML} parses it, links contacts, and archives every file with SHA-256.`,
               },
               {
                 topic: 'EU reverse charge & FX',
@@ -136,10 +137,10 @@ const copy =
         ],
       }
     : {
-        headlineTitle: 'Wat andere pakketten niet doen, en <span class="font-brand">bob</span> wel',
+        headlineTitle: `Wat andere pakketten niet doen, en ${BOB_MARK_HTML} wel`,
         headlineSubtitle: 'Kies wat je nu gebruikt en zie direct waar het verschil zit.',
         tablistLabel: 'Vergelijk bob met alternatieven',
-        bobLabel: '<span class="font-brand">bob</span>',
+        bobLabel: BOB_MARK_HTML,
         footnote: 'Eerlijk over v1: bankkoppeling en directe Digipoort-indiening komen na v1.',
         comparisons: [
           {
@@ -155,7 +156,7 @@ const copy =
               {
                 topic: 'Boekingsvoorstellen',
                 other: 'Zelf grootboekrekeningen, categorieën en btw-codes aanklikken bij elke factuur.',
-                bob: '<span class="font-brand">bob</span> leest de PDF, zoekt je relatie op in je eigen administratie en zet een compleet boekingsvoorstel klaar.',
+                bob: `${BOB_MARK_HTML} leest de PDF, zoekt je relatie op in je eigen administratie en zet een compleet boekingsvoorstel klaar.`,
               },
               {
                 topic: 'Bedrijfsmiddelen & KIA',
@@ -187,7 +188,7 @@ const copy =
               {
                 topic: 'Bonnen & facturen inboeken',
                 other: 'Bestanden hernoemen, in mapjes slepen en bedragen stuk voor stuk overtypen.',
-                bob: 'Upload PDF of foto: <span class="font-brand">bob</span> leest, koppelt relaties en bewaart elk bestand met SHA-256.',
+                bob: `Upload PDF of foto: ${BOB_MARK_HTML} leest, koppelt relaties en bewaart elk bestand met SHA-256.`,
               },
               {
                 topic: 'EU verlegd & vreemde valuta',

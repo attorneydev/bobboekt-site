@@ -1,8 +1,7 @@
 ---
 // Font families are provided by Astro's native Fonts API (see `fonts` in
 // astro.config.ts and <Font /> in Layout.astro):
-// - `--font-brand`   → lowercase "bob" wordmark (Bricolage Grotesque)
-// - `--font-jakarta` → headings
+// - `--font-jakarta` → headings & lowercase "bob" wordmark
 // - `--font-inter`   → body / sans
 // - `--font-mono`    → amounts, VAT rubrics & agent tool calls
 // Monochrome matte black & light gray palette (no pure white).
@@ -10,7 +9,7 @@
 
 <style is:inline>
   :root {
-    --aw-font-brand: var(--font-brand);
+    --aw-font-brand: var(--font-jakarta);
     --aw-font-sans: var(--font-inter);
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-jakarta);
@@ -36,7 +35,7 @@
   }
 
   .dark {
-    --aw-font-brand: var(--font-brand);
+    --aw-font-brand: var(--font-jakarta);
     --aw-font-sans: var(--font-inter);
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-jakarta);
@@ -61,8 +60,8 @@
 
   .font-brand {
     font-family: var(--aw-font-brand), var(--aw-font-heading), sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.04em;
+    font-weight: 800;
+    letter-spacing: -0.03em;
     text-transform: lowercase;
   }
 

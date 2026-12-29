@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import BobMascot from '~/components/ui/BobMascot.astro';
+import BobMark from '~/components/ui/BobMark.astro';
 import AgenticShowcase from '~/components/widgets/AgenticShowcase.astro';
 import CompetitorDiff from '~/components/widgets/CompetitorDiff.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
@@ -164,15 +164,16 @@ const structuredData = [
       <h1
         class="mx-auto max-w-4xl font-heading text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
       >
-        <BobMascot size={48} framed eager alt="bob mascot" class="align-[-0.18em] mr-2 sm:mr-3" />Meet{' '}<span
-          class="font-brand">bob</span
-        >.{' '}<span class="text-neutral-600 dark:text-neutral-400">Your agentic AI bookkeeper.</span>
+        Meet{' '}<BobMark eager />.{' '}<span class="text-neutral-600 dark:text-neutral-400"
+          >Your agentic AI bookkeeper.</span
+        >
       </h1>
 
       <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
-        Upload a receipt, check your Dutch quarterly VAT return (btw-aangifte), or draft an invoice.{' '}<span
-          class="font-brand">bob</span
-        > reads your records, prepares every booking, and reminds you before deadlines. You just confirm.
+        Upload a receipt, check your Dutch quarterly VAT return (btw-aangifte), or draft an invoice.{' '}<BobMark />{
+          ' '
+        }
+        reads your records, prepares every booking, and reminds you before deadlines. You just confirm.
       </p>
 
       <div class="mt-7 sm:mt-8">
@@ -255,7 +256,7 @@ const structuredData = [
             <details class="group" name="faq-home-en">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
                 <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
-                  {item.questionParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.questionParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </h3>
                 <Icon
                   name="tabler:chevron-down"
@@ -264,7 +265,7 @@ const structuredData = [
               </summary>
               <div class="pb-5 pr-8">
                 <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
-                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.answerParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </p>
               </div>
             </details>

@@ -2,7 +2,9 @@
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
+import BobMark from '~/components/ui/BobMark.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
 
 const metadata = {
   title: 'Moneybird alternative for Dutch freelancers (eenmanszaak) | bob',
@@ -226,7 +228,7 @@ const faqSchema = {
       </h1>
       <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
         Move over easily with your Moneybird export and keep your contacts, invoices, and Dutch VAT codes tidy. Instead
-        of clicking through dozens of settings, <span class="font-brand">bob</span> prepares every booking and you just confirm.
+        of clicking through dozens of settings,{' '}<BobMark />{' '}prepares every booking and you just confirm.
       </p>
       <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
         <a
@@ -250,11 +252,10 @@ const faqSchema = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
       <div class="mx-auto max-w-2xl text-center mb-10">
         <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
-          <span class="font-brand">bob</span> vs. traditional bookkeeping
+          <BobMark />{' '}vs. traditional bookkeeping
         </h2>
         <p class="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-muted text-pretty">
-          An honest look at where <span class="font-brand">bob</span> saves time today, and what is intentionally saved for
-          after v1.
+          An honest look at where{' '}<BobMark />{' '}saves time today, and what is intentionally saved for after v1.
         </p>
       </div>
 
@@ -266,7 +267,7 @@ const faqSchema = {
                 Capability
               </th>
               <th scope="col" class="w-1/5 bg-[#e2e2e2]/80 px-4 py-4 text-center align-bottom dark:bg-neutral-900/90">
-                <span class="block font-brand text-xl font-bold text-heading">bob</span>
+                <span class="block"><BobMark class="text-xl font-bold text-heading" /></span>
                 <span class="block text-xs font-normal text-muted">Agentic (v1 beta)</span>
               </th>
               <th scope="col" class="w-1/5 px-4 py-4 text-center align-bottom">
@@ -353,7 +354,7 @@ const faqSchema = {
                 <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
               </div>
               <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
-                {parts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                {parts.map((part) => (part === 'bob' ? <BobMark /> : part))}
               </p>
             </div>
           ))
@@ -387,7 +388,7 @@ const faqSchema = {
             <details class="group" name="faq-moneybird-en">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
                 <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
-                  {item.questionParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.questionParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </h3>
                 <Icon
                   name="tabler:chevron-down"
@@ -396,7 +397,7 @@ const faqSchema = {
               </summary>
               <div class="pb-5 pr-8">
                 <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
-                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.answerParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </p>
               </div>
             </details>
@@ -411,7 +412,7 @@ const faqSchema = {
     id="waitlist"
     lang="en"
     title="Ready for a calmer alternative?"
-    subtitle="Leave your email for early access to bob. Feel free to select that you currently use Moneybird."
+    subtitle={`Leave your email for early access to ${BOB_MARK_HTML}. Feel free to select that you currently use Moneybird.`}
     buttonLabel="Join the waitlist"
   />
 </Layout>

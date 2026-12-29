@@ -2,7 +2,9 @@
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
+import BobMark from '~/components/ui/BobMark.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
 
 const metadata = {
   title: 'Btw-aangifte eenmanszaak zonder uitzoekwerk (rubrieken 1a–5g) | bob',
@@ -134,8 +136,8 @@ const faqSchema = {
         Je kwartaal-btw al klaar voordat het kwartaal voorbij is.
       </h1>
       <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
-        Upload je facturen gedurende het kwartaal. <span class="font-brand">bob</span> deelt elke regel in bij de juiste Belastingdienst-rubriek
-        (1a t/m 5g) en zet de afgeronde cijfers direct voor je klaar.
+        Upload je facturen gedurende het kwartaal.{' '}<BobMark />{' '}deelt elke regel in bij de juiste
+        Belastingdienst-rubriek (1a t/m 5g) en zet de afgeronde cijfers direct voor je klaar.
       </p>
       <div class="mt-7 sm:mt-8">
         <a
@@ -156,7 +158,7 @@ const faqSchema = {
           Precies de indeling van Mijn Belastingdienst
         </h2>
         <p class="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-muted text-pretty">
-          Geen losse rapporten die je nog moet omrekenen. <span class="font-brand">bob</span> rekent met de officiële afrondingsregels
+          Geen losse rapporten die je nog moet omrekenen.{' '}<BobMark />{' '}rekent met de officiële afrondingsregels
           van de Belastingdienst.
         </p>
       </div>
@@ -193,7 +195,7 @@ const faqSchema = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
       <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
         <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
-          Waar het bij zzp’ers meestal misgaat, en hoe <span class="font-brand">bob</span> het voorkomt
+          Waar het bij zzp’ers meestal misgaat, en hoe{' '}<BobMark />{' '}het voorkomt
         </h2>
       </div>
 
@@ -206,7 +208,7 @@ const faqSchema = {
                 <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
               </div>
               <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
-                {parts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                {parts.map((part) => (part === 'bob' ? <BobMark /> : part))}
               </p>
             </div>
           ))
@@ -218,7 +220,7 @@ const faqSchema = {
           href="/moneybird-alternatief"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
         >
-          <span>Vergelijk <span class="font-brand">bob</span> met Moneybird</span>
+          <span>Vergelijk{' '}<BobMark />{' '}met Moneybird</span>
           <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
         </a>
       </div>
@@ -230,7 +232,7 @@ const faqSchema = {
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
       <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
         <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
-          Vragen over btw-aangifte met <span class="font-brand">bob</span>
+          Vragen over btw-aangifte met{' '}<BobMark />
         </h2>
       </div>
 
@@ -240,7 +242,7 @@ const faqSchema = {
             <details class="group" name="faq-btw-nl">
               <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
                 <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
-                  {item.questionParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.questionParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </h3>
                 <Icon
                   name="tabler:chevron-down"
@@ -249,7 +251,7 @@ const faqSchema = {
               </summary>
               <div class="pb-5 pr-8">
                 <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
-                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                  {item.answerParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
                 </p>
               </div>
             </details>
@@ -264,7 +266,7 @@ const faqSchema = {
     id="wachtlijst"
     lang="nl"
     title="Volgend kwartaal sneller klaar met je btw?"
-    subtitle="Meld je aan voor de wachtlijst van bob en test als eerste mee."
+    subtitle={`Meld je aan voor de wachtlijst van ${BOB_MARK_HTML} en test als eerste mee.`}
     buttonLabel="Zet mij op de wachtlijst"
   />
 </Layout>

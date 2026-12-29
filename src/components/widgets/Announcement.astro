@@ -1,4 +1,6 @@
 ---
+import { BOB_MARK_ON_DARK_HTML } from '~/utils/bobMark';
+
 export interface Props {
   badge?: string;
   text?: string;
@@ -12,12 +14,12 @@ const defaults =
   lang === 'en'
     ? {
         badge: 'EARLY ACCESS',
-        text: '<span class="font-brand">bob</span> is in development for Dutch sole proprietors (eenmanszaken). Join the waitlist →',
+        text: `${BOB_MARK_ON_DARK_HTML} is in development for Dutch sole proprietors (eenmanszaken). Join the waitlist →`,
         href: '/en#waitlist',
       }
     : {
         badge: 'VROEGE TOEGANG',
-        text: '<span class="font-brand">bob</span> is in ontwikkeling voor Nederlandse eenmanszaken. Meld je aan voor de wachtlijst →',
+        text: `${BOB_MARK_ON_DARK_HTML} is in ontwikkeling voor Nederlandse eenmanszaken. Meld je aan voor de wachtlijst →`,
         href: '/#wachtlijst',
       };
 

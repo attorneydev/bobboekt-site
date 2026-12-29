@@ -1,4 +1,6 @@
 ---
+import { BOB_MARK_HTML } from '~/utils/bobMark';
+
 export interface Props {
   compact?: boolean;
   buttonLabel?: string;
@@ -22,7 +24,7 @@ const copy =
         optional: '(optional)',
         emailLabel: 'Email address',
         placeholder: 'you@yourbusiness.nl',
-        disclaimerPrefix: 'One email as soon as <span class="font-brand">bob</span> opens. No spam.',
+        disclaimerPrefix: `One email as soon as ${BOB_MARK_HTML} opens. No spam.`,
         privacyLabel: 'Privacy policy',
         privacyHref: '/en/privacy',
         msgInvalidEmail: 'Please enter a valid email address.',
@@ -47,7 +49,7 @@ const copy =
         optional: '(optioneel)',
         emailLabel: 'E-mailadres',
         placeholder: 'naam@jouwbedrijf.nl',
-        disclaimerPrefix: 'Alleen een bericht zodra <span class="font-brand">bob</span> opent. Geen spam.',
+        disclaimerPrefix: `Alleen een bericht zodra ${BOB_MARK_HTML} opent. Geen spam.`,
         privacyLabel: 'Privacyverklaring',
         privacyHref: '/privacy',
         msgInvalidEmail: 'Vul een geldig e-mailadres in.',

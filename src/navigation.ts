@@ -1,4 +1,5 @@
 import { getPermalink, trimSlash } from './utils/permalinks';
+import { BOB_MARK_HTML } from './utils/bobMark';
 
 export type SiteLang = 'nl' | 'en';
 
@@ -30,7 +31,7 @@ export function getHeaderData(lang: SiteLang) {
     return {
       links: [
         {
-          text: 'How <span class="font-brand">bob</span> works',
+          text: `How ${BOB_MARK_HTML} works`,
           href: getPermalink('/en#how-it-works'),
         },
         {
@@ -59,7 +60,7 @@ export function getHeaderData(lang: SiteLang) {
   return {
     links: [
       {
-        text: 'Hoe <span class="font-brand">bob</span> werkt',
+        text: `Hoe ${BOB_MARK_HTML} werkt`,
         href: getPermalink('/#hoe-het-werkt'),
       },
       {
@@ -94,7 +95,7 @@ export function getFooterData(lang: SiteLang) {
         {
           title: 'Product',
           links: [
-            { text: 'How <span class="font-brand">bob</span> works', href: getPermalink('/en#how-it-works') },
+            { text: `How ${BOB_MARK_HTML} works`, href: getPermalink('/en#how-it-works') },
             { text: 'Comparison', href: getPermalink('/en#comparison') },
             { text: 'FAQ', href: getPermalink('/en#faq') },
             { text: 'Early access', href: getPermalink('/en#waitlist') },
@@ -121,7 +122,7 @@ export function getFooterData(lang: SiteLang) {
       ],
       socialLinks: [],
       footNote: `
-        © ${year} <span class="font-brand">bob</span> · Agentic AI bookkeeping for Dutch sole proprietors (eenmanszaken). <span class="font-brand">bob</span> is bookkeeping software, not a chartered accountant (RA/AA).
+        © ${year} ${BOB_MARK_HTML} · Agentic AI bookkeeping for Dutch sole proprietors (eenmanszaken). ${BOB_MARK_HTML} is bookkeeping software, not a chartered accountant (RA/AA).
       `,
     };
   }
@@ -131,7 +132,7 @@ export function getFooterData(lang: SiteLang) {
       {
         title: 'Product',
         links: [
-          { text: 'Hoe <span class="font-brand">bob</span> werkt', href: getPermalink('/#hoe-het-werkt') },
+          { text: `Hoe ${BOB_MARK_HTML} werkt`, href: getPermalink('/#hoe-het-werkt') },
           { text: 'Vergelijking', href: getPermalink('/#vergelijking') },
           { text: 'FAQ', href: getPermalink('/#faq') },
           { text: 'Vroege toegang', href: getPermalink('/#wachtlijst') },
@@ -158,7 +159,7 @@ export function getFooterData(lang: SiteLang) {
     ],
     socialLinks: [],
     footNote: `
-      © ${year} <span class="font-brand">bob</span> · Agentic AI-boekhouder voor Nederlandse eenmanszaken. <span class="font-brand">bob</span> is een boekhoudprogramma, geen accountant (RA/AA).
+      © ${year} ${BOB_MARK_HTML} · Agentic AI-boekhouder voor Nederlandse eenmanszaken. ${BOB_MARK_HTML} is een boekhoudprogramma, geen accountant (RA/AA).
     `,
   };
 }

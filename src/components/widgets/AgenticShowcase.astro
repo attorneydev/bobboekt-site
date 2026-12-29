@@ -1,8 +1,10 @@
 ---
 import { Icon } from 'astro-icon/components';
 import BobMascot from '~/components/ui/BobMascot.astro';
+import BobMark from '~/components/ui/BobMark.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
 
 export interface Props {
   id?: string;
@@ -26,7 +28,7 @@ const {
 const copy =
   lang === 'en'
     ? {
-        headlineTitle: 'How <span class="font-brand">bob</span>’s AI agent handles your books',
+        headlineTitle: `How <span class="whitespace-nowrap">${BOB_MARK_HTML}’s</span> AI agent handles your books`,
         headlineSubtitle:
           'Four short screens: from a loose invoice PDF to a balanced quarterly Dutch VAT return. Click through the tabs and try it.',
         tablistLabel: 'bob interactive workflow',
@@ -199,7 +201,7 @@ const copy =
         },
       }
     : {
-        headlineTitle: 'Zo werkt <span class="font-brand">bob</span>’s AI-agent met jouw administratie',
+        headlineTitle: `Zo werkt <span class="whitespace-nowrap">${BOB_MARK_HTML}’s</span> AI-agent met jouw administratie`,
         headlineSubtitle:
           'Vier korte schermen: van losse bon tot sluitende kwartaal-btw. Klik door de tabbladen en test het direct.',
         tablistLabel: 'bob interactieve workflow',
@@ -495,7 +497,7 @@ const normalScenario = copy.btw.scenarios.normaal;
               >
                 <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-heading">
                   <Icon name="tabler:terminal-2" class="h-4 w-4 shrink-0 text-muted" />
-                  <span><span class="font-brand text-sm">bob</span>-agent · {copy.tab1.traceTitle}</span>
+                  <span><BobMark class="text-sm" />-agent · {copy.tab1.traceTitle}</span>
                 </span>
                 <span class="font-mono text-xs text-muted">{copy.tab1.traceCount}</span>
               </div>
@@ -1013,7 +1015,7 @@ const normalScenario = copy.btw.scenarios.normaal;
                     <div class="min-w-0">
                       <div class="font-semibold text-heading">{check.title}</div>
                       <div class="text-xs text-muted text-pretty">
-                        <Fragment set:html={check.detail.replace(/\bbob\b/g, '<span class="font-brand">bob</span>')} />
+                        <Fragment set:html={check.detail.replace(/\bbob\b/g, BOB_MARK_HTML)} />
                       </div>
                     </div>
                   </li>

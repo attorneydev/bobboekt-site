@@ -2,6 +2,7 @@
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
 import WaitlistForm from '~/components/ui/WaitlistForm.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
 
 export interface Props {
   id?: string;
@@ -20,15 +21,13 @@ const defaults =
     ? {
         id: 'waitlist',
         title: 'Done with manual bookkeeping?',
-        subtitle:
-          '<span class="font-brand">bob</span> is in development for Dutch sole proprietors (eenmanszaken). Leave your email for early access.',
+        subtitle: `${BOB_MARK_HTML} is in development for Dutch sole proprietors (eenmanszaken). Leave your email for early access.`,
         buttonLabel: 'Join the waitlist',
       }
     : {
         id: 'wachtlijst',
         title: 'Klaar met handmatig inboeken?',
-        subtitle:
-          '<span class="font-brand">bob</span> is in ontwikkeling voor Nederlandse eenmanszaken. Laat je e-mailadres achter en krijg als eerste toegang.',
+        subtitle: `${BOB_MARK_HTML} is in ontwikkeling voor Nederlandse eenmanszaken. Laat je e-mailadres achter en krijg als eerste toegang.`,
         buttonLabel: 'Zet mij op de wachtlijst',
       };
 
