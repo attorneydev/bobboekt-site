@@ -10,9 +10,9 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: 'Bob boekt — Agentic boekhouding voor Nederlandse eenmanszaken'
-    template: '%s — Bob boekt'
-  description: 'Agentic boekhoudprogramma voor ZZP en eenmanszaak in Nederland. Upload je bon of factuur, Bob doet het boekingsvoorstel (incl. btw-rubrieken 1a–5g), jij controleert en bevestigt.'
+    default: 'Bob boekt | Agentic boekhouding voor Nederlandse eenmanszaken'
+    template: '%s | Bob boekt'
+  description: 'Agentic boekhoudprogramma voor zzp’ers en eenmanszaken in Nederland. Upload je bon of factuur, Bob doet het boekingsvoorstel (incl. btw-rubrieken 1a–5g), jij controleert en bevestigt.'
   robots:
     index: true
     follow: true

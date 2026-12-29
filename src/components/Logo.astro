@@ -1,15 +1,18 @@
 ---
+import { Image } from 'astro:assets';
 import { SITE } from 'astrowind:config';
+import bobMascot from '~/assets/images/bob-mascot.png';
 ---
 
 <span
   class="self-center inline-flex items-center gap-2.5 text-xl font-bold tracking-tight text-neutral-950 whitespace-nowrap dark:text-neutral-200"
 >
-  <span
-    class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-neutral-950 text-sm font-extrabold tracking-tighter text-neutral-100 dark:bg-neutral-200 dark:text-neutral-950"
-    aria-hidden="true"
-  >
-    B
-  </span>
+  <Image
+    src={bobMascot}
+    alt="Bob boekt"
+    width={36}
+    height={36}
+    class="h-9 w-9 object-contain dark:rounded-full dark:bg-neutral-200 dark:p-0.5"
+  />
   <span>{SITE?.name}</span>
 </span>

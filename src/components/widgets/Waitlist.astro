@@ -14,9 +14,9 @@ export interface Props {
 
 const {
   id = 'wachtlijst',
-  tagline = 'Vroege toegang',
+  tagline = '',
   title = 'Klaar met handmatig inboeken?',
-  subtitle = 'Bob boekt is momenteel in ontwikkeling voor Nederlandse eenmanszaken. Laat je e-mailadres achter en krijg als eerste toegang tot de bèta.',
+  subtitle = 'Bob is in ontwikkeling voor Nederlandse eenmanszaken. Laat je e-mailadres achter en krijg als eerste toegang.',
   buttonLabel = 'Zet mij op de wachtlijst',
   isDark = false,
 } = Astro.props;
@@ -24,16 +24,16 @@ const {
 
 <WidgetWrapper id={id} isDark={isDark} containerClass="max-w-4xl mx-auto">
   <div
-    class="rounded-2xl border border-neutral-300 bg-neutral-200/70 p-6 sm:p-10 md:p-12 dark:border-neutral-800 dark:bg-neutral-900/80"
+    class="rounded-3xl border border-neutral-300 bg-[#e2e2e2] p-6 sm:p-10 md:p-12 dark:border-neutral-800 dark:bg-neutral-900/90"
   >
     <Headline
       tagline={tagline}
       title={title}
       subtitle={subtitle}
       classes={{
-        container: 'mb-8 md:mb-8 max-w-2xl',
-        title: 'text-3xl md:text-4xl',
-        subtitle: 'text-lg',
+        container: 'mb-7 sm:mb-8 max-w-xl',
+        title: 'text-2xl sm:text-3xl md:text-4xl tracking-tight',
+        subtitle: 'text-base sm:text-lg',
       }}
     />
     <WaitlistForm buttonLabel={buttonLabel} showToolSelector={true} />

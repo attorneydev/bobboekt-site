@@ -34,15 +34,14 @@ const tools = [
   {
     showToolSelector && (
       <fieldset class="mb-5 text-left">
-        <legend class="block text-xs font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400 mb-2.5">
-          Wat gebruik je nu voor je boekhouding?{' '}
-          <span class="font-normal normal-case tracking-normal">(optioneel)</span>
+        <legend class="mb-2.5 block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 dark:text-neutral-400">
+          Wat gebruik je nu? <span class="font-normal normal-case tracking-normal">(optioneel)</span>
         </legend>
         <div class="flex flex-wrap gap-2">
           {tools.map((tool) => (
             <label class="cursor-pointer">
               <input type="radio" name="current_tool" value={tool} class="peer sr-only" />
-              <span class="inline-block rounded-full border border-neutral-400/70 bg-neutral-200/70 px-3 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-700 peer-checked:border-neutral-950 peer-checked:bg-neutral-950 peer-checked:text-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-500 dark:peer-checked:border-neutral-200 dark:peer-checked:bg-neutral-200 dark:peer-checked:text-neutral-950">
+              <span class="inline-flex min-h-[36px] items-center rounded-full border border-neutral-400/70 bg-[#ececec] px-3.5 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-700 peer-checked:border-neutral-950 peer-checked:bg-[#0d0d0f] peer-checked:text-neutral-200 dark:border-neutral-700 dark:bg-[#0d0d0f] dark:text-neutral-300 dark:hover:border-neutral-500 dark:peer-checked:border-neutral-300 dark:peer-checked:bg-neutral-200 dark:peer-checked:text-[#0d0d0f]">
                 {tool}
               </span>
             </label>
@@ -52,7 +51,7 @@ const tools = [
     )
   }
 
-  <div class="flex flex-col sm:flex-row gap-3">
+  <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full">
     <label for={`${formId}-email`} class="sr-only">E-mailadres</label>
     <input
       id={`${formId}-email`}
@@ -61,12 +60,12 @@ const tools = [
       required
       autocomplete="email"
       placeholder="naam@jouwbedrijf.nl"
-      class="flex-1 rounded-full border border-neutral-400 bg-neutral-100/80 px-5 py-3.5 text-base text-neutral-950 placeholder:text-neutral-500 focus:border-neutral-950 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300 dark:focus:ring-neutral-300/20"
+      class="w-full min-w-0 flex-1 min-h-[48px] rounded-full border border-neutral-400 bg-[#e2e2e2] px-5 py-3 text-base text-[#0d0d0f] placeholder:text-neutral-600 transition focus:border-neutral-950 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300 dark:focus:ring-neutral-300/20"
     />
     <button
       type="submit"
       data-waitlist-submit
-      class="btn-primary shrink-0 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
+      class="btn-primary w-full sm:w-auto min-h-[48px] px-6 py-3 text-sm sm:text-base shrink-0 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
     >
       {buttonLabel}
     </button>
@@ -76,13 +75,15 @@ const tools = [
     data-waitlist-status
     role="status"
     aria-live="polite"
-    class="mt-3 min-h-[1.25rem] text-sm font-medium text-neutral-700 dark:text-neutral-300 text-center"
+    class="mt-3 min-h-[1.25rem] text-sm font-medium text-neutral-800 dark:text-neutral-300 text-center"
   >
   </p>
 
-  <p class="mt-1 text-xs text-neutral-600 dark:text-neutral-500 text-center">
-    Alleen een bericht zodra Bob opent voor vroege toegang. Geen spam.{' '}
-    <a href="/privacy" class="underline hover:text-neutral-950 dark:hover:text-neutral-200">Privacyverklaring</a>.
+  <p class="mt-1 text-xs text-neutral-600 dark:text-neutral-500 text-center leading-relaxed">
+    Alleen een bericht zodra Bob opent. Geen spam.{' '}
+    <a href="/privacy" class="underline underline-offset-2 hover:text-[#0d0d0f] dark:hover:text-neutral-200">
+      Privacyverklaring
+    </a>
   </p>
 </form>
 
@@ -140,7 +141,7 @@ const tools = [
 
           if (response.ok && data.ok) {
             statusEl.textContent = data.alreadyRegistered
-              ? 'Je stond al op de wachtlijst — we laten van ons horen zodra we live gaan.'
+              ? 'Je stond al op de wachtlijst. We laten van ons horen zodra we live gaan.'
               : 'Je staat op de wachtlijst! We mailen je zodra vroege toegang opengaat.';
             emailInput.value = '';
           } else {

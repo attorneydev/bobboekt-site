@@ -3,23 +3,19 @@ import { getPermalink } from './utils/permalinks';
 export const headerData = {
   links: [
     {
-      text: 'Hoe het werkt',
+      text: 'Hoe Bob werkt',
       href: getPermalink('/#hoe-het-werkt'),
     },
     {
-      text: 'Functies',
-      href: getPermalink('/#functies'),
+      text: 'Vergelijking',
+      href: getPermalink('/#vergelijking'),
     },
     {
-      text: 'Moneybird alternatief',
-      href: getPermalink('/moneybird-alternatief'),
-    },
-    {
-      text: 'BTW-aangifte',
+      text: 'Btw-aangifte',
       href: getPermalink('/btw-aangifte-eenmanszaak'),
     },
     {
-      text: 'Veelgestelde vragen',
+      text: 'FAQ',
       href: getPermalink('/#faq'),
     },
   ],
@@ -37,9 +33,9 @@ export const footerData = {
     {
       title: 'Product',
       links: [
-        { text: 'Hoe het werkt', href: getPermalink('/#hoe-het-werkt') },
-        { text: 'Functies', href: getPermalink('/#functies') },
-        { text: 'Veelgestelde vragen', href: getPermalink('/#faq') },
+        { text: 'Hoe Bob werkt', href: getPermalink('/#hoe-het-werkt') },
+        { text: 'Vergelijking', href: getPermalink('/#vergelijking') },
+        { text: 'FAQ', href: getPermalink('/#faq') },
         { text: 'Vroege toegang', href: getPermalink('/#wachtlijst') },
       ],
     },
@@ -47,7 +43,7 @@ export const footerData = {
       title: 'Voor eenmanszaken',
       links: [
         { text: 'Moneybird alternatief', href: getPermalink('/moneybird-alternatief') },
-        { text: 'BTW-aangifte eenmanszaak', href: getPermalink('/btw-aangifte-eenmanszaak') },
+        { text: 'Btw-aangifte eenmanszaak', href: getPermalink('/btw-aangifte-eenmanszaak') },
       ],
     },
     {
@@ -64,6 +60,6 @@ export const footerData = {
   ],
   socialLinks: [],
   footNote: `
-    © ${new Date().getFullYear()} Bob boekt · Agentic boekhouding voor Nederlandse eenmanszaken. Bob boekt is een boekhoudprogramma, geen accountant (RA/AA).
+    © ${new Date().getFullYear()} Bob boekt · Agentic AI-boekhouder voor Nederlandse eenmanszaken. Bob is een boekhoudprogramma, geen accountant (RA/AA).
   `,
 };

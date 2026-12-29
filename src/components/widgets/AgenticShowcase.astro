@@ -1,0 +1,912 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import bobMascot from '~/assets/images/bob-mascot.png';
+
+export interface Props {
+  id?: string;
+  isDark?: boolean;
+  bg?: string;
+  classes?: {
+    container?: string;
+    headline?: Record<string, string>;
+  };
+}
+
+const { id = 'hoe-het-werkt', isDark = false, bg = await Astro.slots.render('bg'), classes = {} } = Astro.props;
+
+const tabs = [
+  { key: 'bon', label: '1. Bon & AI-agent', icon: 'tabler:receipt' },
+  { key: 'data', label: '2. Praat met je data', icon: 'tabler:message-dots' },
+  { key: 'btw', label: '3. Btw & herinnering', icon: 'tabler:calculator' },
+  { key: 'regels', label: '4. Facturen & regels', icon: 'tabler:checklist' },
+];
+
+const agentTraceSteps = [
+  { step: '1. PDF gelezen', result: 'DE812871812' },
+  { step: '2. Relatie zoeken in administratie', result: 'bestaande relatie' },
+  { step: '3. Btw-regel', result: '4b EU verlegd (€ 3,13)' },
+  { step: '4. Bedrijfsmiddel-check', result: '< € 450 (kosten)' },
+];
+
+const invoiceChecks = [
+  {
+    title: 'Doorlopend nr. 2026-0042',
+    detail: 'BK006 · pas toegewezen bij definitief maken, nooit meer gewijzigd',
+  },
+  {
+    title: 'KvK & btw-id',
+    detail: 'Eigen onderneming én klantgegevens compleet gecontroleerd',
+  },
+  {
+    title: 'Btw verlegd / KOR-check',
+    detail: 'Tarief 21% NL klopt; bij EU B2B of KOR zet Bob de verplichte melding klaar',
+  },
+  {
+    title: 'PDF eenmalig vastgelegd + SHA-256',
+    detail: 'Opgemaakt via Typst en versleuteld bewaard, nooit opnieuw overschreven',
+  },
+  {
+    title: 'Niets ooit stilletjes verwijderd',
+    detail: 'BK002 · correcties gaan uitsluitend via creditnota of open periode',
+  },
+];
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Headline
+    title="Zo werkt Bob’s AI-agent met jouw administratie"
+    subtitle="Vier korte schermen: van losse bon tot sluitende kwartaal-btw. Klik door de tabbladen en test het direct."
+    classes={classes?.headline}
+  />
+
+  <div data-bob-showcase class="mx-auto max-w-6xl min-w-0">
+    <!-- Tab selector: clean monochrome pills, scrollable/wrappable with zero overflow at 375px -->
+    <div
+      role="tablist"
+      aria-label="Bob interactieve workflow"
+      class="mb-6 flex flex-wrap justify-start sm:justify-center gap-2"
+    >
+      {
+        tabs.map((tab, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`${id}-tab-${tab.key}`}
+            aria-controls={`${id}-panel-${tab.key}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-showcase-tab={tab.key}
+            class="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-[#e2e2e2] px-3.5 py-2 text-xs sm:text-sm font-semibold text-neutral-700 transition cursor-pointer hover:border-neutral-500 hover:text-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 aria-selected:border-neutral-950 aria-selected:bg-neutral-950 aria-selected:text-neutral-200 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-neutral-100 dark:focus-visible:ring-neutral-300 dark:aria-selected:border-neutral-200 dark:aria-selected:bg-neutral-200 dark:aria-selected:text-neutral-950"
+          >
+            <Icon name={tab.icon} class="h-4 w-4 shrink-0" />
+            <span class="whitespace-nowrap">{tab.label}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Single outer editorial stage container (ZERO nested cards inside) -->
+    <div
+      class="overflow-hidden rounded-2xl border border-neutral-300 bg-[#e2e2e2] p-4 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900/90"
+    >
+      <!-- Subtle chrome bar -->
+      <div
+        class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300 pb-3 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+          <span class="ml-1 truncate font-mono" data-showcase-path>bobboekt.nl / inkoop / bon-agent</span>
+        </div>
+        <span class="font-mono text-xs font-semibold text-neutral-800 dark:text-neutral-200">Interactieve demo</span>
+      </div>
+
+      <!-- TAB 1: Bon & AI-agent -->
+      <div
+        role="tabpanel"
+        id={`${id}-panel-bon`}
+        aria-labelledby={`${id}-tab-bon`}
+        data-showcase-panel="bon"
+        tabindex="0"
+        class="focus:outline-none"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-neutral-300 dark:divide-neutral-800"
+        >
+          <!-- (a) Uploaded PDF -->
+          <div class="lg:col-span-3 min-w-0 flex flex-col justify-between pb-5 lg:pb-0 lg:pr-5">
+            <div>
+              <div class="mb-3 flex items-center gap-1.5 font-mono text-xs font-semibold text-heading">
+                <Icon name="tabler:file-type-pdf" class="h-4 w-4 shrink-0" />
+                <span class="truncate">hetzner-apr-2026.pdf</span>
+              </div>
+
+              <div class="border-b border-neutral-300 pb-3 mb-3 dark:border-neutral-800">
+                <div class="font-heading text-sm font-bold text-heading">Hetzner Online GmbH</div>
+                <div class="text-xs text-muted">Gunzenhausen (DE) · EU B2B</div>
+                <div class="mt-1 font-mono text-xs text-neutral-600 dark:text-neutral-400">USt-IdNr: DE812871812</div>
+              </div>
+
+              <dl class="space-y-2 text-xs">
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Datum</dt>
+                  <dd class="font-mono tabular-nums text-heading">14-04-2026</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Omschrijving</dt>
+                  <dd class="text-right text-heading">CX32 Server</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Factuurbedrag</dt>
+                  <dd class="font-mono font-semibold tabular-nums text-heading">€ 14,90</dd>
+                </div>
+                <div class="flex justify-between gap-2">
+                  <dt class="text-muted">Btw op bon</dt>
+                  <dd class="font-mono tabular-nums text-muted">€ 0,00 (verlegd)</dd>
+                </div>
+              </dl>
+            </div>
+
+            <div
+              class="mt-5 pt-3 border-t border-neutral-300 text-xs text-muted dark:border-neutral-800 flex items-center gap-1.5"
+            >
+              <Icon name="tabler:upload" class="h-3.5 w-3.5 shrink-0" />
+              <span>Geüpload · 84 KB PDF</span>
+            </div>
+          </div>
+
+          <!-- (b) Live agent steps (flat monospaced tool trace, no nested cards) -->
+          <div class="lg:col-span-4 min-w-0 flex flex-col justify-between py-5 lg:py-0 lg:px-5">
+            <div>
+              <div
+                class="mb-3 flex items-center justify-between gap-2 border-b border-neutral-300 pb-2.5 dark:border-neutral-800"
+              >
+                <span class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-heading">
+                  <Icon name="tabler:terminal-2" class="h-4 w-4 shrink-0 text-muted" />
+                  bob-agent · stappenlog
+                </span>
+                <span class="font-mono text-xs text-muted">4 stappen</span>
+              </div>
+
+              <ol class="divide-y divide-neutral-300/80 font-mono text-xs dark:divide-neutral-800">
+                {
+                  agentTraceSteps.map((item) => (
+                    <li class="py-2.5 first:pt-1">
+                      <div class="text-muted">{item.step}</div>
+                      <div class="mt-0.5 text-heading font-semibold break-words">→ {item.result}</div>
+                    </li>
+                  ))
+                }
+              </ol>
+            </div>
+
+            <div class="mt-4 pt-3 border-t border-neutral-300 font-mono text-xs text-muted dark:border-neutral-800">
+              zonder dataretentie · alleen deze PDF
+            </div>
+          </div>
+
+          <!-- (c) Interactive booking proposal (flat hairline key-value rows) -->
+          <div class="lg:col-span-5 min-w-0 flex flex-col justify-between pt-5 lg:pt-0 lg:pl-5">
+            <!-- Pending proposal state -->
+            <div data-bon-state="pending">
+              <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <Image
+                    src={bobMascot}
+                    alt=""
+                    width={28}
+                    height={28}
+                    class="h-7 w-7 shrink-0 object-contain dark:rounded-full dark:bg-neutral-200 dark:p-0.5"
+                  />
+                  <span class="font-heading text-sm font-bold text-heading">Boekingsvoorstel</span>
+                </div>
+                <span
+                  class="rounded-full border border-neutral-400 px-2.5 py-0.5 text-xs font-semibold text-neutral-800 dark:border-neutral-700 dark:text-neutral-300"
+                >
+                  Wacht op akkoord
+                </span>
+              </div>
+
+              <dl class="divide-y divide-neutral-300/80 text-sm dark:divide-neutral-800">
+                <div class="flex items-center justify-between gap-3 py-2.5">
+                  <dt class="text-xs text-muted">Relatie</dt>
+                  <dd class="font-semibold text-heading text-right">Hetzner Online GmbH</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-2.5">
+                  <dt class="text-xs text-muted">Categorie</dt>
+                  <dd class="font-semibold text-heading text-right">Hosting &amp; software</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-2.5">
+                  <dt class="text-xs text-muted">Btw-rubriek</dt>
+                  <dd class="font-mono font-semibold text-heading text-right">4b / 5b (€ 3,13)</dd>
+                </div>
+                <div class="flex items-center justify-between gap-3 py-2.5">
+                  <dt class="text-xs text-muted">Periode &amp; type</dt>
+                  <dd class="font-mono font-semibold text-heading text-right">2026-Q2 · kosten</dd>
+                </div>
+              </dl>
+
+              <div
+                class="mt-4 pt-4 border-t border-neutral-300 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span class="text-xs text-muted">Niets wordt blind opgeslagen.</span>
+                <button
+                  type="button"
+                  data-bon-confirm
+                  class="inline-flex items-center justify-center gap-1.5 rounded-full bg-neutral-950 px-4 py-2 text-xs sm:text-sm font-semibold text-neutral-200 transition cursor-pointer hover:bg-neutral-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300 dark:focus-visible:ring-neutral-300"
+                >
+                  <Icon name="tabler:check" class="h-4 w-4" />
+                  Bevestigen &amp; boeken
+                </button>
+              </div>
+            </div>
+
+            <!-- Confirmed state -->
+            <div data-bon-state="booked" hidden>
+              <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 font-heading text-sm font-bold text-heading">
+                  <Icon name="tabler:circle-check" class="h-5 w-5 shrink-0" />
+                  Boeking vastgelegd
+                </span>
+                <span
+                  class="rounded-full bg-neutral-950 px-2.5 py-0.5 font-mono text-xs font-semibold text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+                >
+                  audit_log #418
+                </span>
+              </div>
+
+              <div class="border-l-2 border-neutral-950 pl-4 py-1 dark:border-neutral-200">
+                <div class="font-mono text-sm font-semibold text-heading">✓ Geboekt in 2026-Q2 · audit_log #418</div>
+                <dl class="mt-3 space-y-2 font-mono text-xs text-neutral-700 dark:text-neutral-300">
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-muted">Rubriek 4b / 5b</dt>
+                    <dd class="tabular-nums">€ 3,13 verwerkt</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-muted">Bedrag excl. btw</dt>
+                    <dd class="tabular-nums">€ 14,90 kosten</dd>
+                  </div>
+                  <div class="flex justify-between gap-2">
+                    <dt class="text-muted">Regelcheck</dt>
+                    <dd>BK003 · BK004 · BK009 OK</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <div
+                class="mt-5 pt-4 border-t border-neutral-300 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3"
+              >
+                <span class="text-xs text-muted">Direct meegenomen in je btw-stand.</span>
+                <button
+                  type="button"
+                  data-bon-reset
+                  class="inline-flex items-center gap-1.5 rounded-full border border-neutral-400 bg-transparent px-3.5 py-1.5 text-xs font-semibold text-heading transition cursor-pointer hover:border-neutral-700 hover:bg-neutral-300/60 dark:border-neutral-600 dark:hover:border-neutral-400 dark:hover:bg-neutral-800"
+                >
+                  <Icon name="tabler:rotate-2" class="h-3.5 w-3.5" />
+                  Opnieuw bekijken
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: Praat met je data -->
+      <div
+        role="tabpanel"
+        id={`${id}-panel-data`}
+        aria-labelledby={`${id}-tab-data`}
+        data-showcase-panel="data"
+        tabindex="0"
+        hidden
+        class="focus:outline-none"
+      >
+        <div class="mb-5 flex flex-col sm:flex-row sm:items-center gap-2">
+          <span class="text-xs font-semibold text-muted shrink-0">Kies een vraag:</span>
+          <div class="flex flex-wrap gap-2">
+            <button
+              type="button"
+              data-prompt-btn="macbook"
+              aria-pressed="true"
+              class="rounded-full border border-neutral-950 bg-neutral-950 px-3.5 py-1.5 text-xs font-semibold text-neutral-200 transition cursor-pointer dark:border-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              “MacBook €1.899 excl. btw gekocht”
+            </button>
+            <button
+              type="button"
+              data-prompt-btn="status"
+              aria-pressed="false"
+              class="rounded-full border border-neutral-400 bg-[#ececec] px-3.5 py-1.5 text-xs font-semibold text-neutral-800 transition cursor-pointer hover:border-neutral-700 dark:border-neutral-700 dark:bg-[#0d0d0f] dark:text-neutral-300 dark:hover:border-neutral-500"
+            >
+              “Openstaande facturen &amp; btw-stand?”
+            </button>
+          </div>
+        </div>
+
+        <!-- Prompt A: MacBook -->
+        <div data-prompt-panel="macbook" class="space-y-4">
+          <!-- User bubble -->
+          <div class="flex justify-end">
+            <div
+              class="max-w-lg rounded-2xl rounded-br-sm bg-neutral-950 px-4 py-2.5 text-sm font-medium text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              Ik heb vandaag een MacBook gekocht voor € 1.899 excl. btw. Hoe boek ik dat?
+            </div>
+          </div>
+
+          <!-- Agent tool calls -->
+          <div
+            class="border-y border-neutral-300 py-2.5 font-mono text-xs text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
+          >
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-muted">geraadpleegd:</span>
+              <span class="font-semibold text-heading">tax_parameters(2026)</span>
+              <span class="text-muted">→</span>
+              <span class="font-semibold text-heading">afschrijvingen(2026)</span>
+              <span class="text-muted">→</span>
+              <span class="font-semibold text-heading">kia(2026)</span>
+            </div>
+          </div>
+
+          <!-- Structured answer (flat editorial block with left rule) -->
+          <div class="border-l-2 border-neutral-950 pl-4 sm:pl-5 dark:border-neutral-200">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <Image
+                  src={bobMascot}
+                  alt=""
+                  width={24}
+                  height={24}
+                  class="h-6 w-6 shrink-0 object-contain dark:rounded-full dark:bg-neutral-200 dark:p-0.5"
+                />
+                <span class="font-heading text-sm font-bold text-heading">Bedrijfsmiddel gedetecteerd (&ge; € 450)</span
+                >
+              </div>
+              <span
+                class="rounded-full border border-neutral-500 px-2.5 py-0.5 text-xs font-semibold text-neutral-900 dark:border-neutral-600 dark:text-neutral-200"
+              >
+                Wacht op jouw akkoord
+              </span>
+            </div>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-neutral-300 dark:divide-neutral-800"
+            >
+              <div class="py-3 sm:py-0 sm:pr-4">
+                <div class="text-xs text-muted">Afschrijving (5 jaar)</div>
+                <div class="mt-0.5 font-mono text-base font-semibold tabular-nums text-heading">€ 379,80 / jr</div>
+                <div class="mt-0.5 text-xs text-muted">Max. 20% p/j (restwaarde € 0)</div>
+              </div>
+              <div class="py-3 sm:py-0 sm:px-4">
+                <div class="text-xs text-muted">Btw-voorbelasting (5b)</div>
+                <div class="mt-0.5 font-mono text-base font-semibold tabular-nums text-heading">€ 398,79</div>
+                <div class="mt-0.5 text-xs text-muted">Direct in 2026-Q2</div>
+              </div>
+              <div class="py-3 sm:py-0 sm:pl-4">
+                <div class="text-xs text-muted">KIA-check 2026</div>
+                <div class="mt-0.5 font-mono text-base font-semibold text-heading">Telt mee</div>
+                <div class="mt-0.5 text-xs text-muted">Opgenomen in kia(2026)</div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm text-muted text-pretty">
+              Zal ik deze factuur koppelen aan <strong class="text-heading">fixed_assets</strong> en het 5-jaarsschema klaarzetten?
+              Niets wordt vastgelegd zonder jouw bevestiging.
+            </p>
+          </div>
+        </div>
+
+        <!-- Prompt B: Open invoices & VAT position -->
+        <div data-prompt-panel="status" hidden class="space-y-4">
+          <!-- User bubble -->
+          <div class="flex justify-end">
+            <div
+              class="max-w-lg rounded-2xl rounded-br-sm bg-neutral-950 px-4 py-2.5 text-sm font-medium text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              Wat staat er nog open en hoe staat mijn btw ervoor dit kwartaal?
+            </div>
+          </div>
+
+          <!-- Agent tool calls -->
+          <div
+            class="border-y border-neutral-300 py-2.5 font-mono text-xs text-neutral-700 dark:border-neutral-800 dark:text-neutral-300"
+          >
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span class="text-muted">geraadpleegd:</span>
+              <span class="font-semibold text-heading">btw_aangifte(2026, 2)</span>
+              <span class="text-muted">→</span>
+              <span class="font-semibold text-heading">invoices(open)</span>
+              <span class="text-muted">→</span>
+              <span class="font-semibold text-heading">ontbrekende_facturen(2026)</span>
+            </div>
+          </div>
+
+          <!-- Structured answer (flat editorial block with left rule) -->
+          <div class="border-l-2 border-neutral-950 pl-4 sm:pl-5 dark:border-neutral-200">
+            <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <Image
+                  src={bobMascot}
+                  alt=""
+                  width={24}
+                  height={24}
+                  class="h-6 w-6 shrink-0 object-contain dark:rounded-full dark:bg-neutral-200 dark:p-0.5"
+                />
+                <span class="font-heading text-sm font-bold text-heading">Actuele stand · 2026-Q2</span>
+              </div>
+              <span
+                class="rounded-full border border-neutral-500 px-2.5 py-0.5 text-xs font-semibold text-neutral-900 dark:border-neutral-600 dark:text-neutral-200"
+              >
+                Wacht op jouw akkoord
+              </span>
+            </div>
+
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-neutral-300 dark:divide-neutral-800"
+            >
+              <div class="py-3 sm:py-0 sm:pr-5">
+                <div class="text-xs text-muted mb-2">Openstaande verkoopfacturen (2)</div>
+                <ul class="space-y-1.5 font-mono text-xs text-heading">
+                  <li class="flex justify-between gap-2">
+                    <span>2026-0040 · Studio Noord</span>
+                    <span class="tabular-nums font-semibold">€ 1.452,00</span>
+                  </li>
+                  <li class="flex justify-between gap-2">
+                    <span>2026-0041 · Bakkerij De Zon</span>
+                    <span class="tabular-nums font-semibold">€ 968,00</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="py-3 sm:py-0 sm:pl-5">
+                <div class="text-xs text-muted mb-1">Voorlopige btw-stand (1a–5b)</div>
+                <div class="font-mono text-base font-bold tabular-nums text-heading">€ 2.184 te betalen</div>
+                <div class="mt-0.5 text-xs text-muted">Geen gaten in factuurnummers (BK006)</div>
+              </div>
+            </div>
+
+            <p class="mt-4 text-sm text-muted text-pretty">
+              Factuur <span class="font-mono text-heading">2026-0041</span> is 3 dagen over de betaaltermijn. Wil je die als
+              betaald markeren of een herinnering klaarzetten?
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: BTW & herinnering -->
+      <div
+        role="tabpanel"
+        id={`${id}-panel-btw`}
+        aria-labelledby={`${id}-tab-btw`}
+        data-showcase-panel="btw"
+        tabindex="0"
+        hidden
+        class="focus:outline-none"
+      >
+        <!-- Reminder banner (flat hairline band) -->
+        <div
+          class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-l-4 border-b-neutral-300 border-l-neutral-950 py-3 pl-4 pr-1 dark:border-b-neutral-800 dark:border-l-neutral-200"
+        >
+          <div class="flex items-center gap-2.5 text-sm font-semibold text-heading min-w-0">
+            <Icon name="tabler:bell-ringing" class="h-4 w-4 shrink-0" />
+            <span>Herinnering actief: aangifte Q2 2026 vóór 31 juli · nog 14 dagen</span>
+          </div>
+          <span class="font-mono text-xs font-semibold text-heading">Q2 open</span>
+        </div>
+
+        <!-- Scenario switcher -->
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="inline-flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              data-btw-scenario="normaal"
+              aria-pressed="true"
+              class="rounded-full bg-neutral-950 px-3.5 py-1.5 text-xs font-semibold text-neutral-200 transition cursor-pointer dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              Normaal kwartaal (te betalen)
+            </button>
+            <button
+              type="button"
+              data-btw-scenario="investering"
+              aria-pressed="false"
+              class="rounded-full bg-transparent px-3.5 py-1.5 text-xs font-semibold text-neutral-700 transition cursor-pointer hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100"
+            >
+              Investeringskwartaal (terugkrijgen)
+            </button>
+          </div>
+          <span class="font-mono text-xs text-muted">btw_aangifte(2026, 2)</span>
+        </div>
+
+        <!-- Live Belastingdienst rubric table -->
+        <div class="overflow-x-auto border-y border-neutral-300 dark:border-neutral-800">
+          <table class="w-full min-w-[300px] text-left text-xs sm:text-sm">
+            <thead class="border-b border-neutral-300 text-xs font-semibold text-muted dark:border-neutral-800">
+              <tr>
+                <th class="px-3 sm:px-4 py-2.5 font-semibold">Rubriek</th>
+                <th class="px-3 sm:px-4 py-2.5 font-semibold text-right">Omzet / grondslag</th>
+                <th class="px-3 sm:px-4 py-2.5 font-semibold text-right">Omzetbelasting</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-neutral-300/80 dark:divide-neutral-800">
+              <tr>
+                <td class="px-3 sm:px-4 py-3 text-heading">
+                  <span class="font-mono font-semibold mr-1.5">1a</span>
+                  <span>Leveringen/diensten belast met 21%</span>
+                </td>
+                <td class="px-3 sm:px-4 py-3 text-right font-mono tabular-nums text-heading" data-btw-field="r1aBase">
+                  € 12.400
+                </td>
+                <td
+                  class="px-3 sm:px-4 py-3 text-right font-mono font-semibold tabular-nums text-heading"
+                  data-btw-field="r1aVat"
+                >
+                  € 2.604
+                </td>
+              </tr>
+              <tr>
+                <td class="px-3 sm:px-4 py-3 text-heading">
+                  <span class="font-mono font-semibold mr-1.5">4b</span>
+                  <span>Leveringen/diensten uit de EU (verlegd)</span>
+                </td>
+                <td class="px-3 sm:px-4 py-3 text-right font-mono tabular-nums text-heading" data-btw-field="r4bBase">
+                  € 500
+                </td>
+                <td
+                  class="px-3 sm:px-4 py-3 text-right font-mono font-semibold tabular-nums text-heading"
+                  data-btw-field="r4bVat"
+                >
+                  € 105
+                </td>
+              </tr>
+              <tr>
+                <td class="px-3 sm:px-4 py-3 text-muted">
+                  <span class="font-mono font-semibold text-heading mr-1.5">5a</span>
+                  <span>Verschuldigde omzetbelasting (1a + 4b)</span>
+                </td>
+                <td class="px-3 sm:px-4 py-3 text-right font-mono text-muted">–</td>
+                <td
+                  class="px-3 sm:px-4 py-3 text-right font-mono font-semibold tabular-nums text-heading"
+                  data-btw-field="r5aVat"
+                >
+                  € 2.709
+                </td>
+              </tr>
+              <tr>
+                <td class="px-3 sm:px-4 py-3 text-heading">
+                  <span class="font-mono font-semibold mr-1.5">5b</span>
+                  <span>
+                    Voorbelasting
+                    <span class="hidden sm:inline text-muted text-xs" data-btw-field="r5bNote"
+                      >(incl. € 105 EU verlegd)</span
+                    >
+                  </span>
+                </td>
+                <td class="px-3 sm:px-4 py-3 text-right font-mono text-muted">–</td>
+                <td
+                  class="px-3 sm:px-4 py-3 text-right font-mono font-semibold tabular-nums text-heading"
+                  data-btw-field="r5bVat"
+                >
+                  − € 525
+                </td>
+              </tr>
+            </tbody>
+            <tfoot
+              class="border-t-2 border-neutral-900 bg-neutral-950 text-neutral-200 dark:border-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              <tr>
+                <td
+                  colspan="2"
+                  class="px-3 sm:px-4 py-3.5 font-heading text-xs sm:text-sm font-bold"
+                  data-btw-field="saldoLabel"
+                >
+                  Te betalen aan Belastingdienst
+                </td>
+                <td
+                  class="px-3 sm:px-4 py-3.5 text-right font-mono text-base sm:text-lg font-extrabold tabular-nums"
+                  data-btw-field="saldoAmount"
+                >
+                  € 2.184
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <!-- 2-step flow (flat divided row) -->
+        <div
+          class="mt-4 grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-neutral-300 text-sm dark:divide-neutral-800"
+        >
+          <div class="flex items-start gap-3 py-3 sm:py-1 sm:pr-5">
+            <span
+              class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-950 font-mono text-xs font-bold text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              1
+            </span>
+            <div>
+              <div class="font-semibold text-heading">Cijfers overnemen in Mijn Belastingdienst</div>
+              <div class="mt-0.5 text-xs text-muted text-pretty">
+                Zelfde volgorde en afronding. Geen Digipoort-koppeling nodig in v1.
+              </div>
+            </div>
+          </div>
+          <div class="flex items-start gap-3 py-3 sm:py-1 sm:pl-5">
+            <span
+              class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neutral-950 font-mono text-xs font-bold text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              2
+            </span>
+            <div>
+              <div class="font-semibold text-heading">Kwartaal vergrendelen (BK001)</div>
+              <div class="mt-0.5 text-xs text-muted text-pretty">
+                Opgeslagen in <span class="font-mono">vat_returns</span>; daarna alleen nog correcties in een open
+                periode.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Facturen & regels -->
+      <div
+        role="tabpanel"
+        id={`${id}-panel-regels`}
+        aria-labelledby={`${id}-tab-regels`}
+        data-showcase-panel="regels"
+        tabindex="0"
+        hidden
+        class="focus:outline-none"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-neutral-300 dark:divide-neutral-800"
+        >
+          <!-- Draft invoice preview (flat) -->
+          <div class="lg:col-span-6 min-w-0 pb-5 lg:pb-0 lg:pr-6">
+            <div class="mb-4 flex items-start justify-between gap-3">
+              <div>
+                <div class="font-heading text-base font-extrabold text-heading">Concept-verkoopfactuur</div>
+                <div class="mt-0.5 font-mono text-xs text-muted">nr. wordt 2026-0042 bij definitief maken</div>
+              </div>
+              <span
+                class="rounded-full border border-neutral-500 px-2.5 py-0.5 font-mono text-xs font-bold tracking-wider text-heading dark:border-neutral-600"
+              >
+                CONCEPT
+              </span>
+            </div>
+
+            <div class="mb-4 grid grid-cols-2 gap-3 border-y border-neutral-300 py-3 text-xs dark:border-neutral-800">
+              <div>
+                <div class="text-muted">Aan</div>
+                <div class="font-semibold text-heading">Studio Noord B.V.</div>
+                <div class="font-mono text-muted">NL861234567B01</div>
+              </div>
+              <div class="text-right">
+                <div class="text-muted">Factuurdatum</div>
+                <div class="font-mono text-heading">29-06-2026</div>
+                <div class="text-muted">Levering: jun 2026</div>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between gap-3">
+                <span class="text-heading">Ontwerp &amp; bouw (16 uur × € 95,00)</span>
+                <span class="font-mono tabular-nums font-semibold text-heading whitespace-nowrap">€ 1.520,00</span>
+              </div>
+              <div class="flex justify-between gap-3 text-muted">
+                <span>Btw 21%</span>
+                <span class="font-mono tabular-nums whitespace-nowrap">€ 319,20</span>
+              </div>
+              <div
+                class="flex justify-between gap-3 border-t border-neutral-300 pt-2.5 text-sm font-bold text-heading dark:border-neutral-800"
+              >
+                <span>Totaal incl. btw</span>
+                <span class="font-mono tabular-nums whitespace-nowrap">€ 1.839,20</span>
+              </div>
+            </div>
+
+            <p class="mt-4 pt-3 border-t border-neutral-300 font-mono text-xs text-muted dark:border-neutral-800">
+              Typst PDF-engine · watermerk verdwijnt na definitief maken
+            </p>
+          </div>
+
+          <!-- Pre-finalize checklist (flat divided list) -->
+          <div class="lg:col-span-6 min-w-0 pt-5 lg:pt-0 lg:pl-6">
+            <div class="mb-3 flex items-center justify-between gap-2">
+              <span class="font-heading text-sm font-bold text-heading">Controle vóór definitief maken</span>
+              <span
+                class="rounded-full bg-neutral-950 px-2.5 py-0.5 font-mono text-xs font-semibold text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+              >
+                5/5 akkoord
+              </span>
+            </div>
+
+            <ul class="divide-y divide-neutral-300/80 text-sm dark:divide-neutral-800">
+              {
+                invoiceChecks.map((check) => (
+                  <li class="flex items-start gap-2.5 py-2.5 first:pt-1">
+                    <Icon name="tabler:check" class="mt-0.5 h-4 w-4 shrink-0 text-heading" />
+                    <div class="min-w-0">
+                      <div class="font-semibold text-heading">{check.title}</div>
+                      <div class="text-xs text-muted text-pretty">{check.detail}</div>
+                    </div>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>
+
+<script>
+  const SHOWCASE_PATHS: Record<string, string> = {
+    bon: 'bobboekt.nl / inkoop / bon-agent',
+    data: 'bobboekt.nl / agent / vraag-je-data',
+    btw: 'bobboekt.nl / btw-aangifte / 2026-Q2',
+    regels: 'bobboekt.nl / verkoop / concept-2026-0042',
+  };
+
+  const BTW_SCENARIOS = {
+    normaal: {
+      r1aBase: '€ 12.400',
+      r1aVat: '€ 2.604',
+      r4bBase: '€ 500',
+      r4bVat: '€ 105',
+      r5aVat: '€ 2.709',
+      r5bVat: '− € 525',
+      r5bNote: '(incl. € 105 EU verlegd)',
+      saldoLabel: 'Te betalen aan Belastingdienst',
+      saldoAmount: '€ 2.184',
+    },
+    investering: {
+      r1aBase: '€ 2.800',
+      r1aVat: '€ 588',
+      r4bBase: '€ 500',
+      r4bVat: '€ 105',
+      r5aVat: '€ 693',
+      r5bVat: '− € 1.485',
+      r5bNote: '(incl. investeringen + € 105 EU)',
+      saldoLabel: 'Terug te ontvangen van Belastingdienst',
+      saldoAmount: '€ 792',
+    },
+  } as const;
+
+  function initAgenticShowcase() {
+    document.querySelectorAll<HTMLElement>('[data-bob-showcase]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-showcase-tab]')];
+      const panels = [...root.querySelectorAll<HTMLElement>('[data-showcase-panel]')];
+      const pathLabel = root.querySelector<HTMLElement>('[data-showcase-path]');
+
+      const selectTab = (index: number, focus = false) => {
+        const target = tabs[index];
+        if (!target) return;
+        const key = target.dataset.showcaseTab ?? 'bon';
+        tabs.forEach((tab, i) => {
+          const active = i === index;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.showcasePanel !== key;
+        });
+        if (pathLabel && key in SHOWCASE_PATHS) {
+          pathLabel.textContent = SHOWCASE_PATHS[key];
+        }
+        if (focus) target.focus();
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(index));
+        tab.addEventListener('keydown', (event) => {
+          const map: Record<string, number> = {
+            ArrowRight: index + 1,
+            ArrowLeft: index - 1,
+            Home: 0,
+            End: tabs.length - 1,
+          };
+          if (!(event.key in map)) return;
+          event.preventDefault();
+          selectTab((map[event.key] + tabs.length) % tabs.length, true);
+        });
+      });
+
+      // Tab 1: confirm & reset booking demo
+      const pendingState = root.querySelector<HTMLElement>('[data-bon-state="pending"]');
+      const bookedState = root.querySelector<HTMLElement>('[data-bon-state="booked"]');
+      const confirmBtn = root.querySelector<HTMLButtonElement>('[data-bon-confirm]');
+      const resetBtn = root.querySelector<HTMLButtonElement>('[data-bon-reset]');
+
+      confirmBtn?.addEventListener('click', () => {
+        if (pendingState) pendingState.hidden = true;
+        if (bookedState) bookedState.hidden = false;
+      });
+      resetBtn?.addEventListener('click', () => {
+        if (bookedState) bookedState.hidden = true;
+        if (pendingState) pendingState.hidden = false;
+      });
+
+      // Tab 2: clickable sample prompt chips
+      const promptBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-prompt-btn]')];
+      const promptPanels = [...root.querySelectorAll<HTMLElement>('[data-prompt-panel]')];
+
+      const activePromptClasses = [
+        'border-neutral-950',
+        'bg-neutral-950',
+        'text-neutral-200',
+        'dark:border-neutral-200',
+        'dark:bg-neutral-200',
+        'dark:text-neutral-950',
+      ];
+      const inactivePromptClasses = [
+        'border-neutral-400',
+        'bg-[#ececec]',
+        'text-neutral-800',
+        'hover:border-neutral-700',
+        'dark:border-neutral-700',
+        'dark:bg-[#0d0d0f]',
+        'dark:text-neutral-300',
+        'dark:hover:border-neutral-500',
+      ];
+
+      promptBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const key = btn.dataset.promptBtn;
+          promptBtns.forEach((b) => {
+            const active = b.dataset.promptBtn === key;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.remove(...(active ? inactivePromptClasses : activePromptClasses));
+            b.classList.add(...(active ? activePromptClasses : inactivePromptClasses));
+          });
+          promptPanels.forEach((panel) => {
+            panel.hidden = panel.dataset.promptPanel !== key;
+          });
+        });
+      });
+
+      // Tab 3: BTW scenario switcher
+      const btwBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-btw-scenario]')];
+      const btwFields = [...root.querySelectorAll<HTMLElement>('[data-btw-field]')];
+
+      const activeBtwClasses = ['bg-neutral-950', 'text-neutral-200', 'dark:bg-neutral-200', 'dark:text-neutral-950'];
+      const inactiveBtwClasses = [
+        'bg-transparent',
+        'text-neutral-700',
+        'hover:text-neutral-950',
+        'dark:text-neutral-400',
+        'dark:hover:text-neutral-100',
+      ];
+
+      btwBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const scenarioKey = btn.dataset.btwScenario as keyof typeof BTW_SCENARIOS | undefined;
+          if (!scenarioKey || !(scenarioKey in BTW_SCENARIOS)) return;
+          const data = BTW_SCENARIOS[scenarioKey];
+
+          btwBtns.forEach((b) => {
+            const active = b.dataset.btwScenario === scenarioKey;
+            b.setAttribute('aria-pressed', String(active));
+            b.classList.remove(...(active ? inactiveBtwClasses : activeBtwClasses));
+            b.classList.add(...(active ? activeBtwClasses : inactiveBtwClasses));
+          });
+
+          btwFields.forEach((field) => {
+            const fieldKey = field.dataset.btwField as keyof typeof data | undefined;
+            if (fieldKey && fieldKey in data) {
+              field.textContent = data[fieldKey];
+            }
+          });
+        });
+      });
+    });
+  }
+
+  initAgenticShowcase();
+  document.addEventListener('astro:page-load', initAgenticShowcase);
+</script>

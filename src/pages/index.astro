@@ -1,24 +1,23 @@
 ---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
+import bobMascot from '~/assets/images/bob-mascot.png';
 
-import Hero from '~/components/widgets/Hero.astro';
-import Note from '~/components/widgets/Note.astro';
-import Steps2 from '~/components/widgets/Steps2.astro';
-import Features from '~/components/widgets/Features.astro';
-import Content from '~/components/widgets/Content.astro';
+import AgenticShowcase from '~/components/widgets/AgenticShowcase.astro';
+import CompetitorDiff from '~/components/widgets/CompetitorDiff.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
 import WaitlistForm from '~/components/ui/WaitlistForm.astro';
-import AgenticPreview from '~/components/widgets/AgenticPreview.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
 
 import { SITE, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
 
 const metadata = {
-  title: 'Bob boekt — Agentic boekhouding voor Nederlandse eenmanszaken',
+  title: 'Bob boekt | Agentic AI-boekhouder voor Nederlandse eenmanszaken',
   description:
-    'Upload een bon, PDF of screenshot. Bob leest de factuur, kiest de juiste btw-rubriek en doet het boekingsvoorstel. Jij controleert en bevestigt. Speciaal voor Nederlandse eenmanszaken (ZZP).',
+    'Ontmoet Bob, jouw agentic AI-boekhouder voor Nederlandse eenmanszaken (zzp). Upload een bon, vraag je btw-stand op of maak een factuur. Jij bevestigt alleen.',
   ignoreTitleTemplate: true,
 };
 
@@ -49,8 +48,66 @@ const structuredData = [
     operatingSystem: 'Web',
     inLanguage: 'nl-NL',
     description:
-      'Agentic boekhoudprogramma voor Nederlandse eenmanszaken: AI-boekingsvoorstellen voor inkoopfacturen en bonnetjes, verkoopfacturen, offertes, bedrijfsmiddelen en kwartaalcijfers voor de btw-aangifte.',
+      'Agentic AI-boekhouder voor Nederlandse eenmanszaken (zzp): AI-boekingsvoorstellen voor bonnetjes en inkoopfacturen, verkoopfacturen, offertes, btw-aangifte (rubrieken 1a–5g) en bedrijfsmiddelen.',
     url: SITE?.site,
+  },
+];
+
+const trustChips = [
+  { label: 'Nederlandse eenmanszaak (zzp)', icon: 'tabler:map-pin' },
+  { label: 'Overstappen via Moneybird-export', icon: 'tabler:file-import' },
+  { label: 'Eigen EU-database · geen AI-training', icon: 'tabler:shield-lock' },
+  { label: 'Niets wordt blind geboekt', icon: 'tabler:circle-check' },
+];
+
+const architectureCards = [
+  {
+    icon: 'tabler:database',
+    title: 'Eigen database per onderneming',
+    description: 'Geïsoleerde EU-opslag met versleutelde documenten en makkelijke 7-jaarsexport.',
+  },
+  {
+    icon: 'tabler:eye-off',
+    title: 'AI zonder dataretentie',
+    description: 'Geen modeltraining op jouw cijfers. Alleen het document wordt verwerkt, nooit je hele dossier.',
+  },
+  {
+    icon: 'tabler:lock',
+    title: 'Harde boekhoudregels (BK001–BK011)',
+    description: 'Doorlopende nummering zonder gaten, vergrendelde kwartalen en een volledig controlelogboek.',
+  },
+];
+
+const faqItems = [
+  {
+    title: 'Wat is een agentic AI-boekhouder?',
+    description:
+      'In plaats van zelf btw-codes en grootboekrekeningen uit te zoeken, doet Bob het voorwerk. Hij leest je bon of factuur, raadpleegt je eigen administratie en zet een compleet voorstel klaar om te bevestigen.',
+  },
+  {
+    title: 'Kan ik mijn administratie uit Moneybird meenemen?',
+    description:
+      'Ja, overstappen gaat heel eenvoudig met je Moneybird-export. Bob neemt je relaties, facturen, btw-codes en documenten netjes over en controleert automatisch of alle kwartaaltotalen kloppen.',
+  },
+  {
+    title: 'Boekt Bob ooit iets zonder mijn toestemming?',
+    description:
+      'Nee, nooit. Elk voorstel staat naast het originele document ter controle. Pas na jouw klik wordt de boeking vastgelegd en door harde boekhoudregels gecontroleerd.',
+  },
+  {
+    title: 'Is Bob een accountant?',
+    description:
+      'Nee. “Accountant” (RA/AA) is een beschermde titel. Bob is een boekhoudprogramma voor eenmanszaken: jij blijft zelf verantwoordelijk voor je administratie en aangiften.',
+  },
+  {
+    title: 'Werkt Bob met EU btw verlegd, vreemde valuta en KOR?',
+    description:
+      'Ja. Bob ondersteunt ECB-wisselkoersen voor vreemde valuta, EU B2B btw verlegd (rubrieken 3b en 4b), import buiten de EU (4a) en facturen onder de KOR.',
+  },
+  {
+    title: 'Wat zit er bewust nog niet in v1?',
+    description:
+      'v1 richt zich op foutloze inkoop met AI, verkoopfacturen, offertes, bedrijfsmiddelen en kwartaal-btw. Automatische bankkoppelingen, Digipoort en inkomstenbelasting volgen later.',
   },
 ];
 ---
@@ -59,249 +116,111 @@ const structuredData = [
   <StructuredData slot="head" schema={structuredData} />
 
   <!-- Hero ******************* -->
-  <Hero badge="Agentic boekhouding · Nederlandse eenmanszaak">
-    <Fragment slot="title">
-      Bob boekt het.<br />
-      <span class="text-neutral-600 dark:text-neutral-400">Jij bevestigt alleen.</span>
-    </Fragment>
+  <section class="relative overflow-x-clip">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 md:pt-20 md:pb-20 text-center">
+      <!-- Display H1 with inline Bob mascot slot -->
+      <h1
+        class="mx-auto max-w-4xl font-heading text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
+      >
+        <span
+          data-bob-mascot-slot
+          class="mr-2 sm:mr-3 -mt-1.5 inline-flex h-12 w-12 sm:h-14 sm:w-14 align-middle items-center justify-center dark:rounded-full dark:bg-neutral-200 dark:p-1"
+        >
+          <Image src={bobMascot} alt="Bob mascotte" width={56} height={56} class="h-full w-full object-contain" />
+        </span>Ontmoet Bob. <span class="text-neutral-600 dark:text-neutral-400">Jouw agentic AI-boekhouder.</span>
+      </h1>
 
-    <Fragment slot="subtitle">
-      Het agentic boekhoudprogramma voor ZZP’ers en eenmanszaken in Nederland. Upload je bon of factuur — Bob herkent
-      leverancier, btw-rubriek, vreemde valuta en afschrijvingen en zet het boekingsvoorstel klaar.
-    </Fragment>
+      <!-- Concise 2-line subtitle -->
+      <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
+        Upload een bon, vraag je btw-stand op of maak een factuur. Bob leest je administratie, bereidt elke boeking voor
+        en herinnert je aan je btw-aangifte. Jij bevestigt alleen.
+      </p>
 
-    <Fragment slot="content">
-      <div class="mt-8">
+      <!-- Inline compact waitlist form -->
+      <div class="mt-7 sm:mt-8">
         <WaitlistForm compact={true} buttonLabel="Vroege toegang" formId="hero-waitlist" />
       </div>
-    </Fragment>
 
-    <Fragment slot="image">
-      <div class="mt-10">
-        <AgenticPreview />
+      <!-- 3 trust micro-chips -->
+      <ul class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5" aria-label="Kernbeloften">
+        {
+          trustChips.map(({ label, icon }) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-[#e2e2e2]/80 px-3 py-1.5 text-xs font-medium text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900/90 dark:text-neutral-300">
+              <Icon name={icon} class="h-3.5 w-3.5 shrink-0 text-neutral-700 dark:text-neutral-400" />
+              <span>{label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Interactive Agentic Showcase ******************* -->
+  <AgenticShowcase id="hoe-het-werkt" />
+
+  <!-- Interactive Competitor Diff ******************* -->
+  <CompetitorDiff id="vergelijking" />
+
+  <!-- Compact Privacy & Architecture Strip ******************* -->
+  <section id="architectuur" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Gebouwd als serieuze boekhouding.
+        </h2>
       </div>
-    </Fragment>
-  </Hero>
 
-  <!-- Positioning strip ******************* -->
-  <Note
-    icon="tabler:shield-check"
-    title="Ontworpen voor één doel:"
-    description="Nederlandse eenmanszaken (ZZP). Eén belastingstelsel, harde boekhoudregels en volledige controle zonder handmatig klikwerk."
-  />
-
-  <!-- How agentic bookkeeping works ******************* -->
-  <Steps2
-    id="hoe-het-werkt"
-    tagline="Agentic workflow"
-    title="Geen boekhoudcursus nodig. Wel 100% grip."
-    subtitle="Traditionele boekhoudpakketten laten jou grootboekrekeningen en btw-codes uitzoeken. Bob draait dat om: de agent bereidt elke boeking voor, jij houdt het laatste woord."
-    callToAction={{
-      text: 'Zet mij op de wachtlijst',
-      href: '#wachtlijst',
-    }}
-    items={[
-      {
-        title: '1. Gooi je bon, PDF of screenshot erin',
-        description:
-          'Sleep een inkoopfactuur vanaf je laptop of maak direct een foto met je telefoon. PDF, JPG, PNG of HEIC — Bob verwerkt het direct.',
-        icon: 'tabler:upload',
-      },
-      {
-        title: '2. Bob analyseert en stelt de boeking voor',
-        description:
-          'Bob herkent leverancier (op btw-nummer, KvK of IBAN), datum, regels, btw-code (ook EU-verlegd), ECB-wisselkoers bij vreemde valuta en vraagt bij aankopen vanaf €450 excl. btw of het een bedrijfsmiddel is.',
-        icon: 'tabler:sparkles',
-      },
-      {
-        title: '3. Document links, voorstel rechts — bevestigen',
-        description:
-          'Je ziet het originele document naast Bob’s voorstel. Klopt het? Eén klik en het staat waterdicht in je administratie. Niets wordt ooit blind geboekt.',
-        icon: 'tabler:check',
-      },
-    ]}
-  />
-
-  <!-- Core Features (v1 scope from decisions.md) ******************* -->
-  <Features
-    id="functies"
-    tagline="Wat Bob boekt in v1"
-    title="Alles wat een eenmanszaak nodig heeft. Niets dat in de weg zit."
-    subtitle="Geen opgeblazen mkb-pakket. Wel de complete kern voor een kloppende Nederlandse ZZP-administratie."
-    items={[
-      {
-        title: 'Agentic inkoop & bonnetjes',
-        description:
-          'Upload bonnen en inkoopfacturen. Bob koppelt automatisch aan bestaande relaties zonder duplicaten, berekent ECB-koersen voor USD/GBP en kiest de juiste btw-code.',
-        icon: 'tabler:receipt',
-      },
-      {
-        title: 'Verkoopfacturen & offertes',
-        description:
-          'Stel offertes op en zet geaccepteerde offertes om in facturen. Definitieve facturen krijgen automatische, aaneengesloten nummering, PDF-export, creditnota’s en terugkerende facturen.',
-        icon: 'tabler:file-invoice',
-      },
-      {
-        title: 'Automatische factuurvereisten-check',
-        description:
-          'Voordat je een factuur definitief maakt controleert Bob KvK-nummer, btw-id, factuur- en leverdatum, btw-uitsplitsing, “BTW verlegd” bij EU B2B en KOR-vermelding.',
-        icon: 'tabler:checklist',
-      },
-      {
-        title: 'BTW-aangifte (rubrieken 1a–5g)',
-        description:
-          'Exact dezelfde indeling als Mijn Belastingdienst. Neem de bedragen direct over, markeer het kwartaal als ingediend en Bob vergrendelt de periode automatisch.',
-        icon: 'tabler:calculator',
-      },
-      {
-        title: 'Bedrijfsmiddelen, afschrijving & KIA',
-        description:
-          'Investeringen vanaf €450 excl. btw worden herkend en gekoppeld aan een afschrijvingsschema (max. 20% per jaar, min. 5 jaar) inclusief boekwaarde en KIA-overzicht.',
-        icon: 'tabler:device-laptop',
-      },
-      {
-        title: 'Harde boekhoudregels & auditlog',
-        description:
-          'Gesloten btw-kwartalen zijn vergrendeld, factuurnummers zijn onveranderlijk en niets wordt stilletjes verwijderd — correcties gaan netjes via creditnota’s of een open periode.',
-        icon: 'tabler:lock',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div
-        class="absolute inset-0 bg-neutral-300/45 border-y border-neutral-300/80 dark:bg-neutral-900/50 dark:border-neutral-800"
-      >
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {
+          architectureCards.map(({ icon, title, description }) => (
+            <div class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <div class="flex items-start gap-2.5">
+                <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
+              </div>
+              <p class="mt-2.5 text-sm leading-relaxed text-muted text-pretty">{description}</p>
+            </div>
+          ))
+        }
       </div>
-    </Fragment>
-  </Features>
 
-  <!-- Privacy & Architecture ******************* -->
-  <Content
-    id="veiligheid"
-    tagline="Architectuur & privacy"
-    title="Jouw cijfers blijven van jou. Niet van een AI-model."
-    items={[
-      {
-        title: 'Geen AI-training op jouw administratie',
-        description:
-          'Documenten worden uitsluitend verwerkt via endpoints zonder dataretentie of modeltraining. Alleen de factuur gaat erin — nooit jouw volledige klantdossier.',
-      },
-      {
-        title: 'Geïsoleerde database per onderneming',
-        description:
-          'Elke eenmanszaak draait op een eigen afgeschermde database. Exporteren voor de 7-jarige bewaarplicht of overstappen blijft eenvoudig en transparant.',
-      },
-      {
-        title: 'Europese hosting & versleutelde documenten',
-        description:
-          'Gehost in Europa met per-onderneming versleuteling (AES-256-GCM) op alle opgeslagen facturen en bonnetjes.',
-      },
-      {
-        title: 'Transparant over AI en verantwoordelijkheid',
-        description:
-          'Elk AI-voorstel is duidelijk herkenbaar in het controlescherm. Bob is een boekhoudprogramma — jij blijft zelf in controle over je administratie en aangifte.',
-      },
-    ]}
-  >
-    <Fragment slot="content">
-      <h3 class="text-2xl font-bold tracking-tight text-heading sm:text-3xl mb-3">
-        Gebouwd als een serieuze boekhouding, niet als een snelle AI-wrapper
-      </h3>
-      <p class="text-muted">
-        AI is sterk in lezen en voorstellen, maar een boekhouding mag niet gokken. Daarom bewaakt de database zelf alle
-        rekenregels, btw-afrondingen en periodevergrendelingen — en beslis jij altijd op het reviewscherm.
-      </p>
-    </Fragment>
-
-    <Fragment slot="image">
-      <div
-        class="rounded-2xl border border-neutral-300 bg-neutral-200/80 p-6 sm:p-8 dark:border-neutral-800 dark:bg-neutral-900"
-      >
-        <p class="text-xs font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400 mb-4">
-          Waarom ZZP’ers overstappen
-        </p>
-        <div class="space-y-4 text-sm">
-          <div
-            class="rounded-xl border border-neutral-300 bg-neutral-100/80 p-4 dark:border-neutral-800 dark:bg-neutral-950"
-          >
-            <div class="font-bold text-heading mb-1">Moneybird alternatief voor ZZP</div>
-            <p class="text-muted text-xs leading-relaxed mb-2">
-              Vergelijk Bob boekt eerlijk met traditionele boekhoudpakketten en Excel.
-            </p>
-            <a
-              href="/moneybird-alternatief"
-              class="inline-flex items-center text-xs font-semibold text-neutral-950 underline underline-offset-4 hover:text-neutral-600 dark:text-neutral-200 dark:hover:text-neutral-400"
-            >
-              Bekijk vergelijking →
-            </a>
-          </div>
-
-          <div
-            class="rounded-xl border border-neutral-300 bg-neutral-100/80 p-4 dark:border-neutral-800 dark:bg-neutral-950"
-          >
-            <div class="font-bold text-heading mb-1">BTW-aangifte eenmanszaak (1a–5g)</div>
-            <p class="text-muted text-xs leading-relaxed mb-2">
-              Hoe Bob elk kwartaal je rubrieken, EU-verlegd en voorbelasting direct klaarzet voor Mijn Belastingdienst.
-            </p>
-            <a
-              href="/btw-aangifte-eenmanszaak"
-              class="inline-flex items-center text-xs font-semibold text-neutral-950 underline underline-offset-4 hover:text-neutral-600 dark:text-neutral-200 dark:hover:text-neutral-400"
-            >
-              Lees hoe de btw-aangifte werkt →
-            </a>
-          </div>
-        </div>
+      <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <a
+          href="/moneybird-alternatief"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Moneybird alternatief</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/btw-aangifte-eenmanszaak"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Btw-aangifte eenmanszaak (1a–5g)</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
       </div>
-    </Fragment>
-  </Content>
+    </div>
+  </section>
 
-  <!-- FAQs with JSON-LD FAQPage schema ******************* -->
+  <!-- Compact Collapsible FAQs with JSON-LD FAQPage schema ******************* -->
   <FAQs
     id="faq"
-    tagline="Veelgestelde vragen"
-    title="Eerlijke antwoorden voordat je je aanmeldt"
-    subtitle="We bouwen Bob open en zonder marketingpraat. Dit kun je wel — en bewust nog niet — verwachten."
+    title="Korte, eerlijke antwoorden"
     schema
-    items={[
-      {
-        title: 'Wat bedoelen jullie met “agentic boekhouding”?',
-        description:
-          'Bij klassieke boekhoudsoftware moet je zelf categorieën, btw-codes, verleggingsregels en wisselkoersen uitzoeken. Bij Bob gedraagt de software zich als een boekhoud-agent: je levert het document aan, Bob doet het hele voorwerk en presenteert een compleet boekingsvoorstel dat jij alleen controleert en goedkeurt.',
-      },
-      {
-        title: 'Boekt de AI zomaar dingen zonder mijn toestemming?',
-        description:
-          'Nee, nooit. Elke inkoopfactuur of bon komt eerst op een reviewscherm met het originele document links en het voorstel rechts. Pas na jouw klik op bevestigen wordt de boeking vastgelegd en door harde boekhoudregels gecontroleerd.',
-      },
-      {
-        title: 'Is Bob boekt een accountant?',
-        description:
-          'Nee. “Accountant” (RA/AA) is in Nederland een beschermde titel. Bob boekt is een boekhoudprogramma voor eenmanszaken. Je blijft altijd zelf verantwoordelijk voor je administratie en belastingaangiften.',
-      },
-      {
-        title: 'Ondersteunt Bob buitenlandse facturen, EU btw verlegd en KOR?',
-        description:
-          'Ja. Bob ondersteunt vreemde valuta met de officiële ECB-wisselkoers van de factuurdatum, EU B2B btw verlegd (rubrieken 3b en 4b), aankopen van buiten de EU (4a) en facturen onder de Kleineondernemersregeling (KOR).',
-      },
-      {
-        title: 'Wat zit er bewust nog niet in v1?',
-        description:
-          'In v1 richten we ons op de kern die foutloos moet werken: inkoop met AI, verkoopfacturen, offertes, relaties, bedrijfsmiddelen en kwartaal-btw. Automatische bankkoppelingen, directe Digipoort-indiening en aangifte inkomstenbelasting staan bewust voor latere versies op de planning.',
-      },
-      {
-        title: 'Wat gebeurt er met mijn e-mailadres op de wachtlijst?',
-        description:
-          'Alleen één ding: we sturen je een bericht zodra de vroege toegang (bèta) voor Nederlandse eenmanszaken opengaat. Geen nieuwsbrief-spam en we verkopen nooit gegevens.',
-      },
-    ]}
+    collapsible={true}
+    defaultOpen={-1}
+    items={faqItems}
+    classes={{
+      list: 'divide-neutral-300 dark:divide-neutral-800',
+    }}
   />
 
   <!-- Waitlist CTA ******************* -->
   <Waitlist
     id="wachtlijst"
-    tagline="Vroege toegang"
     title="Schrijf je in voor de wachtlijst"
-    subtitle="Wil je als een van de eerste Nederlandse eenmanszaken boeken met Bob? Laat je e-mailadres achter en geef eventueel aan wat je nu gebruikt."
+    subtitle="Als eerste toegang tot de bèta voor Nederlandse eenmanszaken. Laat je e-mailadres achter en geef eventueel aan wat je nu gebruikt."
     buttonLabel="Zet mij op de wachtlijst"
   />
 </Layout>

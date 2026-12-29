@@ -7,17 +7,16 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
 
 const metadata = {
-  title: 'Moneybird alternatief voor ZZP & eenmanszaak',
+  title: 'Moneybird-alternatief voor zzp’ers en eenmanszaken',
   description:
-    'Op zoek naar een modern, agentic Moneybird alternatief voor je Nederlandse eenmanszaak? Vergelijk Bob boekt eerlijk met traditionele boekhoudpakketten en Excel.',
+    'Op zoek naar een modern, agentic Moneybird-alternatief voor je Nederlandse eenmanszaak? Stap makkelijk over met je Moneybird-export en vergelijk Bob boekt eerlijk.',
 };
 ---
 
 <Layout metadata={metadata}>
   <HeroText
-    badge="Vergelijking · Nederlandse eenmanszaak"
-    title="Een agentic Moneybird alternatief voor ZZP’ers."
-    subtitle="Veel eenmanszaken willen geen ingewikkeld boekhoudpakket vol losse instellingen, maar gewoon hun bonnetjes en facturen kwijt kunnen terwijl de btw-cijfers kloppen."
+    title="Een agentic Moneybird-alternatief voor zzp’ers."
+    subtitle="Stap makkelijk over met je Moneybird-export en houd je relaties, facturen en btw-codes netjes bij elkaar. Geen ingewikkeld menu vol losse instellingen: Bob bereidt elke boeking voor en jij bevestigt alleen."
     callToAction={{ text: 'Zet mij op de wachtlijst', href: '#wachtlijst' }}
     callToAction2={{ text: 'Bekijk de vergelijking', href: '#vergelijking' }}
   />
@@ -25,9 +24,8 @@ const metadata = {
   <Comparison
     id="vergelijking"
     mode="versus"
-    tagline="Eerlijke vergelijking"
     title="Bob boekt vs. traditionele boekhouding"
-    subtitle="We zeggen eerlijk waar Bob sterker is — én wat in v1 bewust nog niet is ingebouwd."
+    subtitle="We zeggen eerlijk waar Bob sterker is, én wat in v1 bewust nog niet is ingebouwd."
     firstColumnLabel="Onderdeel"
     columns={[
       { title: 'Bob boekt', subtitle: 'Agentic (v1 bèta)', highlight: true },
@@ -36,15 +34,21 @@ const metadata = {
     ]}
     rows={[
       {
+        group: 'Overstappen',
+        label: 'Overstappen met Moneybird-export',
+        description: 'Relaties, facturen, btw-codes en documenten mee met controle op kwartaaltotalen',
+        values: ['Makkelijk overstappen', 'Huidig pakket', 'Handmatig'],
+      },
+      {
         group: 'Dagelijks boeken',
         label: 'Agentic AI-boekingsvoorstel uit PDF/foto',
-        description: 'Leverancier, regels, btw-code, valuta & categorie automatisch voorgesteld',
+        description: 'Leverancier, regels, btw-code, valuta en categorie automatisch voorgesteld',
         values: [true, 'Deels (OCR / regels)', false],
       },
       {
         group: 'Dagelijks boeken',
         label: 'Beoordelen naast het originele document',
-        description: 'Document links, voorstel rechts — pas opslaan na bevestiging',
+        description: 'Document links, voorstel rechts; pas opslaan na bevestiging',
         values: [true, true, false],
       },
       {
@@ -69,18 +73,18 @@ const metadata = {
       },
       {
         group: 'Factureren & btw',
-        label: 'BTW-overzicht exact in Mijn Belastingdienst rubrieken (1a–5g)',
+        label: 'Btw-overzicht exact in Mijn Belastingdienst-rubrieken (1a–5g)',
         values: [true, true, 'Zelf optellen'],
       },
       {
         group: 'Factureren & btw',
-        label: 'Bedrijfsmiddelen (≥ €450), afschrijving & KIA',
+        label: 'Bedrijfsmiddelen (≥ € 450), afschrijving & KIA',
         values: [true, 'Handmatig aanmaken', false],
       },
       {
         group: 'Eerlijk over v1',
         label: 'Automatische bankkoppeling',
-        description: 'Staat op de roadmap na v1',
+        description: 'Staat op de planning na v1',
         values: ['Na v1', true, false],
       },
       {
@@ -92,15 +96,20 @@ const metadata = {
       {
         group: 'Privacy & controle',
         label: 'Geïsoleerde database per onderneming (EU)',
-        values: [true, 'Gedeelde SaaS-DB', 'Lokaal'],
+        values: [true, 'Gedeelde database', 'Lokaal'],
       },
     ]}
   />
 
   <Features
-    tagline="Waarom overstappen?"
     title="Gebouwd vanuit frustratie met handmatig inkloppen"
     items={[
+      {
+        title: 'Makkelijk overstappen met je Moneybird-export',
+        description:
+          'Je hoeft niet opnieuw te beginnen. Bob zet je relaties, facturen, btw-codes en documenten netjes over en controleert meteen of alle kwartaaltotalen kloppen.',
+        icon: 'tabler:file-import',
+      },
       {
         title: 'Agentic in plaats van klikwerk',
         description:
@@ -110,19 +119,19 @@ const metadata = {
       {
         title: 'Alleen voor Nederlandse eenmanszaken',
         description:
-          'Omdat Bob zich 100% richt op één rechtsvorm en één belastingstelsel, zit de hele interface niet vol met BV- of mkb-opties die je nooit gebruikt.',
+          'Omdat Bob zich 100% richt op één rechtsvorm en één belastingstelsel, zit de interface niet vol met bv- of mkb-opties die je nooit gebruikt.',
         icon: 'tabler:focus-2',
       },
       {
-        title: 'Geen dubbele contacten meer',
+        title: 'Geen dubbele relaties meer',
         description:
-          'Leveranciers en klanten worden eenduidig herkend op btw-nummer en KvK-nummer — ook als een factuur net iets anders gespeld is.',
+          'Leveranciers en klanten worden eenduidig herkend op btw-nummer en KvK-nummer, ook als een factuur net iets anders gespeld is.',
         icon: 'tabler:users',
       },
       {
         title: 'Waterdichte boekhoudregels',
         description:
-          'Gesloten btw-kwartalen worden vergrendeld, verkoopfacturen zijn gapless genummerd en niets kan per ongeluk verdwijnen.',
+          'Gesloten btw-kwartalen worden vergrendeld, verkoopfacturen zijn doorlopend genummerd zonder gaten en niets kan per ongeluk verdwijnen.',
         icon: 'tabler:shield-check',
       },
     ]}
@@ -136,31 +145,29 @@ const metadata = {
   </Features>
 
   <FAQs
-    tagline="Overstappen"
     title="Veelgestelde vragen over overstappen van Moneybird"
     schema
     items={[
       {
         title: 'Kan ik mijn administratie uit Moneybird importeren?',
         description:
-          'In v1 starten nieuwe gebruikers met een schone administratie (bijvoorbeeld bij aanvang van een nieuw kwartaal of boekjaar). Een gecontroleerde Moneybird-import staat direct op de planning daarna.',
+          'Ja, overstappen gaat heel eenvoudig met je Moneybird-export. Bob neemt je relaties, facturen, btw-codes en documenten netjes mee en controleert automatisch of alle kwartaaltotalen kloppen.',
       },
       {
         title: 'Waarom heeft v1 nog geen bankkoppeling?',
         description:
-          'We bouwen eerst de boekhoudkern en de agentic factuurverwerking foutloos — zodat elke btw-rubriek, afschrijving en factuur 100% klopt. Daarna voegen we bankkoppelingen en directe verzending toe.',
+          'We bouwen eerst de boekhoudkern en de agentic factuurverwerking foutloos, zodat elke btw-rubriek, afschrijving en factuur 100% klopt. Daarna voegen we bankkoppelingen en directe verzending toe.',
       },
       {
-        title: 'Is Bob geschikt als ik ook een BV heb?',
+        title: 'Is Bob geschikt als ik ook een bv heb?',
         description:
-          'Op dit moment niet. Bob is bewust gebouwd voor Nederlandse eenmanszaken (ZZP) zodat alle regels voor btw, KOR, bedrijfsmiddelen en KIA precies kloppen.',
+          'Op dit moment niet. Bob is bewust gebouwd voor Nederlandse eenmanszaken (zzp) zodat alle regels voor btw, KOR, bedrijfsmiddelen en KIA precies kloppen.',
       },
     ]}
   />
 
   <Waitlist
     id="wachtlijst"
-    tagline="Vroege toegang"
     title="Benieuwd naar een simpeler alternatief?"
     subtitle="Laat je e-mailadres achter voor vroege toegang tot Bob boekt. Selecteer gerust dat je nu Moneybird gebruikt."
     buttonLabel="Zet mij op de wachtlijst"

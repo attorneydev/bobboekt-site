@@ -11,9 +11,9 @@ _Laatst bijgewerkt: december 2026_
 
 Wanneer je je inschrijft voor de wachtlijst op `bobboekt.nl`, verwerken we uitsluitend:
 
-- **Je e-mailadres** (verplicht) — om je te kunnen mailen zodra vroege toegang (bèta) opengaat.
-- **Je huidige boekhoudmethode** (optioneel, bijv. Moneybird of Excel) — zodat we weten waar Nederlandse eenmanszaken het meeste behoefte aan hebben.
-- **Basis herkomstgegevens van de inschrijving** (welke pagina op `bobboekt.nl`, eventuele UTM-parameters en landcode via Cloudflare) — om te begrijpen hoe bezoekers ons vinden. We slaan geen advertentieprofielen op en gebruiken geen third-party trackingcookies.
+- **Je e-mailadres** (verplicht): om je te kunnen mailen zodra vroege toegang (bèta) opengaat.
+- **Je huidige boekhoudmethode** (optioneel, bijv. Moneybird of Excel): zodat we weten waar Nederlandse eenmanszaken het meeste behoefte aan hebben.
+- **Herkomstgegevens van je inschrijving** (welke pagina op `bobboekt.nl`, eventuele UTM-parameters en landcode via Cloudflare): om te begrijpen hoe bezoekers ons vinden. We slaan geen advertentieprofielen op en gebruiken geen trackingcookies van derden.
 
 ## 2. Waarvoor gebruiken we je gegevens?
 
@@ -26,7 +26,7 @@ We verkopen of verhuren je gegevens nooit aan derden en sturen geen ongewenste m
 
 ## 3. Waar worden gegevens opgeslagen?
 
-Deze website en de wachtlijst draaien op infrastructuur van **Cloudflare** (Cloudflare Pages & Cloudflare D1). Voor de latere boekhoudapplicatie zelf gebruiken we geïsoleerde databases per onderneming in Europa, versleutelde documentopslag en AI-aanbieders zonder dataretentie of modeltraining — daarvan publiceren we bij lancering een aparte verwerkersovereenkomst en subverwerkerslijst.
+Deze website en de wachtlijst draaien op infrastructuur van **Cloudflare** (Cloudflare Pages & Cloudflare D1). Voor de latere boekhoudapplicatie zelf gebruiken we geïsoleerde databases per onderneming in Europa, versleutelde documentopslag en AI-aanbieders zonder dataretentie of modeltraining. Daarvan publiceren we bij lancering een aparte verwerkersovereenkomst en subverwerkerslijst.
 
 ## 4. Bewaartermijn en jouw rechten (AVG / GDPR)
 

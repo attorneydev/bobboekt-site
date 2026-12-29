@@ -7,7 +7,7 @@ export interface Props {
 
 const {
   badge = 'VROEGE TOEGANG',
-  text = 'Bob boekt is in ontwikkeling voor Nederlandse eenmanszaken — meld je aan voor de wachtlijst →',
+  text = 'Bob boekt is in ontwikkeling voor Nederlandse eenmanszaken. Meld je aan voor de wachtlijst →',
   href = '/#wachtlijst',
 } = Astro.props;
 ---
@@ -17,7 +17,7 @@ const {
 >
   {
     badge && (
-      <span class="rounded bg-white/15 text-white font-semibold px-1.5 py-0.5 text-[11px] tracking-wider uppercase inline-block">
+      <span class="rounded bg-neutral-200/15 text-neutral-200 font-semibold px-1.5 py-0.5 text-[11px] tracking-wider uppercase inline-block">
         {badge}
       </span>
     )
@@ -27,7 +27,7 @@ const {
       (href ? (
         <a
           href={href}
-          class="text-neutral-200 hover:text-white hover:underline font-medium transition-colors"
+          class="text-neutral-200 hover:text-neutral-100 hover:underline font-medium transition-colors"
           set:html={text}
         />
       ) : (

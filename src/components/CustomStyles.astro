@@ -1,6 +1,9 @@
 ---
-// Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
+// Font families are provided by Astro's native Fonts API (see `fonts` in
+// astro.config.ts and <Font /> in Layout.astro):
+// - `--font-jakarta` → headings
+// - `--font-inter`   → body / sans
+// - `--font-mono`    → amounts, VAT rubrics & agent tool calls
 // Monochrome matte black & light gray palette (no pure white).
 ---
 
@@ -8,7 +11,8 @@
   :root {
     --aw-font-sans: var(--font-inter);
     --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --aw-font-heading: var(--font-jakarta);
+    --aw-font-mono: var(--font-mono);
 
     --aw-color-primary: rgb(17 17 17);
     --aw-color-secondary: rgb(68 68 68);
@@ -32,7 +36,8 @@
   .dark {
     --aw-font-sans: var(--font-inter);
     --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    --aw-font-heading: var(--font-jakarta);
+    --aw-font-mono: var(--font-mono);
 
     --aw-color-primary: rgb(212 212 212);
     --aw-color-secondary: rgb(163 163 163);
@@ -49,5 +54,9 @@
       background-color: rgb(212 212 212);
       color: rgb(13 13 15);
     }
+  }
+
+  .font-mono {
+    font-family: var(--aw-font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 </style>

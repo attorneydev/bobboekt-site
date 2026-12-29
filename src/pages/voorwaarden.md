@@ -5,12 +5,12 @@ layout: '~/layouts/MarkdownLayout.astro'
 
 _Laatst bijgewerkt: december 2026_
 
-Deze website (`bobboekt.nl`) informeert over **Bob boekt**, een agentic boekhoudprogramma in ontwikkeling voor Nederlandse eenmanszaken (ZZP), en biedt de mogelijkheid om je in te schrijven voor de wachtlijst.
+Deze website (`bobboekt.nl`) informeert over **Bob boekt**, een agentic boekhoudprogramma in ontwikkeling voor Nederlandse eenmanszaken (zzp), en biedt de mogelijkheid om je in te schrijven voor de wachtlijst.
 
 ## 1. Geen accountant en geen belastingadvies
 
 - **Bob boekt is een boekhoudprogramma, geen accountant.** De titels _registeraccountant (RA)_ en _accountant-administratieconsulent (AA)_ zijn in Nederland wettelijk beschermd.
-- Informatie op deze website — waaronder overzichten van btw-rubrieken, KOR en afschrijvingen — is algemeen informatief en vormt geen fiscaal of juridisch advies.
+- Informatie op deze website (waaronder overzichten van btw-rubrieken, KOR en afschrijvingen) is algemeen informatief en vormt geen fiscaal of juridisch advies.
 - Ook bij gebruik van het toekomstige boekhoudprogramma blijft de ondernemer altijd zelf verantwoordelijk voor de juistheid van de eigen administratie en belastingaangiften. AI-boekingsvoorstellen vervangen nooit je eigen controle.
 
 ## 2. Vroege toegang (wachtlijst)

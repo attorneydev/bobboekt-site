@@ -1,22 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
   <rect class="bg" width="128" height="128" rx="28" />
-  <text
-    class="fg"
-    x="64"
-    y="88"
-    text-anchor="middle"
-    font-family="Inter, ui-sans-serif, system-ui, -apple-system, sans-serif"
-    font-size="76"
-    font-weight="800"
-  >
-    B
-  </text>
+  <!-- Organic round matte-black blob character (Mascot A) -->
+  <path
+    class="blob"
+    d="M64 20c27 0 44 18 44 46 0 26-18 42-45 42-26 0-43-16-43-42 0-28 18-46 44-46Z"
+  />
+  <!-- Tilted light-gray pill eyes -->
+  <rect class="eye" x="50" y="51" width="11" height="22" rx="5.5" transform="rotate(-8 55.5 62)" />
+  <rect class="eye" x="79" y="47" width="11" height="22" rx="5.5" transform="rotate(-8 84.5 58)" />
+  <!-- Minimalist round eyeglasses -->
+  <g class="frame" stroke-width="5.5" stroke-linecap="round">
+    <circle cx="56" cy="62" r="19" />
+    <circle cx="88" cy="57" r="18" />
+    <path d="M74.5 57.5c2.2-2.2 5.2-2.5 7.5-1.2" />
+    <line x1="17" y1="68" x2="37" y2="64" />
+    <line x1="106" y1="54" x2="112" y2="53" />
+  </g>
   <style>
-    .bg { fill: #0d0d0f; }
-    .fg { fill: #e5e5e5; }
+    .bg { fill: #ececec; }
+    .blob { fill: #0d0d0f; }
+    .eye { fill: #ececec; }
+    .frame { stroke: #c4c4c4; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #d4d4d4; }
-      .fg { fill: #0d0d0f; }
+      .bg { fill: #1c1c1f; }
+      .blob { fill: #0d0d0f; }
+      .eye { fill: #e5e5e5; }
+      .frame { stroke: #d4d4d4; }
     }
   </style>
 </svg>
