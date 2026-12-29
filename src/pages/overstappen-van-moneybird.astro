@@ -1,0 +1,292 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Waitlist from '~/components/widgets/Waitlist.astro';
+import BobMark from '~/components/ui/BobMark.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
+
+const metadata = {
+  title: 'Overstappen van Moneybird: export overzetten zonder gedoe | bob',
+  description:
+    'Is Moneybird te duur geworden of is je gratis abonnement gestopt? Stap rustig over naar bob met je Moneybird-export: relaties, facturen, btw-codes en documenten mee met controle op kwartaaltotalen.',
+};
+
+const steps = [
+  {
+    number: '01',
+    title: 'Download je export uit Moneybird',
+    parts: [
+      'Exporteer in Moneybird je administratie (relaties, inkoop- en verkoopfacturen, btw-overzichten en bijlagen). Je behoudt zelf altijd het originele bestand als back-up.',
+    ],
+  },
+  {
+    number: '02',
+    title: 'Upload je export naar bob',
+    titleParts: ['Upload je export naar ', 'bob'],
+    parts: [
+      'Zet het exportbestand klaar in ',
+      'bob',
+      '. Relaties worden automatisch ontdubbeld op btw-nummer en KvK-nummer, en btw-codes worden gekoppeld aan de rubrieken van Mijn Belastingdienst.',
+    ],
+  },
+  {
+    number: '03',
+    title: 'Automatische controle op kwartaaltotalen en 7-jaarsarchief',
+    parts: [
+      'Voordat je verder boekt, controleert ',
+      'bob',
+      ' of de ingelezen kwartalen overeenkomen met je eerdere totalen. Daarna worden alle documenten versleuteld bewaard voor de wettelijke bewaarplicht van 7 jaar.',
+    ],
+  },
+];
+
+const transfers = [
+  {
+    icon: 'tabler:users',
+    title: 'Relaties en contactgegevens',
+    parts: [
+      'Klanten en leveranciers met KvK-nummer, btw-id, adres en betaaltermijn. Dubbele schrijfwijzen van dezelfde leverancier worden samengevoegd.',
+    ],
+  },
+  {
+    icon: 'tabler:file-invoice',
+    title: 'Verkoop- en inkoopfacturen',
+    parts: [
+      'Doorlopende factuurnummers zonder gaten, creditnota’s, betaalstatussen en factuurregels met de oorspronkelijke factuurdatum.',
+    ],
+  },
+  {
+    icon: 'tabler:receipt-tax',
+    title: 'Btw-codes en kwartaaltotalen',
+    parts: [
+      'Binnenlandse btw (21%, 9%, 0%), EU btw verlegd (3b / 4b), import buiten de EU (4a) en KOR. Afgesloten kwartalen blijven vergrendeld.',
+    ],
+  },
+  {
+    icon: 'tabler:paperclip',
+    title: 'Bonnetjes en pdf-bijlagen',
+    parts: [
+      'Originele documenten verhuizen mee en worden versleuteld opgeslagen met een controlegetal, direct exporteerbaar voor je 7-jaarsarchief.',
+    ],
+  },
+];
+
+const faqItems = [
+  {
+    questionPlain: 'Moneybird gratis is gestopt of te duur geworden. Kan ik tussentijds overstappen?',
+    questionParts: ['Moneybird gratis is gestopt of te duur geworden. Kan ik tussentijds overstappen?'],
+    answerPlain:
+      'Ja. Je hoeft niet te wachten tot 1 januari. Met je Moneybird-export zet bob eerdere kwartalen over en controleert meteen of de kwartaaltotalen aansluiten, zodat je gewoon midden in het boekjaar verder kunt.',
+    answerParts: [
+      'Ja. Je hoeft niet te wachten tot 1 januari. Met je Moneybird-export zet ',
+      'bob',
+      ' eerdere kwartalen over en controleert meteen of de kwartaaltotalen aansluiten, zodat je gewoon midden in het boekjaar verder kunt.',
+    ],
+  },
+  {
+    questionPlain: 'Raak ik mijn oude facturen of het 7-jaarsarchief kwijt bij het overstappen?',
+    questionParts: ['Raak ik mijn oude facturen of het 7-jaarsarchief kwijt bij het overstappen?'],
+    answerPlain:
+      'Nee. Alle overgezette facturen, bonnen en documenten worden in bob versleuteld opgeslagen met een SHA-256-controlegetal en blijven exporteerbaar voor de wettelijke bewaarplicht van 7 jaar.',
+    answerParts: [
+      'Nee. Alle overgezette facturen, bonnen en documenten worden in ',
+      'bob',
+      ' versleuteld opgeslagen met een SHA-256-controlegetal en blijven exporteerbaar voor de wettelijke bewaarplicht van 7 jaar.',
+    ],
+  },
+  {
+    questionPlain: 'Wat doet bob anders dan Moneybird na de overstap?',
+    questionParts: ['Wat doet ', 'bob', ' anders dan Moneybird na de overstap?'],
+    answerPlain:
+      'In plaats van handmatig btw-codes, grootboekrekeningen en regels in te stellen, leest bob elke pdf of foto en zet een compleet boekingsvoorstel naast het origineel klaar. Pas na jouw klik wordt het vastgelegd. Eerlijk erbij: automatische bankkoppelingen en Digipoort volgen na v1.',
+    answerParts: [
+      'In plaats van handmatig btw-codes, grootboekrekeningen en regels in te stellen, leest ',
+      'bob',
+      ' elke pdf of foto en zet een compleet boekingsvoorstel naast het origineel klaar. Pas na jouw klik wordt het vastgelegd. Eerlijk erbij: automatische bankkoppelingen en Digipoort volgen na v1.',
+    ],
+  },
+  {
+    questionPlain: 'Is bob een accountant?',
+    questionParts: ['Is ', 'bob', ' een accountant?'],
+    answerPlain:
+      'Nee. “Accountant” (RA/AA) is een beschermde titel in Nederland. bob is een agentic AI-boekhouder en boekhoudprogramma voor eenmanszaken: jij blijft zelf verantwoordelijk voor je administratie en aangiften.',
+    answerParts: [
+      'Nee. “Accountant” (RA/AA) is een beschermde titel in Nederland. ',
+      'bob',
+      ' is een agentic AI-boekhouder en boekhoudprogramma voor eenmanszaken: jij blijft zelf verantwoordelijk voor je administratie en aangiften.',
+    ],
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.questionPlain,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answerPlain,
+    },
+  })),
+};
+---
+
+<Layout metadata={metadata} lang="nl">
+  <StructuredData slot="head" schema={faqSchema} />
+
+  <!-- Hero -->
+  <section class="relative overflow-x-clip">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12 md:pt-20 md:pb-14 text-center">
+      <h1
+        class="mx-auto max-w-3xl font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
+      >
+        Overstappen van Moneybird zonder opnieuw te beginnen.
+      </h1>
+      <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
+        Moneybird is een degelijk pakket, maar niet elke eenmanszaak zit te wachten op hogere maandkosten, verplichte
+        abonnementen voor basiszaken of tientallen mkb-menu’s. Neem je Moneybird-export mee naar{' '}<BobMark />{' '}en
+        laat je eerdere kwartalen direct controleren.
+      </p>
+      <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <a
+          href="#wachtlijst"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-semibold text-neutral-100 transition hover:bg-neutral-800 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300"
+        >
+          Zet mij op de wachtlijst
+        </a>
+        <a
+          href="#stappenplan"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-6 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          Bekijk het stappenplan
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Checklist -->
+  <section id="stappenplan" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          In 3 stappen je Moneybird-export overzetten
+        </h2>
+        <p class="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-muted text-pretty">
+          Je hoeft geen enkele factuur opnieuw over te typen en kunt op elk moment van het jaar overstappen.
+        </p>
+      </div>
+
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {
+          steps.map((step) => (
+            <li class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <span class="font-mono text-sm font-bold text-neutral-600 dark:text-neutral-400">{step.number}</span>
+              <h3 class="mt-2 text-lg font-bold tracking-tight text-heading text-balance">
+                {step.titleParts ? step.titleParts.map((part) => (part === 'bob' ? <BobMark /> : part)) : step.title}
+              </h3>
+              <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
+                {step.parts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- What Transfers Cleanly -->
+  <section class="border-t border-neutral-300/80 bg-[#e2e2e2]/45 dark:border-neutral-800 dark:bg-neutral-900/40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Wat er netjes meeverhuist naar{' '}<BobMark />
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 max-w-4xl mx-auto">
+        {
+          transfers.map(({ icon, title, parts }) => (
+            <div class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <div class="flex items-start gap-2.5">
+                <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
+              </div>
+              <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
+                {parts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/moneybird-alternatief"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Vergelijk{' '}<BobMark />{' '}met Moneybird</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/btw-aangifte-eenmanszaak"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Btw-aangifte (1a–5g)</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/btw-calculator-eenmanszaak"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Btw- &amp; afschrijvingscalculator</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible FAQs -->
+  <section id="faq" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Veelgestelde vragen over overstappen
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl divide-y divide-neutral-300 dark:divide-neutral-800">
+        {
+          faqItems.map((item) => (
+            <details class="group" name="faq-overstappen-nl">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
+                  {item.questionParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+                </h3>
+                <Icon
+                  name="tabler:chevron-down"
+                  class="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div class="pb-5 pr-8">
+                <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
+                  {item.answerParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
+  <Waitlist
+    id="wachtlijst"
+    lang="nl"
+    title="Klaar om je Moneybird-export mee te nemen?"
+    subtitle={`Schrijf je in voor vroege toegang tot ${BOB_MARK_HTML}. Geef gerust aan dat je nu Moneybird gebruikt, dan zetten we je vooraan voor de import-bèta.`}
+    buttonLabel="Zet mij op de wachtlijst"
+  />
+</Layout>

@@ -103,13 +103,25 @@ const faqItems = [
     ],
   },
   {
+    id: 'jaaroverzicht-ib',
+    questionPlain: 'Maakt bob ook rapporten voor de aangifte inkomstenbelasting?',
+    questionParts: ['Maakt ', 'bob', ' ook rapporten voor de aangifte inkomstenbelasting?'],
+    answerPlain:
+      'Ja. bob genereert jaaroverzichten met je winst-en-verliesrekening, afschrijvingen op bedrijfsmiddelen, KIA en privégebruik. Zo kun je je aangifte inkomstenbelasting (vóór 1 mei) of je belastingadviseur direct van kloppende cijfers voorzien.',
+    answerParts: [
+      'Ja. ',
+      'bob',
+      ' genereert jaaroverzichten met je winst-en-verliesrekening, afschrijvingen op bedrijfsmiddelen, KIA en privégebruik. Zo kun je je aangifte inkomstenbelasting (vóór 1 mei) of je belastingadviseur direct van kloppende cijfers voorzien.',
+    ],
+  },
+  {
     id: 'scope-v1',
     questionPlain: 'Wat zit er bewust nog niet in v1?',
     questionParts: ['Wat zit er bewust nog niet in v1?'],
     answerPlain:
-      'v1 richt zich op foutloze inkoop met AI, verkoopfacturen, offertes, bedrijfsmiddelen en kwartaal-btw. Automatische bankkoppelingen, Digipoort en inkomstenbelasting volgen later.',
+      'v1 richt zich op foutloze inkoop met AI, verkoopfacturen, offertes, bedrijfsmiddelen, kwartaal-btw en jaaroverzichten voor je aangifte inkomstenbelasting. Automatische bankkoppelingen en direct indienen via Digipoort volgen later.',
     answerParts: [
-      'v1 richt zich op foutloze inkoop met AI, verkoopfacturen, offertes, bedrijfsmiddelen en kwartaal-btw. Automatische bankkoppelingen, Digipoort en inkomstenbelasting volgen later.',
+      'v1 richt zich op foutloze inkoop met AI, verkoopfacturen, offertes, bedrijfsmiddelen, kwartaal-btw en jaaroverzichten voor je aangifte inkomstenbelasting. Automatische bankkoppelingen en direct indienen via Digipoort volgen later.',
     ],
   },
 ];
@@ -174,8 +186,9 @@ const structuredData = [
       </h1>
 
       <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
-        Upload een bon, vraag je btw-stand op of maak een factuur.{' '}<BobMark /> leest je administratie, bereidt elke boeking
-        voor en herinnert je aan je btw-aangifte. Jij bevestigt alleen.
+        Upload een bon, vraag je btw-stand op of maak een factuur.{' '}<BobMark />{' '}leest je administratie, bereidt
+        elke boeking en het jaaroverzicht voor je aangifte inkomstenbelasting voor en herinnert je aan je deadlines. Jij
+        bevestigt alleen.
       </p>
 
       <div class="mt-7 sm:mt-8">
@@ -224,19 +237,33 @@ const structuredData = [
         }
       </div>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
         <a
           href="/moneybird-alternatief"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
         >
-          <span>Moneybird-alternatief</span>
+          <span>Moneybird alternatief</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/overstappen-van-moneybird"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Overstappen van Moneybird</span>
           <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
         </a>
         <a
           href="/btw-aangifte-eenmanszaak"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
         >
-          <span>Btw-aangifte eenmanszaak (1a–5g)</span>
+          <span>Btw-aangifte (1a–5g)</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/btw-calculator-eenmanszaak"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Btw- &amp; afschrijvingscalculator</span>
           <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
         </a>
       </div>

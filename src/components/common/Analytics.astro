@@ -9,7 +9,7 @@ const scriptType = partytown ? 'text/partytown' : undefined;
 {id && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`} type={scriptType} />}
 
 <script is:inline id="ga-init" data-id={id} type={id ? scriptType : undefined}>
-  if (document.getElementById('ga-init').dataset.id) {
+  if (document.getElementById('ga-init')?.dataset.id) {
     var d = document.getElementById('ga-init').dataset.id;
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () {
@@ -17,5 +17,16 @@ const scriptType = partytown ? 'text/partytown' : undefined;
     };
     window.gtag('js', new Date());
     window.gtag('config', d);
+
+    if (!window.__bobGaTransitionsBound) {
+      window.__bobGaTransitionsBound = true;
+      document.addEventListener('astro:after-swap', function () {
+        if (typeof window.gtag === 'function') {
+          window.gtag('config', d, {
+            page_path: window.location.pathname + window.location.search,
+          });
+        }
+      });
+    }
   }
 </script>

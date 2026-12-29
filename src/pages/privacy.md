@@ -14,9 +14,13 @@ Wanneer je je inschrijft voor de wachtlijst op `bobboekt.nl`, verwerken we uitsl
 
 - **Je e-mailadres** (verplicht): om je te kunnen mailen zodra vroege toegang (bèta) opengaat.
 - **Je huidige boekhoudmethode** (optioneel, bijv. Moneybird of Excel): zodat we weten waar Nederlandse eenmanszaken het meeste behoefte aan hebben.
-- **Herkomstgegevens van je inschrijving** (welke pagina op `bobboekt.nl`, eventuele UTM-parameters en landcode via Cloudflare): om te begrijpen hoe bezoekers ons vinden. We slaan geen advertentieprofielen op en gebruiken geen trackingcookies van derden.
+- **Herkomstgegevens van je inschrijving** (welke pagina op `bobboekt.nl`, eventuele UTM-parameters en landcode via Cloudflare): om te begrijpen hoe bezoekers ons vinden. We slaan geen advertentieprofielen op.
 
-## 2. Waarvoor gebruiken we je gegevens?
+## 2. Website-statistieken (Google Analytics 4)
+
+Op `bobboekt.nl` gebruiken we **Google Analytics 4** uitsluitend om anoniem bezoekersinteresse en paginaprestaties te meten (zoals welke pagina's en hulpmiddelen het best gelezen worden). We bouwen geen advertentieprofielen op, koppelen geen advertentienetwerken en verkopen geen gegevens aan derden.
+
+## 3. Waarvoor gebruiken we je gegevens?
 
 We gebruiken je e-mailadres **alleen** om:
 
@@ -25,11 +29,11 @@ We gebruiken je e-mailadres **alleen** om:
 
 We verkopen of verhuren je gegevens nooit aan derden en sturen geen ongewenste marketingnieuwsbrieven.
 
-## 3. Waar worden gegevens opgeslagen?
+## 4. Waar worden gegevens opgeslagen?
 
 Deze website en de wachtlijst draaien op infrastructuur van **Cloudflare** (Cloudflare Pages en Cloudflare D1). Voor de latere boekhoudapplicatie zelf gebruiken we geïsoleerde databases per onderneming in Europa, versleutelde documentopslag en AI-aanbieders zonder dataretentie of modeltraining. Daarvan publiceren we bij lancering een aparte verwerkersovereenkomst en subverwerkerslijst.
 
-## 4. Bewaartermijn en jouw rechten (AVG / GDPR)
+## 5. Bewaartermijn en jouw rechten (AVG / GDPR)
 
 We bewaren wachtlijstgegevens totdat de bèta-uitnodigingen zijn verstuurd of totdat je vraagt om verwijdering. Je hebt op grond van de AVG recht op inzage, correctie en verwijdering van je gegevens.
 

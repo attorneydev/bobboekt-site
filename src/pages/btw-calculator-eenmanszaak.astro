@@ -1,0 +1,209 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Waitlist from '~/components/widgets/Waitlist.astro';
+import BobMark from '~/components/ui/BobMark.astro';
+import VatAssetCalculator from '~/components/widgets/VatAssetCalculator.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
+
+const metadata = {
+  title: 'Btw-calculator eenmanszaak, afschrijving (€ 450) & KOR | bob',
+  description:
+    'Gratis calculator voor Nederlandse eenmanszaken (zzp): bereken je kwartaal-btw (rubrieken 1a, 4b en 5b), afschrijving en KIA vanaf € 450 excl. btw, en de KOR-drempel van € 20.000.',
+};
+
+const explanations = [
+  {
+    icon: 'tabler:calculator',
+    title: 'Btw-rubrieken 1a, 4b en 5b',
+    parts: [
+      'Op je omzet in Nederland bereken je meestal 21% btw (rubriek 1a). Bij zakelijke EU-facturen met btw verlegd tel je de verlegde btw op in rubriek 4b en trek je hetzelfde bedrag direct weer af als voorbelasting in rubriek 5b.',
+    ],
+  },
+  {
+    icon: 'tabler:device-laptop',
+    title: '€ 450-drempel, afschrijving en KIA',
+    parts: [
+      'Een zakelijk bedrijfsmiddel vanaf € 450 excl. btw trek je niet in één keer af, maar schrijf je over minimaal 5 jaar af. Investeer je op jaarbasis genoeg in bedrijfsmiddelen, dan kom je mogelijk ook in aanmerking voor de kleinschaligheidsinvesteringsaftrek (KIA).',
+    ],
+  },
+  {
+    icon: 'tabler:scale',
+    title: 'Kleineondernemersregeling (KOR € 20.000)',
+    parts: [
+      'Blijft je jaarlijkse belaste omzet onder € 20.000, dan kun je kiezen voor de KOR. Je rekent dan geen btw op je facturen, doet in principe geen kwartaalaangifte, maar mag ook geen btw op zakelijke kosten aftrekken.',
+    ],
+  },
+];
+
+const faqItems = [
+  {
+    questionPlain: 'Hoe bereken ik mijn btw-aangifte als eenmanszaak?',
+    questionParts: ['Hoe bereken ik mijn btw-aangifte als eenmanszaak?'],
+    answerPlain:
+      'Tel je ontvangen btw op binnenlandse facturen (rubriek 1a/1b) op bij eventueel verlegde btw uit het buitenland (4a/4b). Trek daarvan je aftrekbare voorbelasting (rubriek 5b) af. Het verschil betaal je aan de Belastingdienst of krijg je terug.',
+    answerParts: [
+      'Tel je ontvangen btw op binnenlandse facturen (rubriek 1a/1b) op bij eventueel verlegde btw uit het buitenland (4a/4b). Trek daarvan je aftrekbare voorbelasting (rubriek 5b) af. Het verschil betaal je aan de Belastingdienst of krijg je terug.',
+    ],
+  },
+  {
+    questionPlain: 'Wanneer moet ik een zakelijke aankoop afschrijven in plaats van direct aftrekken?',
+    questionParts: ['Wanneer moet ik een zakelijke aankoop afschrijven in plaats van direct aftrekken?'],
+    answerPlain:
+      'Als een bedrijfsmiddel € 450 of meer kost (exclusief btw) en je het langer dan één jaar zakelijk gebruikt, zoals een laptop, camera of bureau. Afschrijven gebeurt meestal lineair in 5 jaar, rekening houdend met een eventuele restwaarde.',
+    answerParts: [
+      'Als een bedrijfsmiddel € 450 of meer kost (exclusief btw) en je het langer dan één jaar zakelijk gebruikt, zoals een laptop, camera of bureau. Afschrijven gebeurt meestal lineair in 5 jaar, rekening houdend met een eventuele restwaarde.',
+    ],
+  },
+  {
+    questionPlain: 'Is de KOR altijd voordelig bij een omzet onder € 20.000?',
+    questionParts: ['Is de KOR altijd voordelig bij een omzet onder € 20.000?'],
+    answerPlain:
+      'Niet altijd. Werk je vooral voor zakelijke klanten en maak je veel kosten met 21% btw, dan ben je zonder KOR vaak voordeliger uit omdat je de voorbelasting op inkoopfacturen kunt terugvragen.',
+    answerParts: [
+      'Niet altijd. Werk je vooral voor zakelijke klanten en maak je veel kosten met 21% btw, dan ben je zonder KOR vaak voordeliger uit omdat je de voorbelasting op inkoopfacturen kunt terugvragen.',
+    ],
+  },
+  {
+    questionPlain: 'Doet bob deze berekeningen automatisch op basis van mijn facturen?',
+    questionParts: ['Doet ', 'bob', ' deze berekeningen automatisch op basis van mijn facturen?'],
+    answerPlain:
+      'Ja. In bob worden elke factuur en bon direct gekoppeld aan de juiste btw-rubriek (1a t/m 5g), de € 450-drempel voor afschrijving en je jaaroverzicht voor de aangifte inkomstenbelasting. Jij controleert en bevestigt alleen.',
+    answerParts: [
+      'Ja. In ',
+      'bob',
+      ' worden elke factuur en bon direct gekoppeld aan de juiste btw-rubriek (1a t/m 5g), de € 450-drempel voor afschrijving en je jaaroverzicht voor de aangifte inkomstenbelasting. Jij controleert en bevestigt alleen.',
+    ],
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.questionPlain,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answerPlain,
+    },
+  })),
+};
+---
+
+<Layout metadata={metadata} lang="nl">
+  <StructuredData slot="head" schema={faqSchema} />
+
+  <!-- Hero -->
+  <section class="relative overflow-x-clip">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12 text-center">
+      <h1
+        class="mx-auto max-w-3xl font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
+      >
+        Btw-, afschrijvings- &amp; KOR-calculator voor zzp’ers.
+      </h1>
+      <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
+        Reken direct je kwartaal-btw (1a, 4b en 5b), de afschrijving en KIA vanaf € 450 excl. btw, en de KOR-grens van €
+        20.000 door. Indicatieve berekening, zonder account of e-mailadres.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <VatAssetCalculator lang="nl" id="calculator" />
+
+  <!-- 3-point Explanation -->
+  <section class="border-t border-neutral-300/80 bg-[#e2e2e2]/45 dark:border-neutral-800 dark:bg-neutral-900/40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Drie regels die elke eenmanszaak tegenkomt
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {
+          explanations.map(({ icon, title, parts }) => (
+            <div class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <div class="flex items-start gap-2.5">
+                <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
+              </div>
+              <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
+                {parts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/btw-aangifte-eenmanszaak"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Uitleg kwartaal-btw (1a–5g)</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/moneybird-alternatief"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Moneybird alternatief</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/overstappen-van-moneybird"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Overstappen van Moneybird</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible FAQs -->
+  <section id="faq" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Veelgestelde vragen over btw, afschrijven en KOR
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl divide-y divide-neutral-300 dark:divide-neutral-800">
+        {
+          faqItems.map((item) => (
+            <details class="group" name="faq-calc-nl">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
+                  {item.questionParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+                </h3>
+                <Icon
+                  name="tabler:chevron-down"
+                  class="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div class="pb-5 pr-8">
+                <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
+                  {item.answerParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
+  <Waitlist
+    id="wachtlijst"
+    lang="nl"
+    title="Nooit meer handmatig rekenen elk kwartaal?"
+    subtitle={`Meld je aan voor de wachtlijst van ${BOB_MARK_HTML}. Upload je facturen en laat rubrieken, afschrijvingen en jaaroverzichten automatisch voorbereiden.`}
+    buttonLabel="Zet mij op de wachtlijst"
+  />
+</Layout>

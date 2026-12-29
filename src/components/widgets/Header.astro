@@ -285,14 +285,23 @@ const persistKey = `header-${Array.from(
   const ROUTE_PAIRS: Array<[string, string]> = [
     ['/', '/en'],
     ['/moneybird-alternatief', '/en/moneybird-alternative'],
+    ['/overstappen-van-moneybird', '/en/switch-from-moneybird'],
     ['/btw-aangifte-eenmanszaak', '/en/dutch-vat-return'],
+    ['/btw-calculator-eenmanszaak', '/en/dutch-vat-calculator'],
     ['/privacy', '/en/privacy'],
     ['/voorwaarden', '/en/terms'],
   ];
 
+  const EXTRA_ALTERNATES: Record<string, { nl: string; en: string }> = {
+    '/en/dutch-bookkeeping-in-english': { nl: '/', en: '/en/dutch-bookkeeping-in-english' },
+  };
+
   const getAltHref = (pathname: string, target: 'nl' | 'en') => {
     const trimmed = pathname.replace(/^\/+|\/+$/g, '');
     const current = trimmed ? '/' + trimmed : '/';
+    if (EXTRA_ALTERNATES[current]) {
+      return EXTRA_ALTERNATES[current][target];
+    }
     for (const [nlPath, enPath] of ROUTE_PAIRS) {
       if (current === nlPath || current === enPath) {
         return target === 'en' ? enPath : nlPath;

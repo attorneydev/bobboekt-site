@@ -211,6 +211,13 @@ const copy =
           if (response.ok && data.ok) {
             statusEl.textContent = data.alreadyRegistered ? msgAlready : msgSuccess;
             emailInput.value = '';
+            const win = window as unknown as { gtag?: (...args: unknown[]) => void };
+            if (!data.alreadyRegistered && typeof win.gtag === 'function') {
+              win.gtag('event', 'waitlist_signup', {
+                page_path: window.location.pathname,
+                current_tool: checkedTool || 'none',
+              });
+            }
           } else {
             statusEl.textContent = data.error || msgError;
           }

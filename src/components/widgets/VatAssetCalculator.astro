@@ -1,0 +1,1006 @@
+---
+import { Icon } from 'astro-icon/components';
+import Headline from '~/components/ui/Headline.astro';
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+
+export interface Props {
+  lang?: 'nl' | 'en';
+  id?: string;
+  isDark?: boolean;
+  bg?: string;
+  classes?: {
+    container?: string;
+    headline?: Record<string, string>;
+  };
+}
+
+const {
+  lang = 'nl',
+  id = lang === 'en' ? 'vat-asset-calculator' : 'btw-calculator',
+  isDark = false,
+  bg = await Astro.slots.render('bg'),
+  classes = {},
+} = Astro.props;
+
+const isEn = lang === 'en';
+
+const copy = isEn
+  ? {
+      headlineTitle: 'Calculate VAT, assets, and KOR in seconds',
+      headlineSubtitle:
+        'Three practical calculators for Dutch sole proprietors (eenmanszaak / zzp). Numbers update live as you type.',
+      tablistLabel: 'Dutch tax calculators',
+      chromePath: 'bobboekt.nl / tools / calculator',
+      chromeBadge: 'Live calculator',
+      tabs: [
+        { key: 'btw', label: 'Quarterly VAT (1a / 4b / 5b)', icon: 'tabler:calculator' },
+        { key: 'asset', label: '€ 450 Asset & depreciation', icon: 'tabler:device-laptop' },
+        { key: 'kor', label: 'KOR check (€ 20,000)', icon: 'tabler:scale' },
+      ],
+      btw: {
+        inputsTitle: 'Quarterly figures (excl. VAT)',
+        omzet21Label: 'NL revenue 21% excl. VAT',
+        omzet21Hint: 'Standard Dutch rate (box 1a)',
+        omzet9Label: 'NL revenue 9% excl. VAT',
+        omzet9Hint: 'Reduced Dutch rate (box 1b)',
+        eu4bLabel: 'EU purchases reverse charge (4b, excl. VAT)',
+        eu4bHint: 'Software, hosting, or B2B services from EU suppliers',
+        nlInkoopLabel: 'NL business expenses (excl. VAT, 21%)',
+        nlInkoopHint: 'Deductible input VAT on Dutch purchases',
+        resultTitle: 'Indicative VAT return summary',
+        thRubric: 'VAT box',
+        thBase: 'Base',
+        thVat: 'VAT',
+        r1aText: 'Supplies/services at 21%',
+        r1bText: 'Supplies/services at 9%',
+        r4bText: 'EU reverse charge (21%)',
+        r5aText: 'VAT payable (1a + 1b + 4b)',
+        r5bText: 'Input VAT (NL + 4b)',
+        euInclPrefix: 'incl. ',
+        euInclSuffix: ' EU reverse charge',
+        labelPayable: 'Payable',
+        labelRefund: 'Refund',
+        roundingNote:
+          'Rounded to whole euros following Belastingdienst conventions (payable VAT rounded down, deductible VAT rounded up). Indicative only.',
+      },
+      asset: {
+        inputsTitle: 'Equipment or asset details',
+        costLabel: 'Purchase price excl. VAT',
+        costHint: 'The € 450 threshold applies per standalone business asset',
+        residualLabel: 'Residual value (excl. VAT)',
+        residualHint: 'Expected value at the end of depreciation (usually € 0)',
+        yearsLabel: 'Depreciation period (years)',
+        yearsHint: 'Minimum 5 years (max. 20% per year under Dutch rules)',
+        minYearsNote: 'Adjusted to the statutory minimum of 5 years (max. 20% per year).',
+        resultTitle: 'Treatment & depreciation schedule',
+        verdictDirect: 'Immediately deductible as a one-time business expense (below the € 450 threshold)',
+        verdictAsset: 'Fixed asset: mandatory depreciation (max. 20% per year, min. 5 years)',
+        directLabel: 'Direct expense (this year)',
+        depreciableBaseLabel: 'Depreciable base',
+        yearlyLabel: 'Yearly depreciation',
+        monthlyLabel: 'Monthly equivalent',
+        pctLabel: 'Annual rate of purchase price',
+        kiaTitle: 'KIA investment allowance',
+        kiaEligible:
+          'Counts toward the small-scale investment deduction (KIA) if your total qualifying annual investments exceed the threshold.',
+        kiaExcluded: 'Does not count toward KIA (only standalone business assets of € 450 excl. VAT or more qualify).',
+      },
+      kor: {
+        inputsTitle: 'Annual revenue estimate',
+        revenueLabel: 'Expected annual revenue excl. VAT',
+        revenueHint: 'Total Dutch-taxed turnover for the calendar year',
+        thresholdLabel: 'KOR threshold',
+        thresholdValue: '€ 20,000',
+        resultTitle: 'KOR eligibility verdict',
+        verdictEligible: 'Eligible for the KOR (small businesses scheme)',
+        verdictOver: 'Above the € 20,000 threshold: standard quarterly VAT return applies',
+        roomLabel: 'Remaining room under € 20,000',
+        excessLabel: 'Amount above € 20,000',
+        usageLabel: 'of € 20,000 threshold',
+        eligiblePoints: [
+          'No VAT charged on your sales invoices',
+          'No quarterly Dutch VAT return required',
+          'No input VAT deduction on business expenses',
+        ],
+        overPoints: [
+          'Charge VAT on your sales invoices (typically 21% or 9%)',
+          'File quarterly Dutch VAT returns in Mijn Belastingdienst',
+          'Input VAT on business expenses is deductible (box 5b)',
+        ],
+      },
+      disclaimer:
+        'Indicative calculation based on general Dutch tax rules. This is not tax advice; always verify final figures before filing in Mijn Belastingdienst.',
+    }
+  : {
+      headlineTitle: 'Reken btw, bedrijfsmiddelen en KOR direct door',
+      headlineSubtitle:
+        'Drie praktische rekentools voor Nederlandse eenmanszaken en zzp’ers. Alle bedragen worden direct herberekend.',
+      tablistLabel: 'Nederlandse belastingcalculators',
+      chromePath: 'bobboekt.nl / tools / calculator',
+      chromeBadge: 'Live calculator',
+      tabs: [
+        { key: 'btw', label: 'Kwartaal-btw (1a / 4b / 5b)', icon: 'tabler:calculator' },
+        { key: 'asset', label: '€ 450 Bedrijfsmiddel & afschrijving', icon: 'tabler:device-laptop' },
+        { key: 'kor', label: 'KOR-check (€ 20.000)', icon: 'tabler:scale' },
+      ],
+      btw: {
+        inputsTitle: 'Kwartaalcijfers (excl. btw)',
+        omzet21Label: 'Omzet NL 21% excl. btw',
+        omzet21Hint: 'Standaard Nederlandse tarief (rubriek 1a)',
+        omzet9Label: 'Omzet NL 9% excl. btw',
+        omzet9Hint: 'Verlaagde Nederlandse tarief (rubriek 1b)',
+        eu4bLabel: 'EU-inkopen btw verlegd (4b, excl. btw)',
+        eu4bHint: 'Software, hosting of B2B-diensten uit de EU',
+        nlInkoopLabel: 'NL zakelijke inkopen (excl. btw, 21%)',
+        nlInkoopHint: 'Aftrekbare voorbelasting op Nederlandse inkopen',
+        resultTitle: 'Indicatief btw-overzicht',
+        thRubric: 'Rubriek',
+        thBase: 'Grondslag',
+        thVat: 'Btw',
+        r1aText: 'Leveringen/diensten 21%',
+        r1bText: 'Leveringen/diensten 9%',
+        r4bText: 'EU btw verlegd (21%)',
+        r5aText: 'Verschuldigde btw (1a + 1b + 4b)',
+        r5bText: 'Voorbelasting (NL + 4b)',
+        euInclPrefix: 'incl. ',
+        euInclSuffix: ' EU verlegd',
+        labelPayable: 'Te betalen',
+        labelRefund: 'Terug te ontvangen',
+        roundingNote:
+          'Afgerond op hele euro’s volgens de Belastingdienst-regel (te betalen btw naar beneden, aftrekbare btw naar boven). Indicatief.',
+      },
+      asset: {
+        inputsTitle: 'Gegevens bedrijfsmiddel',
+        costLabel: 'Aanschafprijs excl. btw',
+        costHint: 'De drempel van € 450 geldt per los bedrijfsmiddel',
+        residualLabel: 'Restwaarde (excl. btw)',
+        residualHint: 'Verwachte waarde aan het einde van de looptijd (meestal € 0)',
+        yearsLabel: 'Afschrijvingsduur in jaren',
+        yearsHint: 'Minimaal 5 jaar (max. 20% per jaar volgens fiscale regels)',
+        minYearsNote: 'Aangepast naar het fiscale minimum van 5 jaar (max. 20% per jaar).',
+        resultTitle: 'Verwerking & afschrijfschema',
+        verdictDirect: 'Direct aftrekbaar als zakelijke kosten in één keer (onder de € 450-drempel)',
+        verdictAsset: 'Bedrijfsmiddel: verplicht afschrijven (max. 20% per jaar, min. 5 jaar)',
+        directLabel: 'Directe kosten (dit jaar)',
+        depreciableBaseLabel: 'Af te schrijven bedrag',
+        yearlyLabel: 'Afschrijving per jaar',
+        monthlyLabel: 'Maandelijkse evenredigheid',
+        pctLabel: 'Percentage van aanschafprijs per jaar',
+        kiaTitle: 'Kleinschaligheidsinvesteringsaftrek (KIA)',
+        kiaEligible:
+          'Telt mee voor de kleinschaligheidsinvesteringsaftrek (KIA) als je jaarlijkse investeringen boven de drempel uitkomen.',
+        kiaExcluded: 'Telt niet mee voor de KIA (alleen bedrijfsmiddelen van € 450 excl. btw of meer tellen mee).',
+      },
+      kor: {
+        inputsTitle: 'Verwachte jaaromzet',
+        revenueLabel: 'Verwachte jaaromzet excl. btw',
+        revenueHint: 'Totale in Nederland belaste omzet in het kalenderjaar',
+        thresholdLabel: 'KOR-grens',
+        thresholdValue: '€ 20.000',
+        resultTitle: 'Uitkomst KOR-check',
+        verdictEligible: 'Je komt in aanmerking voor de KOR (kleineondernemersregeling)',
+        verdictOver: 'Boven de € 20.000-grens: reguliere btw-aangifte van toepassing',
+        roomLabel: 'Ruimte onder € 20.000',
+        excessLabel: 'Bedrag boven € 20.000',
+        usageLabel: 'van de € 20.000-grens',
+        eligiblePoints: [
+          'Geen btw rekenen op je verkoopfacturen',
+          'Geen kwartaalaangifte btw indienen',
+          'Geen voorbelasting aftrekken op zakelijke inkopen',
+        ],
+        overPoints: [
+          'Btw berekenen op je verkoopfacturen (meestal 21% of 9%)',
+          'Kwartaalaangifte btw indienen via Mijn Belastingdienst',
+          'Wel voorbelasting aftrekken op zakelijke inkopen (rubriek 5b)',
+        ],
+      },
+      disclaimer:
+        'Indicatieve berekening op basis van de algemene Nederlandse regels. Dit is geen fiscaal advies; controleer bedragen altijd vóór het indienen in Mijn Belastingdienst.',
+    };
+
+const config = {
+  lang,
+  locale: isEn ? 'en-US' : 'nl-NL',
+  btw: {
+    euInclPrefix: copy.btw.euInclPrefix,
+    euInclSuffix: copy.btw.euInclSuffix,
+    labelPayable: copy.btw.labelPayable,
+    labelRefund: copy.btw.labelRefund,
+  },
+  asset: {
+    verdictDirect: copy.asset.verdictDirect,
+    verdictAsset: copy.asset.verdictAsset,
+    kiaEligible: copy.asset.kiaEligible,
+    kiaExcluded: copy.asset.kiaExcluded,
+    directLabel: copy.asset.directLabel,
+    depreciableBaseLabel: copy.asset.depreciableBaseLabel,
+  },
+  kor: {
+    verdictEligible: copy.kor.verdictEligible,
+    verdictOver: copy.kor.verdictOver,
+    roomLabel: copy.kor.roomLabel,
+    excessLabel: copy.kor.excessLabel,
+    eligiblePoints: copy.kor.eligiblePoints,
+    overPoints: copy.kor.overPoints,
+  },
+};
+
+const inputClass =
+  'mt-1.5 block w-full rounded-lg border border-neutral-400/80 bg-[#ececec] px-3.5 py-2.5 font-mono text-sm sm:text-base font-semibold tabular-nums text-neutral-950 transition focus:border-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 dark:border-neutral-700 dark:bg-[#0d0d0f] dark:text-neutral-200 dark:focus:border-neutral-200 dark:focus-visible:ring-neutral-300';
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-7xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
+  <Headline title={copy.headlineTitle} subtitle={copy.headlineSubtitle} classes={classes?.headline} />
+
+  <div data-vat-calc data-calc-config={JSON.stringify(config)} class="mx-auto max-w-5xl min-w-0">
+    <!-- 3-tab selector -->
+    <div
+      role="tablist"
+      aria-label={copy.tablistLabel}
+      class="mb-6 flex flex-wrap justify-start sm:justify-center gap-2"
+    >
+      {
+        copy.tabs.map((tab, index) => (
+          <button
+            type="button"
+            role="tab"
+            id={`${id}-tab-${tab.key}`}
+            aria-controls={`${id}-panel-${tab.key}`}
+            aria-selected={index === 0 ? 'true' : 'false'}
+            tabindex={index === 0 ? 0 : -1}
+            data-calc-tab={tab.key}
+            class="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-[#e2e2e2] px-3.5 py-2 text-xs sm:text-sm font-semibold text-neutral-700 transition cursor-pointer hover:border-neutral-500 hover:text-neutral-950 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-700 aria-selected:border-neutral-950 aria-selected:bg-neutral-950 aria-selected:text-neutral-200 dark:border-neutral-800 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-600 dark:hover:text-neutral-100 dark:focus-visible:ring-neutral-300 dark:aria-selected:border-neutral-200 dark:aria-selected:bg-neutral-200 dark:aria-selected:text-neutral-950"
+          >
+            <Icon name={tab.icon} class="h-4 w-4 shrink-0" />
+            <span>{tab.label}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Single outer stage container (ZERO nested cards) -->
+    <div
+      class="overflow-hidden rounded-2xl border border-neutral-300 bg-[#e2e2e2] p-4 sm:p-6 dark:border-neutral-800 dark:bg-neutral-900/90"
+    >
+      <!-- Subtle chrome bar -->
+      <div
+        class="mb-5 flex flex-wrap items-center justify-between gap-2 border-b border-neutral-300 pb-3 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
+      >
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+          <span class="h-2.5 w-2.5 shrink-0 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+          <span class="ml-1 truncate font-mono">{copy.chromePath}</span>
+        </div>
+        <span class="font-mono text-xs font-semibold text-neutral-800 dark:text-neutral-200">{copy.chromeBadge}</span>
+      </div>
+
+      <!-- TAB 1: Quarterly VAT (1a / 4b / 5b) -->
+      <div
+        role="tabpanel"
+        id={`${id}-panel-btw`}
+        aria-labelledby={`${id}-tab-btw`}
+        data-calc-panel="btw"
+        tabindex="0"
+        class="focus:outline-none"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-neutral-300 dark:divide-neutral-800"
+        >
+          <!-- Inputs -->
+          <div class="lg:col-span-5 min-w-0 pb-6 lg:pb-0 lg:pr-6">
+            <h3 class="mb-4 font-heading text-sm font-bold text-heading">{copy.btw.inputsTitle}</h3>
+            <div class="space-y-4">
+              <div>
+                <label for={`${id}-omzet21`} class="block text-xs font-semibold text-heading">
+                  {copy.btw.omzet21Label}
+                </label>
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted"
+                  >
+                    €
+                  </span>
+                  <input
+                    id={`${id}-omzet21`}
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    value="12000"
+                    data-input="omzet21"
+                    class={`${inputClass} pl-8`}
+                  />
+                </div>
+                <p class="mt-1 text-xs text-muted">{copy.btw.omzet21Hint}</p>
+              </div>
+
+              <div>
+                <label for={`${id}-omzet9`} class="block text-xs font-semibold text-heading">
+                  {copy.btw.omzet9Label}
+                </label>
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted"
+                  >
+                    €
+                  </span>
+                  <input
+                    id={`${id}-omzet9`}
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    value="0"
+                    data-input="omzet9"
+                    class={`${inputClass} pl-8`}
+                  />
+                </div>
+                <p class="mt-1 text-xs text-muted">{copy.btw.omzet9Hint}</p>
+              </div>
+
+              <div>
+                <label for={`${id}-eu4b`} class="block text-xs font-semibold text-heading">
+                  {copy.btw.eu4bLabel}
+                </label>
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted"
+                  >
+                    €
+                  </span>
+                  <input
+                    id={`${id}-eu4b`}
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    value="200"
+                    data-input="eu4b"
+                    class={`${inputClass} pl-8`}
+                  />
+                </div>
+                <p class="mt-1 text-xs text-muted">{copy.btw.eu4bHint}</p>
+              </div>
+
+              <div>
+                <label for={`${id}-nlInkoop`} class="block text-xs font-semibold text-heading">
+                  {copy.btw.nlInkoopLabel}
+                </label>
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted"
+                  >
+                    €
+                  </span>
+                  <input
+                    id={`${id}-nlInkoop`}
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    value="2400"
+                    data-input="nlInkoop"
+                    class={`${inputClass} pl-8`}
+                  />
+                </div>
+                <p class="mt-1 text-xs text-muted">{copy.btw.nlInkoopHint}</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output table -->
+          <div class="lg:col-span-7 min-w-0 pt-6 lg:pt-0 lg:pl-6 flex flex-col justify-between">
+            <div>
+              <h3 class="mb-4 font-heading text-sm font-bold text-heading">{copy.btw.resultTitle}</h3>
+              <div class="overflow-x-auto border-y border-neutral-300 dark:border-neutral-800">
+                <table class="w-full min-w-[280px] text-left text-xs sm:text-sm">
+                  <thead class="border-b border-neutral-300 text-xs font-semibold text-muted dark:border-neutral-800">
+                    <tr>
+                      <th class="py-2.5 pr-3 font-semibold">{copy.btw.thRubric}</th>
+                      <th class="py-2.5 px-3 font-semibold text-right">{copy.btw.thBase}</th>
+                      <th class="py-2.5 pl-3 font-semibold text-right">{copy.btw.thVat}</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-neutral-300/80 dark:divide-neutral-800">
+                    <tr>
+                      <td class="py-3 pr-3 text-heading">
+                        <span class="font-mono font-semibold mr-1.5">1a</span>
+                        <span>{copy.btw.r1aText}</span>
+                      </td>
+                      <td
+                        class="py-3 px-3 text-right font-mono tabular-nums text-heading whitespace-nowrap"
+                        data-out="base1a"
+                      >
+                        {isEn ? '€ 12,000' : '€ 12.000'}
+                      </td>
+                      <td
+                        class="py-3 pl-3 text-right font-mono font-semibold tabular-nums text-heading whitespace-nowrap"
+                        data-out="vat1a"
+                      >
+                        {isEn ? '€ 2,520' : '€ 2.520'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 pr-3 text-heading">
+                        <span class="font-mono font-semibold mr-1.5">1b</span>
+                        <span>{copy.btw.r1bText}</span>
+                      </td>
+                      <td
+                        class="py-3 px-3 text-right font-mono tabular-nums text-heading whitespace-nowrap"
+                        data-out="base1b"
+                      >
+                        € 0
+                      </td>
+                      <td
+                        class="py-3 pl-3 text-right font-mono font-semibold tabular-nums text-heading whitespace-nowrap"
+                        data-out="vat1b"
+                      >
+                        € 0
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 pr-3 text-heading">
+                        <span class="font-mono font-semibold mr-1.5">4b</span>
+                        <span>{copy.btw.r4bText}</span>
+                      </td>
+                      <td
+                        class="py-3 px-3 text-right font-mono tabular-nums text-heading whitespace-nowrap"
+                        data-out="base4b"
+                      >
+                        € 200
+                      </td>
+                      <td
+                        class="py-3 pl-3 text-right font-mono font-semibold tabular-nums text-heading whitespace-nowrap"
+                        data-out="vat4b"
+                      >
+                        € 42
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 pr-3 text-muted">
+                        <span class="font-mono font-semibold text-heading mr-1.5">5a</span>
+                        <span>{copy.btw.r5aText}</span>
+                      </td>
+                      <td class="py-3 px-3 text-right font-mono text-muted">–</td>
+                      <td
+                        class="py-3 pl-3 text-right font-mono font-semibold tabular-nums text-heading whitespace-nowrap"
+                        data-out="vat5a"
+                      >
+                        {isEn ? '€ 2,562' : '€ 2.562'}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td class="py-3 pr-3 text-heading">
+                        <span class="font-mono font-semibold mr-1.5">5b</span>
+                        <span>{copy.btw.r5bText}</span>
+                        <span class="block sm:inline sm:ml-1 text-xs text-muted" data-out="euNote">
+                          ({copy.btw.euInclPrefix}€ 42{copy.btw.euInclSuffix})
+                        </span>
+                      </td>
+                      <td class="py-3 px-3 text-right font-mono text-muted">–</td>
+                      <td
+                        class="py-3 pl-3 text-right font-mono font-semibold tabular-nums text-heading whitespace-nowrap"
+                        data-out="vat5b"
+                      >
+                        − € 546
+                      </td>
+                    </tr>
+                  </tbody>
+                  <tfoot
+                    class="border-t-2 border-neutral-900 bg-neutral-950 text-neutral-200 dark:border-neutral-200 dark:bg-neutral-200 dark:text-neutral-950"
+                  >
+                    <tr>
+                      <td colspan="2" class="px-3 py-3.5 font-heading text-sm font-bold" data-out="saldoLabel">
+                        {copy.btw.labelPayable}
+                      </td>
+                      <td
+                        class="px-3 py-3.5 text-right font-mono text-lg font-extrabold tabular-nums whitespace-nowrap"
+                        data-out="saldoAmount"
+                      >
+                        {isEn ? '€ 2,016' : '€ 2.016'}
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </div>
+
+            <p class="mt-4 text-xs text-muted leading-relaxed text-pretty">{copy.btw.roundingNote}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: € 450 Asset & Depreciation -->
+      <div
+        role="tabpanel"
+        id={`${id}-panel-asset`}
+        aria-labelledby={`${id}-tab-asset`}
+        data-calc-panel="asset"
+        tabindex="0"
+        hidden
+        class="focus:outline-none"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-neutral-300 dark:divide-neutral-800"
+        >
+          <!-- Inputs -->
+          <div class="lg:col-span-5 min-w-0 pb-6 lg:pb-0 lg:pr-6">
+            <h3 class="mb-4 font-heading text-sm font-bold text-heading">{copy.asset.inputsTitle}</h3>
+            <div class="space-y-4">
+              <div>
+                <label for={`${id}-assetCost`} class="block text-xs font-semibold text-heading">
+                  {copy.asset.costLabel}
+                </label>
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted"
+                  >
+                    €
+                  </span>
+                  <input
+                    id={`${id}-assetCost`}
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    value="1899"
+                    data-input="assetCost"
+                    class={`${inputClass} pl-8`}
+                  />
+                </div>
+                <p class="mt-1 text-xs text-muted">{copy.asset.costHint}</p>
+              </div>
+
+              <div>
+                <label for={`${id}-assetResidual`} class="block text-xs font-semibold text-heading">
+                  {copy.asset.residualLabel}
+                </label>
+                <div class="relative">
+                  <span
+                    class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted"
+                  >
+                    €
+                  </span>
+                  <input
+                    id={`${id}-assetResidual`}
+                    type="number"
+                    min="0"
+                    step="any"
+                    inputmode="decimal"
+                    value="0"
+                    data-input="assetResidual"
+                    class={`${inputClass} pl-8`}
+                  />
+                </div>
+                <p class="mt-1 text-xs text-muted">{copy.asset.residualHint}</p>
+              </div>
+
+              <div>
+                <label for={`${id}-assetYears`} class="block text-xs font-semibold text-heading">
+                  {copy.asset.yearsLabel}
+                </label>
+                <input
+                  id={`${id}-assetYears`}
+                  type="number"
+                  min="5"
+                  step="1"
+                  inputmode="numeric"
+                  value="5"
+                  data-input="assetYears"
+                  class={inputClass}
+                />
+                <p class="mt-1 text-xs text-muted">{copy.asset.yearsHint}</p>
+                <p class="mt-1 text-xs font-semibold text-heading" data-out="assetMinYearsNote" hidden>
+                  {copy.asset.minYearsNote}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Output -->
+          <div class="lg:col-span-7 min-w-0 pt-6 lg:pt-0 lg:pl-6">
+            <h3 class="mb-4 font-heading text-sm font-bold text-heading">{copy.asset.resultTitle}</h3>
+
+            <div class="border-l-2 border-neutral-950 pl-4 py-1 mb-5 dark:border-neutral-200">
+              <p class="text-sm sm:text-base font-bold text-heading text-pretty" data-out="assetVerdict">
+                {copy.asset.verdictAsset}
+              </p>
+            </div>
+
+            <dl
+              class="divide-y divide-neutral-300/80 border-y border-neutral-300 text-sm dark:divide-neutral-800 dark:border-neutral-800"
+            >
+              <div class="flex items-center justify-between gap-3 py-3">
+                <dt class="text-muted" data-out="assetPrimaryLabel">{copy.asset.depreciableBaseLabel}</dt>
+                <dd class="font-mono font-semibold tabular-nums text-heading" data-out="assetPrimaryValue">
+                  {isEn ? '€ 1,899.00' : '€ 1.899,00'}
+                </dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-3" data-row="assetYearly">
+                <dt class="font-semibold text-heading">{copy.asset.yearlyLabel}</dt>
+                <dd
+                  class="font-mono text-base sm:text-lg font-extrabold tabular-nums text-heading"
+                  data-out="assetYearly"
+                >
+                  {isEn ? '€ 379.80' : '€ 379,80'}
+                </dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-3" data-row="assetMonthly">
+                <dt class="text-muted">{copy.asset.monthlyLabel}</dt>
+                <dd class="font-mono font-semibold tabular-nums text-heading" data-out="assetMonthly">
+                  {isEn ? '€ 31.65' : '€ 31,65'}
+                </dd>
+              </div>
+              <div class="flex items-center justify-between gap-3 py-3" data-row="assetPct">
+                <dt class="text-muted">{copy.asset.pctLabel}</dt>
+                <dd class="font-mono font-semibold tabular-nums text-heading" data-out="assetPct">
+                  {isEn ? '20.0%' : '20,0%'}
+                </dd>
+              </div>
+            </dl>
+
+            <div class="mt-4 pt-3 border-t border-neutral-300/80 dark:border-neutral-800">
+              <div class="text-xs font-bold text-heading">{copy.asset.kiaTitle}</div>
+              <p class="mt-1 text-xs sm:text-sm text-muted text-pretty" data-out="assetKiaNote">
+                {copy.asset.kiaEligible}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: KOR Check (€ 20,000) -->
+      <div
+        role="tabpanel"
+        id={`${id}-panel-kor`}
+        aria-labelledby={`${id}-tab-kor`}
+        data-calc-panel="kor"
+        tabindex="0"
+        hidden
+        class="focus:outline-none"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-neutral-300 dark:divide-neutral-800"
+        >
+          <!-- Input -->
+          <div class="lg:col-span-5 min-w-0 pb-6 lg:pb-0 lg:pr-6">
+            <h3 class="mb-4 font-heading text-sm font-bold text-heading">{copy.kor.inputsTitle}</h3>
+            <div>
+              <label for={`${id}-korRevenue`} class="block text-xs font-semibold text-heading">
+                {copy.kor.revenueLabel}
+              </label>
+              <div class="relative">
+                <span
+                  class="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-sm text-muted"
+                >
+                  €
+                </span>
+                <input
+                  id={`${id}-korRevenue`}
+                  type="number"
+                  min="0"
+                  step="any"
+                  inputmode="decimal"
+                  value="16500"
+                  data-input="korRevenue"
+                  class={`${inputClass} pl-8`}
+                />
+              </div>
+              <p class="mt-1 text-xs text-muted">{copy.kor.revenueHint}</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-neutral-300/80 dark:border-neutral-800">
+              <div class="flex items-baseline justify-between gap-2 text-xs">
+                <span class="text-muted">{copy.kor.thresholdLabel}</span>
+                <span class="font-mono font-bold tabular-nums text-heading">{copy.kor.thresholdValue}</span>
+              </div>
+              <div
+                class="mt-2 h-2 w-full overflow-hidden rounded-full bg-neutral-300 dark:bg-neutral-800"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="83"
+                data-out="korBarWrap"
+              >
+                <div
+                  class="h-full rounded-full bg-neutral-950 transition-all duration-150 dark:bg-neutral-200"
+                  style="width: 82.5%;"
+                  data-out="korBar"
+                >
+                </div>
+              </div>
+              <div class="mt-1.5 text-xs font-mono text-muted">
+                <span class="font-semibold text-heading tabular-nums" data-out="korPct">
+                  {isEn ? '82.5%' : '82,5%'}
+                </span>{' '}
+                <span>{copy.kor.usageLabel}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verdict -->
+          <div class="lg:col-span-7 min-w-0 pt-6 lg:pt-0 lg:pl-6">
+            <h3 class="mb-4 font-heading text-sm font-bold text-heading">{copy.kor.resultTitle}</h3>
+
+            <div class="border-l-2 border-neutral-950 pl-4 py-1 mb-5 dark:border-neutral-200">
+              <p class="text-sm sm:text-base font-bold text-heading text-pretty" data-out="korVerdict">
+                {copy.kor.verdictEligible}
+              </p>
+            </div>
+
+            <div
+              class="flex items-center justify-between gap-3 border-y border-neutral-300 py-3.5 text-sm dark:border-neutral-800"
+            >
+              <span class="text-muted" data-out="korDeltaLabel">{copy.kor.roomLabel}</span>
+              <span
+                class="font-mono text-base sm:text-lg font-extrabold tabular-nums text-heading"
+                data-out="korDeltaValue"
+              >
+                {isEn ? '€ 3,500' : '€ 3.500'}
+              </span>
+            </div>
+
+            <ul class="mt-2 divide-y divide-neutral-300/80 text-sm dark:divide-neutral-800" data-out="korList">
+              {
+                copy.kor.eligiblePoints.map((point) => (
+                  <li class="flex items-start gap-2.5 py-2.5">
+                    <Icon name="tabler:check" class="mt-0.5 h-4 w-4 shrink-0 text-heading" />
+                    <span class="text-heading">{point}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Global indicative disclaimer -->
+      <div class="mt-6 border-t border-neutral-300 pt-4 dark:border-neutral-800">
+        <p class="text-xs text-muted leading-relaxed text-pretty">{copy.disclaimer}</p>
+      </div>
+    </div>
+  </div>
+</WidgetWrapper>
+
+<script>
+  interface CalcConfig {
+    lang: 'nl' | 'en';
+    locale: string;
+    btw: {
+      euInclPrefix: string;
+      euInclSuffix: string;
+      labelPayable: string;
+      labelRefund: string;
+    };
+    asset: {
+      verdictDirect: string;
+      verdictAsset: string;
+      kiaEligible: string;
+      kiaExcluded: string;
+      directLabel: string;
+      depreciableBaseLabel: string;
+    };
+    kor: {
+      verdictEligible: string;
+      verdictOver: string;
+      roomLabel: string;
+      excessLabel: string;
+      eligiblePoints: string[];
+      overPoints: string[];
+    };
+  }
+
+  function initVatAssetCalculators() {
+    document.querySelectorAll<HTMLElement>('[data-vat-calc]').forEach((root) => {
+      if (root.dataset.initialized === 'true') return;
+      root.dataset.initialized = 'true';
+
+      let cfg: CalcConfig;
+      try {
+        cfg = JSON.parse(root.dataset.calcConfig || '{}') as CalcConfig;
+      } catch {
+        return;
+      }
+
+      const intFmt = new Intl.NumberFormat(cfg.locale, {
+        maximumFractionDigits: 0,
+      });
+      const decFmt = new Intl.NumberFormat(cfg.locale, {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      });
+      const pctFmt = new Intl.NumberFormat(cfg.locale, {
+        minimumFractionDigits: 1,
+        maximumFractionDigits: 1,
+      });
+
+      const euroInt = (n: number) => `€ ${intFmt.format(n)}`;
+      const euroDec = (n: number) => `€ ${decFmt.format(n)}`;
+
+      const readNum = (name: string): number => {
+        const el = root.querySelector<HTMLInputElement>(`[data-input="${name}"]`);
+        if (!el) return 0;
+        const parsed = parseFloat(el.value);
+        if (!Number.isFinite(parsed) || parsed < 0) return 0;
+        return parsed;
+      };
+
+      const setText = (name: string, value: string) => {
+        const el = root.querySelector<HTMLElement>(`[data-out="${name}"]`);
+        if (el) el.textContent = value;
+      };
+
+      // Tabs
+      const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-calc-tab]')];
+      const panels = [...root.querySelectorAll<HTMLElement>('[data-calc-panel]')];
+
+      const selectTab = (index: number, focus = false) => {
+        const target = tabs[index];
+        if (!target) return;
+        const key = target.dataset.calcTab;
+        tabs.forEach((tab, i) => {
+          const active = i === index;
+          tab.setAttribute('aria-selected', String(active));
+          tab.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.calcPanel !== key;
+        });
+        if (focus) target.focus();
+      };
+
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(index));
+        tab.addEventListener('keydown', (event) => {
+          const map: Record<string, number> = {
+            ArrowRight: index + 1,
+            ArrowLeft: index - 1,
+            Home: 0,
+            End: tabs.length - 1,
+          };
+          if (!(event.key in map)) return;
+          event.preventDefault();
+          selectTab((map[event.key] + tabs.length) % tabs.length, true);
+        });
+      });
+
+      // Calculator 1: Quarterly VAT
+      const updateBtw = () => {
+        const omzet21 = readNum('omzet21');
+        const omzet9 = readNum('omzet9');
+        const eu4b = readNum('eu4b');
+        const nlInkoop = readNum('nlInkoop');
+
+        const base1a = Math.floor(omzet21 + 1e-9);
+        const base1b = Math.floor(omzet9 + 1e-9);
+        const base4b = Math.floor(eu4b + 1e-9);
+
+        // Payable VAT rounded down to whole euros
+        const vat1a = Math.floor(omzet21 * 0.21 + 1e-9);
+        const vat1b = Math.floor(omzet9 * 0.09 + 1e-9);
+        const vat4b = Math.floor(eu4b * 0.21 + 1e-9);
+        const vat5a = vat1a + vat1b + vat4b;
+
+        // Deductible input VAT rounded up to whole euros
+        const nlInputRaw = nlInkoop * 0.21;
+        const euInputRaw = eu4b * 0.21;
+        const vat5b = nlInputRaw + euInputRaw > 0 ? Math.ceil(nlInputRaw + euInputRaw - 1e-9) : 0;
+
+        const saldo = vat5a - vat5b;
+
+        setText('base1a', euroInt(base1a));
+        setText('vat1a', euroInt(vat1a));
+        setText('base1b', euroInt(base1b));
+        setText('vat1b', euroInt(vat1b));
+        setText('base4b', euroInt(base4b));
+        setText('vat4b', euroInt(vat4b));
+        setText('vat5a', euroInt(vat5a));
+        setText('vat5b', vat5b > 0 ? `− ${euroInt(vat5b)}` : euroInt(0));
+        setText('euNote', `(${cfg.btw.euInclPrefix}${euroInt(vat4b)}${cfg.btw.euInclSuffix})`);
+
+        if (saldo >= 0) {
+          setText('saldoLabel', cfg.btw.labelPayable);
+          setText('saldoAmount', euroInt(saldo));
+        } else {
+          setText('saldoLabel', cfg.btw.labelRefund);
+          setText('saldoAmount', euroInt(Math.abs(saldo)));
+        }
+      };
+
+      // Calculator 2: € 450 Asset & Depreciation
+      const updateAsset = () => {
+        const cost = readNum('assetCost');
+        const residual = readNum('assetResidual');
+        const rawYearsInput = root.querySelector<HTMLInputElement>('[data-input="assetYears"]');
+        const rawYears = rawYearsInput ? parseFloat(rawYearsInput.value) : 5;
+        const isBelowMinYears = Number.isFinite(rawYears) && rawYears > 0 && rawYears < 5;
+        const safeYears = !Number.isFinite(rawYears) || rawYears < 5 ? 5 : rawYears;
+
+        const minYearsNote = root.querySelector<HTMLElement>('[data-out="assetMinYearsNote"]');
+        if (minYearsNote) minYearsNote.hidden = !isBelowMinYears;
+
+        const isAsset = cost >= 450;
+
+        const yearlyRow = root.querySelector<HTMLElement>('[data-row="assetYearly"]');
+        const monthlyRow = root.querySelector<HTMLElement>('[data-row="assetMonthly"]');
+        const pctRow = root.querySelector<HTMLElement>('[data-row="assetPct"]');
+
+        if (!isAsset) {
+          setText('assetVerdict', cfg.asset.verdictDirect);
+          setText('assetPrimaryLabel', cfg.asset.directLabel);
+          setText('assetPrimaryValue', euroDec(cost));
+          setText('assetYearly', euroDec(0));
+          setText('assetMonthly', euroDec(0));
+          setText('assetPct', `${pctFmt.format(0)}%`);
+          setText('assetKiaNote', cfg.asset.kiaExcluded);
+          if (yearlyRow) yearlyRow.hidden = true;
+          if (monthlyRow) monthlyRow.hidden = true;
+          if (pctRow) pctRow.hidden = true;
+        } else {
+          const depreciableBase = Math.max(0, cost - residual);
+          const yearly = depreciableBase / safeYears;
+          const monthly = yearly / 12;
+          const pct = cost > 0 ? (yearly / cost) * 100 : 0;
+
+          setText('assetVerdict', cfg.asset.verdictAsset);
+          setText('assetPrimaryLabel', cfg.asset.depreciableBaseLabel);
+          setText('assetPrimaryValue', euroDec(depreciableBase));
+          setText('assetYearly', euroDec(yearly));
+          setText('assetMonthly', euroDec(monthly));
+          setText('assetPct', `${pctFmt.format(pct)}%`);
+          setText('assetKiaNote', cfg.asset.kiaEligible);
+          if (yearlyRow) yearlyRow.hidden = false;
+          if (monthlyRow) monthlyRow.hidden = false;
+          if (pctRow) pctRow.hidden = false;
+        }
+      };
+
+      // Calculator 3: KOR Check (€ 20,000)
+      const updateKor = () => {
+        const threshold = 20000;
+        const revenue = readNum('korRevenue');
+        const eligible = revenue <= threshold;
+        const delta = Math.abs(threshold - revenue);
+        const pct = (revenue / threshold) * 100;
+        const barWidth = Math.min(100, Math.max(0, pct));
+
+        setText('korVerdict', eligible ? cfg.kor.verdictEligible : cfg.kor.verdictOver);
+        setText('korDeltaLabel', eligible ? cfg.kor.roomLabel : cfg.kor.excessLabel);
+        setText('korDeltaValue', euroInt(Math.round(delta)));
+        setText('korPct', `${pctFmt.format(pct)}%`);
+
+        const bar = root.querySelector<HTMLElement>('[data-out="korBar"]');
+        const barWrap = root.querySelector<HTMLElement>('[data-out="korBarWrap"]');
+        if (bar) bar.style.width = `${barWidth.toFixed(1)}%`;
+        if (barWrap) barWrap.setAttribute('aria-valuenow', String(Math.round(barWidth)));
+
+        const list = root.querySelector<HTMLElement>('[data-out="korList"]');
+        if (list) {
+          const points = eligible ? cfg.kor.eligiblePoints : cfg.kor.overPoints;
+          const items = list.querySelectorAll('li span');
+          points.forEach((point, i) => {
+            if (items[i]) items[i].textContent = point;
+          });
+        }
+      };
+
+      // Bind live input listeners
+      ['omzet21', 'omzet9', 'eu4b', 'nlInkoop'].forEach((name) => {
+        root.querySelector(`[data-input="${name}"]`)?.addEventListener('input', updateBtw);
+      });
+      ['assetCost', 'assetResidual', 'assetYears'].forEach((name) => {
+        root.querySelector(`[data-input="${name}"]`)?.addEventListener('input', updateAsset);
+      });
+      root.querySelector('[data-input="korRevenue"]')?.addEventListener('input', updateKor);
+
+      // Initial render (ensures formatted locale matches JS immediately)
+      updateBtw();
+      updateAsset();
+      updateKor();
+    });
+  }
+
+  initVatAssetCalculators();
+  document.addEventListener('astro:page-load', initVatAssetCalculators);
+</script>

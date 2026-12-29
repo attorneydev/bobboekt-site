@@ -1,0 +1,209 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Waitlist from '~/components/widgets/Waitlist.astro';
+import BobMark from '~/components/ui/BobMark.astro';
+import VatAssetCalculator from '~/components/widgets/VatAssetCalculator.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+import { BOB_MARK_HTML } from '~/utils/bobMark';
+
+const metadata = {
+  title: 'Dutch VAT calculator (btw-aangifte), €450 assets & KOR | bob',
+  description:
+    'Free calculator for Dutch freelancers (eenmanszaak / zzp): estimate quarterly VAT boxes (1a, 4b, 5b), €450 asset depreciation and KIA, and the €20,000 KOR exemption limit.',
+};
+
+const cheatSheet = [
+  {
+    icon: 'tabler:calculator',
+    title: 'Dutch VAT boxes 1a, 4b, and 5b',
+    parts: [
+      'Domestic Dutch services usually carry 21% VAT (box 1a). For EU reverse charge purchases (btw verlegd), you report the VAT owed in box 4b and claim the same amount back as input VAT (voorbelasting) in box 5b.',
+    ],
+  },
+  {
+    icon: 'tabler:device-laptop',
+    title: '€450 asset rule, depreciation, and KIA',
+    parts: [
+      'Business gear costing €450 or more excl. VAT (such as a laptop or monitor) is depreciated over at least 5 years instead of expensed all at once. Sufficient annual investments may also qualify for the small-scale investment deduction (KIA).',
+    ],
+  },
+  {
+    icon: 'tabler:scale',
+    title: 'KOR scheme (€20,000 annual limit)',
+    parts: [
+      'If your annual taxable turnover stays below €20,000, the small business scheme (KOR) lets you stop charging VAT and filing quarterly returns. The trade-off: you can no longer reclaim VAT on business expenses.',
+    ],
+  },
+];
+
+const faqItems = [
+  {
+    questionPlain: 'How is the Dutch quarterly VAT return (btw-aangifte) calculated?',
+    questionParts: ['How is the Dutch quarterly VAT return (btw-aangifte) calculated?'],
+    answerPlain:
+      'Add the VAT charged on domestic sales (boxes 1a/1b) to any reverse charge VAT from foreign purchases (4a/4b). Subtract your deductible input VAT (voorbelasting, box 5b). The net figure is what you pay or reclaim.',
+    answerParts: [
+      'Add the VAT charged on domestic sales (boxes 1a/1b) to any reverse charge VAT from foreign purchases (4a/4b). Subtract your deductible input VAT (voorbelasting, box 5b). The net figure is what you pay or reclaim.',
+    ],
+  },
+  {
+    questionPlain: 'What is the €450 depreciation threshold in the Netherlands?',
+    questionParts: ['What is the €450 depreciation threshold in the Netherlands?'],
+    answerPlain:
+      'If a business asset costs €450 or more excluding VAT and lasts longer than a year, the Belastingdienst treats it as a fixed asset (bedrijfsmiddel). You typically depreciate it straight-line over 5 years after accounting for residual value.',
+    answerParts: [
+      'If a business asset costs €450 or more excluding VAT and lasts longer than a year, the Belastingdienst treats it as a fixed asset (bedrijfsmiddel). You typically depreciate it straight-line over 5 years after accounting for residual value.',
+    ],
+  },
+  {
+    questionPlain: 'Should I opt into the Dutch KOR scheme under €20,000?',
+    questionParts: ['Should I opt into the Dutch KOR scheme under €20,000?'],
+    answerPlain:
+      'Not always. If most of your clients are businesses (who reclaim VAT anyway) and you buy equipment or software with 21% Dutch VAT, staying outside KOR is often better because you can deduct input VAT.',
+    answerParts: [
+      'Not always. If most of your clients are businesses (who reclaim VAT anyway) and you buy equipment or software with 21% Dutch VAT, staying outside KOR is often better because you can deduct input VAT.',
+    ],
+  },
+  {
+    questionPlain: 'Does bob calculate all of this automatically from my invoices?',
+    questionParts: ['Does ', 'bob', ' calculate all of this automatically from my invoices?'],
+    answerPlain:
+      'Yes. bob assigns every uploaded receipt and invoice to the exact Dutch VAT box (1a–5g), tracks the €450 asset depreciation threshold, and builds year-end reports for your Dutch income tax filing (aangifte inkomstenbelasting).',
+    answerParts: [
+      'Yes. ',
+      'bob',
+      ' assigns every uploaded receipt and invoice to the exact Dutch VAT box (1a–5g), tracks the €450 asset depreciation threshold, and builds year-end reports for your Dutch income tax filing (aangifte inkomstenbelasting).',
+    ],
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.questionPlain,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answerPlain,
+    },
+  })),
+};
+---
+
+<Layout metadata={metadata} lang="en">
+  <StructuredData slot="head" schema={faqSchema} />
+
+  <!-- Hero -->
+  <section class="relative overflow-x-clip">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-8 sm:pt-16 sm:pb-10 md:pt-20 md:pb-12 text-center">
+      <h1
+        class="mx-auto max-w-3xl font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
+      >
+        Dutch VAT, €450 asset &amp; KOR calculator for freelancers.
+      </h1>
+      <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
+        Quickly estimate your quarterly Dutch VAT return (boxes 1a, 4b, and 5b), straight-line depreciation and KIA
+        above €450 excl. VAT, and whether the €20,000 KOR scheme fits. Indicative figures, no signup needed.
+      </p>
+    </div>
+  </section>
+
+  <!-- Interactive Calculator -->
+  <VatAssetCalculator lang="en" id="calculator" />
+
+  <!-- Expat Cheat Sheet -->
+  <section class="border-t border-neutral-300/80 bg-[#e2e2e2]/45 dark:border-neutral-800 dark:bg-neutral-900/40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Quick cheat sheet for Dutch sole proprietors
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {
+          cheatSheet.map(({ icon, title, parts }) => (
+            <div class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <div class="flex items-start gap-2.5">
+                <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
+              </div>
+              <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
+                {parts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href="/en/dutch-vat-return"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Dutch VAT return (1a–5g)</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/en/dutch-bookkeeping-in-english"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Dutch bookkeeping in English</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/en/switch-from-moneybird"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Switch from Moneybird</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible FAQs -->
+  <section id="faq" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Questions about Dutch VAT, depreciation &amp; KOR
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl divide-y divide-neutral-300 dark:divide-neutral-800">
+        {
+          faqItems.map((item) => (
+            <details class="group" name="faq-calc-en">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
+                  {item.questionParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+                </h3>
+                <Icon
+                  name="tabler:chevron-down"
+                  class="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div class="pb-5 pr-8">
+                <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
+                  {item.answerParts.map((part) => (part === 'bob' ? <BobMark /> : part))}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
+  <Waitlist
+    id="waitlist"
+    lang="en"
+    title="Stop doing Dutch VAT math by hand every quarter."
+    subtitle={`Join the ${BOB_MARK_HTML} waitlist. Upload your invoices and get VAT boxes, depreciation schedules, and year-end reports prepared automatically.`}
+    buttonLabel="Join the waitlist"
+  />
+</Layout>

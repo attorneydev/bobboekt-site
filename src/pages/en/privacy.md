@@ -14,9 +14,13 @@ When you join the waitlist on `bobboekt.nl`, we only process:
 
 - **Your email address** (required): so we can notify you when early access (beta) opens.
 - **Your current bookkeeping method** (optional, e.g. Moneybird or spreadsheets): so we understand what freelancers in the Netherlands need most, including smooth Moneybird export migration.
-- **Signup attribution details** (which page on `bobboekt.nl`, optional UTM parameters, and country code via Cloudflare): to understand how visitors find us. We do not build advertising profiles or use third-party tracking cookies.
+- **Signup attribution details** (which page on `bobboekt.nl`, optional UTM parameters, and country code via Cloudflare): to understand how visitors find us. We do not build advertising profiles.
 
-## 2. How do we use your data?
+## 2. Website analytics (Google Analytics 4)
+
+`bobboekt.nl` uses **Google Analytics 4** solely to measure anonymous visitor interest and page performance (such as which guides and tools are most helpful). We do not build advertising profiles, run ad retargeting, or sell data to third parties.
+
+## 3. How do we use your data?
 
 We use your email address **solely** to:
 
@@ -25,11 +29,11 @@ We use your email address **solely** to:
 
 We never sell or rent your data to third parties and we do not send unsolicited marketing newsletters.
 
-## 3. Where is your data stored?
+## 4. Where is your data stored?
 
 This website and the waitlist run on **Cloudflare** infrastructure (Cloudflare Pages and Cloudflare D1). For the bookkeeping application itself, we use isolated databases per business in Europe, encrypted document storage, and zero-retention AI providers that never train models on your data. At launch, we will publish a full Data Processing Agreement (DPA) and sub-processor list.
 
-## 4. Retention and your rights (GDPR / AVG)
+## 5. Retention and your rights (GDPR / AVG)
 
 We keep waitlist entries until beta invitations have been sent or until you ask us to delete your data. Under the GDPR (Dutch AVG), you have the right to access, correct, and delete your personal data.
 

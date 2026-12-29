@@ -6,10 +6,19 @@ export type SiteLang = 'nl' | 'en';
 export const ROUTE_PAIRS: Array<[string, string]> = [
   ['/', '/en'],
   ['/moneybird-alternatief', '/en/moneybird-alternative'],
+  ['/overstappen-van-moneybird', '/en/switch-from-moneybird'],
   ['/btw-aangifte-eenmanszaak', '/en/dutch-vat-return'],
+  ['/btw-calculator-eenmanszaak', '/en/dutch-vat-calculator'],
   ['/privacy', '/en/privacy'],
   ['/voorwaarden', '/en/terms'],
 ];
+
+const EXTRA_ALTERNATES: Record<string, Record<SiteLang, string>> = {
+  '/en/dutch-bookkeeping-in-english': {
+    nl: '/',
+    en: '/en/dutch-bookkeeping-in-english',
+  },
+};
 
 const normalizePath = (pathname: string): string => {
   const trimmed = trimSlash(pathname);
@@ -18,6 +27,9 @@ const normalizePath = (pathname: string): string => {
 
 export function getAlternatePath(pathname: string, targetLang: SiteLang): string {
   const current = normalizePath(pathname);
+  if (current in EXTRA_ALTERNATES) {
+    return getPermalink(EXTRA_ALTERNATES[current][targetLang]);
+  }
   for (const [nlPath, enPath] of ROUTE_PAIRS) {
     if (current === nlPath || current === enPath) {
       return getPermalink(targetLang === 'en' ? enPath : nlPath);
@@ -105,7 +117,10 @@ export function getFooterData(lang: SiteLang) {
           title: 'For sole proprietors',
           links: [
             { text: 'Moneybird alternative', href: getPermalink('/en/moneybird-alternative') },
-            { text: 'Dutch VAT return', href: getPermalink('/en/dutch-vat-return') },
+            { text: 'Switch from Moneybird', href: getPermalink('/en/switch-from-moneybird') },
+            { text: 'Dutch bookkeeping in English', href: getPermalink('/en/dutch-bookkeeping-in-english') },
+            { text: 'Dutch VAT return (1a–5g)', href: getPermalink('/en/dutch-vat-return') },
+            { text: 'Dutch VAT & asset calculator', href: getPermalink('/en/dutch-vat-calculator') },
           ],
         },
         {
@@ -142,7 +157,9 @@ export function getFooterData(lang: SiteLang) {
         title: 'Voor eenmanszaken',
         links: [
           { text: 'Moneybird alternatief', href: getPermalink('/moneybird-alternatief') },
+          { text: 'Overstappen van Moneybird', href: getPermalink('/overstappen-van-moneybird') },
           { text: 'Btw-aangifte eenmanszaak', href: getPermalink('/btw-aangifte-eenmanszaak') },
+          { text: 'Btw- & afschrijvingscalculator', href: getPermalink('/btw-calculator-eenmanszaak') },
         ],
       },
       {

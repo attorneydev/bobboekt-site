@@ -100,12 +100,23 @@ const faqItems = [
     ],
   },
   {
+    questionPlain: 'Does bob generate year-end reports for Dutch income tax?',
+    questionParts: ['Does ', 'bob', ' generate year-end reports for Dutch income tax?'],
+    answerPlain:
+      'Yes. bob prepares year-end reports covering profit and loss, fixed asset depreciation, KIA, and private-use summaries, ready for your Dutch income tax filing (aangifte inkomstenbelasting, due 1 May) or your tax advisor.',
+    answerParts: [
+      'Yes. ',
+      'bob',
+      ' prepares year-end reports covering profit and loss, fixed asset depreciation, KIA, and private-use summaries, ready for your Dutch income tax filing (aangifte inkomstenbelasting, due 1 May) or your tax advisor.',
+    ],
+  },
+  {
     questionPlain: 'What is intentionally left out of v1?',
     questionParts: ['What is intentionally left out of v1?'],
     answerPlain:
-      'v1 focuses on rock-solid AI purchase processing, sales invoices, quotes, business assets, and the Dutch quarterly VAT return (btw-aangifte). Live bank feeds, direct Digipoort filing, and annual income tax come later.',
+      'v1 focuses on rock-solid AI purchase processing, sales invoices, quotes, business assets, the Dutch quarterly VAT return (btw-aangifte), and year-end reports for your income tax return. Live bank feeds and direct Digipoort filing come later.',
     answerParts: [
-      'v1 focuses on rock-solid AI purchase processing, sales invoices, quotes, business assets, and the Dutch quarterly VAT return (btw-aangifte). Live bank feeds, direct Digipoort filing, and annual income tax come later.',
+      'v1 focuses on rock-solid AI purchase processing, sales invoices, quotes, business assets, the Dutch quarterly VAT return (btw-aangifte), and year-end reports for your income tax return. Live bank feeds and direct Digipoort filing come later.',
     ],
   },
 ];
@@ -172,8 +183,8 @@ const structuredData = [
       <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
         Upload a receipt, check your Dutch quarterly VAT return (btw-aangifte), or draft an invoice.{' '}<BobMark />{
           ' '
-        }
-        reads your records, prepares every booking, and reminds you before deadlines. You just confirm.
+        }reads your records, prepares every booking and year-end report for your income tax return, and reminds you
+        before deadlines. You just confirm.
       </p>
 
       <div class="mt-7 sm:mt-8">
@@ -222,7 +233,7 @@ const structuredData = [
         }
       </div>
 
-      <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-3">
         <a
           href="/en/moneybird-alternative"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
@@ -231,10 +242,24 @@ const structuredData = [
           <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
         </a>
         <a
-          href="/en/dutch-vat-return"
+          href="/en/switch-from-moneybird"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
         >
-          <span>Dutch VAT return (1a–5g)</span>
+          <span>Switch from Moneybird</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/en/dutch-bookkeeping-in-english"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Dutch bookkeeping in English</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/en/dutch-vat-calculator"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Dutch VAT calculator</span>
           <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
         </a>
       </div>
