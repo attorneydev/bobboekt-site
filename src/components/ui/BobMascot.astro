@@ -1,8 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import bobMascotLight from '~/assets/images/bob-mascot-light.png';
-import bobMascotDark from '~/assets/images/bob-mascot-dark.png';
-
 export interface Props {
   size?: number;
   alt?: string;
@@ -26,8 +22,8 @@ const padClass = size > 36 ? 'p-1.5' : 'p-1';
         className,
       ]}
     >
-      <Image
-        src={bobMascotDark}
+      <img
+        src="/brand/bob-mascot-dark.svg"
         alt={alt}
         width={size}
         height={size}
@@ -35,8 +31,8 @@ const padClass = size > 36 ? 'p-1.5' : 'p-1';
         decoding={decoding}
         class="block dark:hidden object-contain shrink-0"
       />
-      <Image
-        src={bobMascotLight}
+      <img
+        src="/brand/bob-mascot-light.svg"
         alt={alt}
         width={size}
         height={size}
@@ -47,8 +43,8 @@ const padClass = size > 36 ? 'p-1.5' : 'p-1';
     </span>
   ) : (
     <>
-      <Image
-        src={bobMascotLight}
+      <img
+        src="/brand/bob-mascot-light.svg"
         alt={alt}
         width={size}
         height={size}
@@ -56,8 +52,8 @@ const padClass = size > 36 ? 'p-1.5' : 'p-1';
         decoding={decoding}
         class:list={['block dark:hidden object-contain shrink-0', className]}
       />
-      <Image
-        src={bobMascotDark}
+      <img
+        src="/brand/bob-mascot-dark.svg"
         alt={alt}
         width={size}
         height={size}

@@ -1,20 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
-  <rect class="bg" width="128" height="128" rx="28" />
-  <!-- Organic round matte-black blob character (Mascot A) -->
-  <path
-    class="blob"
-    d="M64 20c27 0 44 18 44 46 0 26-18 42-45 42-26 0-43-16-43-42 0-28 18-46 44-46Z"
-  />
-  <!-- Tilted light-gray pill eyes -->
-  <rect class="eye" x="50" y="51" width="11" height="22" rx="5.5" transform="rotate(-8 55.5 62)" />
-  <rect class="eye" x="79" y="47" width="11" height="22" rx="5.5" transform="rotate(-8 84.5 58)" />
-  <!-- Minimalist round eyeglasses -->
-  <g class="frame" stroke-width="5.5" stroke-linecap="round">
-    <circle cx="56" cy="62" r="19" />
-    <circle cx="88" cy="57" r="18" />
-    <path d="M74.5 57.5c2.2-2.2 5.2-2.5 7.5-1.2" />
-    <line x1="17" y1="68" x2="37" y2="64" />
-    <line x1="106" y1="54" x2="112" y2="53" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect class="bg" width="512" height="512" rx="112"/>
+  <g transform="translate(256 256) scale(0.84) translate(-256 -256)">
+    <path class="blob" d="M457.6 265.5 C463.2 301.7 457.7 342.1 436.2 373.0 C414.7 403.9 380.0 423.2 346.6 432.9 C313.3 442.6 281.5 445.4 250.0 446.0 C218.5 446.6 185.8 444.3 153.1 433.3 C120.4 422.3 88.3 401.0 68.6 370.2 C48.9 339.4 43.2 300.9 47.3 265.5 C51.4 230.1 62.6 197.1 79.0 166.8 C95.5 136.5 119.5 109.4 149.7 91.8 C180.0 74.2 214.8 65.6 250.0 64.0 C285.2 62.5 322.0 68.8 353.1 87.0 C384.2 105.1 407.2 134.4 423.3 165.4 C439.4 196.5 452.0 229.3 457.6 265.5 Z"/>
+    <rect class="eye" x="204" y="203.2" width="36.8" height="72.6" rx="18.4" transform="rotate(-7 222.4 239.5)"/>
+    <rect class="eye" x="358.3" y="185.1" width="36.8" height="72.6" rx="18.4" transform="rotate(-7 376.7 221.4)"/>
+    <g class="frame" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="210" cy="241" r="66.6"/>
+      <circle cx="395" cy="221" r="66.6"/>
+      <path d="M275.5 225.5 Q303 206 329.5 220"/>
+      <line x1="41" y1="256.5" x2="143.5" y2="238"/>
+      <line x1="460.5" y1="208" x2="474.5" y2="205.5"/>
+    </g>
   </g>
   <style>
     .bg { fill: #ececec; }
@@ -22,10 +18,10 @@
     .eye { fill: #ececec; }
     .frame { stroke: #c4c4c4; }
     @media (prefers-color-scheme: dark) {
-      .bg { fill: #1c1c1f; }
-      .blob { fill: #0d0d0f; }
-      .eye { fill: #e5e5e5; }
-      .frame { stroke: #d4d4d4; }
+      .bg { fill: #0d0d0f; }
+      .blob { fill: #dcdcdc; }
+      .eye { fill: #141416; }
+      .frame { stroke: #4e4e52; }
     }
   </style>
 </svg>

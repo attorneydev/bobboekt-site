@@ -1,8 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import bobMascotLight from '~/assets/images/bob-mascot-light.png';
-import bobMascotDark from '~/assets/images/bob-mascot-dark.png';
-
 export interface Props {
   possessive?: boolean;
   suffix?: string;
@@ -21,19 +17,19 @@ const decoding = eager ? 'sync' : 'async';
     ><span
       class="inline-flex h-[1.02em] w-[1.02em] shrink-0 translate-y-[0.12em] items-center justify-center rounded-full bg-neutral-950 p-[0.13em] dark:bg-neutral-200"
       aria-hidden="true"
-      ><Image
-        src={bobMascotDark}
+      ><img
+        src="/brand/bob-mascot-dark.svg"
         alt=""
-        width={64}
-        height={64}
+        width="64"
+        height="64"
         loading={loading}
         decoding={decoding}
         class="m-0 block h-full w-full rounded-none object-contain shadow-none dark:hidden"
-      /><Image
-        src={bobMascotLight}
+      /><img
+        src="/brand/bob-mascot-light.svg"
         alt=""
-        width={64}
-        height={64}
+        width="64"
+        height="64"
         loading={loading}
         decoding={decoding}
         class="m-0 hidden h-full w-full rounded-none object-contain shadow-none dark:block"
