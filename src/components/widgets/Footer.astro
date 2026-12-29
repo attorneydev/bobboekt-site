@@ -1,7 +1,8 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { SITE } from 'astrowind:config';
+import BobMascot from '~/components/ui/BobMascot.astro';
 import { getHomePermalink } from '~/utils/permalinks';
+import type { SiteLang } from '~/navigation';
 
 interface Link {
   text?: string;
@@ -21,9 +22,21 @@ export interface Props {
   socialLinks: Array<Link>;
   footNote?: string;
   theme?: string;
+  lang?: SiteLang;
+  homeHref?: string;
 }
 
-const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme = 'light' } = Astro.props;
+const {
+  socialLinks = [],
+  secondaryLinks = [],
+  links = [],
+  footNote = '',
+  theme = 'light',
+  lang = 'nl',
+  homeHref,
+} = Astro.props;
+
+const resolvedHomeHref = homeHref ?? (lang === 'en' ? '/en' : getHomePermalink());
 ---
 
 <footer
@@ -33,12 +46,13 @@ const { socialLinks = [], secondaryLinks = [], links = [], footNote = '', theme 
   <div class="relative max-w-7xl mx-auto px-4 sm:px-6 dark:text-neutral-300">
     <div class="grid grid-cols-12 gap-x-6 gap-y-8 sm:gap-8 py-8 md:py-10">
       <div class="col-span-12 lg:col-span-6">
-        <div class="mb-2">
+        <div class="mb-3">
           <a
-            class="inline-flex items-center gap-2 font-bold text-lg tracking-tight text-[#0d0d0f] dark:text-neutral-200"
-            href={getHomePermalink()}
+            class="inline-flex items-center gap-2 text-[#0d0d0f] dark:text-neutral-200 whitespace-nowrap"
+            href={resolvedHomeHref}
           >
-            {SITE?.name}
+            <BobMascot size={26} framed />
+            <span class="font-brand text-[1.35rem] leading-none">bob</span>
           </a>
         </div>
         <div class="text-xs sm:text-sm text-muted flex flex-wrap items-center gap-x-2 gap-y-1">

@@ -1,12 +1,9 @@
 ---
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import bobMascot from '~/assets/images/bob-mascot.png';
-
+import BobMascot from '~/components/ui/BobMascot.astro';
 import AgenticShowcase from '~/components/widgets/AgenticShowcase.astro';
 import CompetitorDiff from '~/components/widgets/CompetitorDiff.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
 import WaitlistForm from '~/components/ui/WaitlistForm.astro';
 import StructuredData from '~/components/common/StructuredData.astro';
@@ -15,48 +12,16 @@ import { SITE, I18N } from 'astrowind:config';
 import favIconSvg from '~/assets/favicons/favicon.svg';
 
 const metadata = {
-  title: 'Bob boekt | Agentic AI-boekhouder voor Nederlandse eenmanszaken',
+  title: 'bob | Agentic AI-boekhouder voor Nederlandse eenmanszaken',
   description:
-    'Ontmoet Bob, jouw agentic AI-boekhouder voor Nederlandse eenmanszaken (zzp). Upload een bon, vraag je btw-stand op of maak een factuur. Jij bevestigt alleen.',
+    'Ontmoet bob, jouw agentic AI-boekhouder voor Nederlandse eenmanszaken (zzp). Upload een bon, vraag je btw-stand op of maak een factuur. Jij bevestigt alleen.',
   ignoreTitleTemplate: true,
 };
-
-const organizationId = `${SITE?.site}/#organization`;
-const structuredData = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    '@id': `${SITE?.site}/#website`,
-    name: SITE?.name,
-    url: SITE?.site,
-    inLanguage: I18N?.language,
-    publisher: { '@id': organizationId },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Organization',
-    '@id': organizationId,
-    name: SITE?.name,
-    url: SITE?.site,
-    logo: new URL(favIconSvg.src, SITE?.site).toString(),
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: 'Bob boekt',
-    applicationCategory: 'BusinessApplication',
-    operatingSystem: 'Web',
-    inLanguage: 'nl-NL',
-    description:
-      'Agentic AI-boekhouder voor Nederlandse eenmanszaken (zzp): AI-boekingsvoorstellen voor bonnetjes en inkoopfacturen, verkoopfacturen, offertes, btw-aangifte (rubrieken 1a–5g) en bedrijfsmiddelen.',
-    url: SITE?.site,
-  },
-];
 
 const trustChips = [
   { label: 'Nederlandse eenmanszaak (zzp)', icon: 'tabler:map-pin' },
   { label: 'Overstappen via Moneybird-export', icon: 'tabler:file-import' },
-  { label: 'Eigen EU-database · geen AI-training', icon: 'tabler:shield-lock' },
+  { label: 'Eigen EU-database, geen AI-training', icon: 'tabler:shield-lock' },
   { label: 'Niets wordt blind geboekt', icon: 'tabler:circle-check' },
 ];
 
@@ -80,68 +45,143 @@ const architectureCards = [
 
 const faqItems = [
   {
-    title: 'Wat is een agentic AI-boekhouder?',
-    description:
-      'In plaats van zelf btw-codes en grootboekrekeningen uit te zoeken, doet Bob het voorwerk. Hij leest je bon of factuur, raadpleegt je eigen administratie en zet een compleet voorstel klaar om te bevestigen.',
+    id: 'wat-is-bob',
+    question: 'Wat is een agentic AI-boekhouder?',
+    questionPlain: 'Wat is een agentic AI-boekhouder?',
+    answerPlain:
+      'In plaats van zelf btw-codes en grootboekrekeningen uit te zoeken, doet bob het voorwerk. Hij leest je bon of factuur, raadpleegt je eigen administratie en zet een compleet voorstel klaar om te bevestigen.',
+    answerParts: [
+      'In plaats van zelf btw-codes en grootboekrekeningen uit te zoeken, doet ',
+      'bob',
+      ' het voorwerk. Hij leest je bon of factuur, raadpleegt je eigen administratie en zet een compleet voorstel klaar om te bevestigen.',
+    ],
   },
   {
-    title: 'Kan ik mijn administratie uit Moneybird meenemen?',
-    description:
-      'Ja, overstappen gaat heel eenvoudig met je Moneybird-export. Bob neemt je relaties, facturen, btw-codes en documenten netjes over en controleert automatisch of alle kwartaaltotalen kloppen.',
+    id: 'moneybird-export',
+    question: 'Kan ik mijn administratie uit Moneybird meenemen?',
+    questionPlain: 'Kan ik mijn administratie uit Moneybird meenemen?',
+    answerPlain:
+      'Ja, overstappen gaat eenvoudig met je Moneybird-export. bob neemt je relaties, facturen, btw-codes en documenten netjes over en controleert automatisch of alle kwartaaltotalen kloppen.',
+    answerParts: [
+      'Ja, overstappen gaat eenvoudig met je Moneybird-export. ',
+      'bob',
+      ' neemt je relaties, facturen, btw-codes en documenten netjes over en controleert automatisch of alle kwartaaltotalen kloppen.',
+    ],
   },
   {
-    title: 'Boekt Bob ooit iets zonder mijn toestemming?',
-    description:
+    id: 'toestemming',
+    questionPlain: 'Boekt bob ooit iets zonder mijn toestemming?',
+    questionParts: ['Boekt ', 'bob', ' ooit iets zonder mijn toestemming?'],
+    answerPlain:
       'Nee, nooit. Elk voorstel staat naast het originele document ter controle. Pas na jouw klik wordt de boeking vastgelegd en door harde boekhoudregels gecontroleerd.',
+    answerParts: [
+      'Nee, nooit. Elk voorstel staat naast het originele document ter controle. Pas na jouw klik wordt de boeking vastgelegd en door harde boekhoudregels gecontroleerd.',
+    ],
   },
   {
-    title: 'Is Bob een accountant?',
-    description:
-      'Nee. “Accountant” (RA/AA) is een beschermde titel. Bob is een boekhoudprogramma voor eenmanszaken: jij blijft zelf verantwoordelijk voor je administratie en aangiften.',
+    id: 'accountant',
+    questionPlain: 'Is bob een accountant?',
+    questionParts: ['Is ', 'bob', ' een accountant?'],
+    answerPlain:
+      'Nee. “Accountant” (RA/AA) is een beschermde titel. bob is een boekhoudprogramma voor eenmanszaken: jij blijft zelf verantwoordelijk voor je administratie en aangiften.',
+    answerParts: [
+      'Nee. “Accountant” (RA/AA) is een beschermde titel. ',
+      'bob',
+      ' is een boekhoudprogramma voor eenmanszaken: jij blijft zelf verantwoordelijk voor je administratie en aangiften.',
+    ],
   },
   {
-    title: 'Werkt Bob met EU btw verlegd, vreemde valuta en KOR?',
-    description:
-      'Ja. Bob ondersteunt ECB-wisselkoersen voor vreemde valuta, EU B2B btw verlegd (rubrieken 3b en 4b), import buiten de EU (4a) en facturen onder de KOR.',
+    id: 'btw-verlegd-kor',
+    questionPlain: 'Werkt bob met EU btw verlegd, vreemde valuta en KOR?',
+    questionParts: ['Werkt ', 'bob', ' met EU btw verlegd, vreemde valuta en KOR?'],
+    answerPlain:
+      'Ja. bob ondersteunt ECB-wisselkoersen voor vreemde valuta, EU B2B btw verlegd (rubrieken 3b en 4b), import buiten de EU (4a) en facturen onder de kleineondernemersregeling (KOR).',
+    answerParts: [
+      'Ja. ',
+      'bob',
+      ' ondersteunt ECB-wisselkoersen voor vreemde valuta, EU B2B btw verlegd (rubrieken 3b en 4b), import buiten de EU (4a) en facturen onder de kleineondernemersregeling (KOR).',
+    ],
   },
   {
-    title: 'Wat zit er bewust nog niet in v1?',
-    description:
+    id: 'scope-v1',
+    questionPlain: 'Wat zit er bewust nog niet in v1?',
+    questionParts: ['Wat zit er bewust nog niet in v1?'],
+    answerPlain:
       'v1 richt zich op foutloze inkoop met AI, verkoopfacturen, offertes, bedrijfsmiddelen en kwartaal-btw. Automatische bankkoppelingen, Digipoort en inkomstenbelasting volgen later.',
+    answerParts: [
+      'v1 richt zich op foutloze inkoop met AI, verkoopfacturen, offertes, bedrijfsmiddelen en kwartaal-btw. Automatische bankkoppelingen, Digipoort en inkomstenbelasting volgen later.',
+    ],
+  },
+];
+
+const organizationId = `${SITE?.site}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${SITE?.site}/#website`,
+    name: 'bob',
+    url: SITE?.site,
+    inLanguage: I18N?.language || 'nl-NL',
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: 'bob',
+    url: SITE?.site,
+    logo: new URL(favIconSvg.src, SITE?.site).toString(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'bob',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'nl-NL',
+    description:
+      'Agentic AI-boekhouder voor Nederlandse eenmanszaken (zzp): AI-boekingsvoorstellen voor bonnetjes en inkoopfacturen, verkoopfacturen, offertes, btw-aangifte (rubrieken 1a–5g) en bedrijfsmiddelen.',
+    url: SITE?.site,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.questionPlain,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answerPlain,
+      },
+    })),
   },
 ];
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} lang="nl">
   <StructuredData slot="head" schema={structuredData} />
 
-  <!-- Hero ******************* -->
+  <!-- Hero -->
   <section class="relative overflow-x-clip">
     <div class="mx-auto max-w-5xl px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 md:pt-20 md:pb-20 text-center">
-      <!-- Display H1 with inline Bob mascot slot -->
       <h1
         class="mx-auto max-w-4xl font-heading text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
       >
-        <span
-          data-bob-mascot-slot
-          class="mr-2 sm:mr-3 -mt-1.5 inline-flex h-12 w-12 sm:h-14 sm:w-14 align-middle items-center justify-center dark:rounded-full dark:bg-neutral-200 dark:p-1"
-        >
-          <Image src={bobMascot} alt="Bob mascotte" width={56} height={56} class="h-full w-full object-contain" />
-        </span>Ontmoet Bob. <span class="text-neutral-600 dark:text-neutral-400">Jouw agentic AI-boekhouder.</span>
+        <BobMascot size={48} framed eager alt="bob mascotte" class="align-[-0.18em] mr-2 sm:mr-3" />Ontmoet{' '}<span
+          class="font-brand">bob</span
+        >.{' '}<span class="text-neutral-600 dark:text-neutral-400">Jouw agentic AI-boekhouder.</span>
       </h1>
 
-      <!-- Concise 2-line subtitle -->
       <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
-        Upload een bon, vraag je btw-stand op of maak een factuur. Bob leest je administratie, bereidt elke boeking voor
-        en herinnert je aan je btw-aangifte. Jij bevestigt alleen.
+        Upload een bon, vraag je btw-stand op of maak een factuur.{' '}<span class="font-brand">bob</span> leest je administratie,
+        bereidt elke boeking voor en herinnert je aan je btw-aangifte. Jij bevestigt alleen.
       </p>
 
-      <!-- Inline compact waitlist form -->
       <div class="mt-7 sm:mt-8">
-        <WaitlistForm compact={true} buttonLabel="Vroege toegang" formId="hero-waitlist" />
+        <WaitlistForm compact={true} buttonLabel="Vroege toegang" formId="hero-waitlist" lang="nl" />
       </div>
 
-      <!-- 3 trust micro-chips -->
       <ul class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5" aria-label="Kernbeloften">
         {
           trustChips.map(({ label, icon }) => (
@@ -155,13 +195,13 @@ const faqItems = [
     </div>
   </section>
 
-  <!-- Interactive Agentic Showcase ******************* -->
-  <AgenticShowcase id="hoe-het-werkt" />
+  <!-- Interactive Agentic Showcase -->
+  <AgenticShowcase id="hoe-het-werkt" lang="nl" />
 
-  <!-- Interactive Competitor Diff ******************* -->
-  <CompetitorDiff id="vergelijking" />
+  <!-- Interactive Competitor Diff -->
+  <CompetitorDiff id="vergelijking" lang="nl" />
 
-  <!-- Compact Privacy & Architecture Strip ******************* -->
+  <!-- Privacy & Architecture Strip -->
   <section id="architectuur" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
       <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
@@ -178,7 +218,7 @@ const faqItems = [
                 <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
                 <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
               </div>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted text-pretty">{description}</p>
+              <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted text-pretty">{description}</p>
             </div>
           ))
         }
@@ -189,7 +229,7 @@ const faqItems = [
           href="/moneybird-alternatief"
           class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
         >
-          <span>Moneybird alternatief</span>
+          <span>Moneybird-alternatief</span>
           <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
         </a>
         <a
@@ -203,24 +243,48 @@ const faqItems = [
     </div>
   </section>
 
-  <!-- Compact Collapsible FAQs with JSON-LD FAQPage schema ******************* -->
-  <FAQs
-    id="faq"
-    title="Korte, eerlijke antwoorden"
-    schema
-    collapsible={true}
-    defaultOpen={-1}
-    items={faqItems}
-    classes={{
-      list: 'divide-neutral-300 dark:divide-neutral-800',
-    }}
-  />
+  <!-- Collapsible FAQs -->
+  <section id="faq" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Korte, eerlijke antwoorden
+        </h2>
+      </div>
 
-  <!-- Waitlist CTA ******************* -->
+      <div class="mx-auto max-w-3xl divide-y divide-neutral-300 dark:divide-neutral-800">
+        {
+          faqItems.map((item) => (
+            <details class="group" name="faq-home-nl">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
+                  {(item.questionParts ?? [item.questionPlain]).map((part) =>
+                    part === 'bob' ? <span class="font-brand">bob</span> : part
+                  )}
+                </h3>
+                <Icon
+                  name="tabler:chevron-down"
+                  class="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div class="pb-5 pr-8">
+                <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
+                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
   <Waitlist
     id="wachtlijst"
+    lang="nl"
     title="Schrijf je in voor de wachtlijst"
-    subtitle="Als eerste toegang tot de bèta voor Nederlandse eenmanszaken. Laat je e-mailadres achter en geef eventueel aan wat je nu gebruikt."
+    subtitle="Als eerste toegang tot de bèta voor Nederlandse eenmanszaken. Laat je e-mailadres achter en geef eventueel aan of je nu Moneybird of een ander pakket gebruikt."
     buttonLabel="Zet mij op de wachtlijst"
   />
 </Layout>

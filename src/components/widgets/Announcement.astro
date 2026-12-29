@@ -3,21 +3,33 @@ export interface Props {
   badge?: string;
   text?: string;
   href?: string;
+  lang?: 'nl' | 'en';
 }
 
-const {
-  badge = 'VROEGE TOEGANG',
-  text = 'Bob boekt is in ontwikkeling voor Nederlandse eenmanszaken. Meld je aan voor de wachtlijst →',
-  href = '/#wachtlijst',
-} = Astro.props;
+const { lang = 'nl' } = Astro.props;
+
+const defaults =
+  lang === 'en'
+    ? {
+        badge: 'EARLY ACCESS',
+        text: '<span class="font-brand">bob</span> is in development for Dutch sole proprietors (eenmanszaken). Join the waitlist →',
+        href: '/en#waitlist',
+      }
+    : {
+        badge: 'VROEGE TOEGANG',
+        text: '<span class="font-brand">bob</span> is in ontwikkeling voor Nederlandse eenmanszaken. Meld je aan voor de wachtlijst →',
+        href: '/#wachtlijst',
+      };
+
+const { badge = defaults.badge, text = defaults.text, href = defaults.href } = Astro.props;
 ---
 
 <div
-  class="text-sm bg-neutral-950 text-neutral-300 border-b border-neutral-800 hidden lg:flex items-center justify-center gap-2 overflow-hidden px-4 py-2 relative text-ellipsis whitespace-nowrap"
+  class="text-sm bg-neutral-950 text-neutral-300 border-b border-neutral-800 hidden lg:flex items-center justify-center gap-2.5 overflow-hidden px-4 py-2 relative text-ellipsis whitespace-nowrap"
 >
   {
     badge && (
-      <span class="rounded bg-neutral-200/15 text-neutral-200 font-semibold px-1.5 py-0.5 text-[11px] tracking-wider uppercase inline-block">
+      <span class="rounded bg-neutral-200/15 text-neutral-200 font-semibold px-2 py-0.5 text-xs tracking-wider uppercase inline-block">
         {badge}
       </span>
     )

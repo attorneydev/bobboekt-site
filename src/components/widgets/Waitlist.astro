@@ -10,14 +10,34 @@ export interface Props {
   subtitle?: string;
   buttonLabel?: string;
   isDark?: boolean;
+  lang?: 'nl' | 'en';
 }
 
+const { lang = 'nl' } = Astro.props;
+
+const defaults =
+  lang === 'en'
+    ? {
+        id: 'waitlist',
+        title: 'Done with manual bookkeeping?',
+        subtitle:
+          '<span class="font-brand">bob</span> is in development for Dutch sole proprietors (eenmanszaken). Leave your email for early access.',
+        buttonLabel: 'Join the waitlist',
+      }
+    : {
+        id: 'wachtlijst',
+        title: 'Klaar met handmatig inboeken?',
+        subtitle:
+          '<span class="font-brand">bob</span> is in ontwikkeling voor Nederlandse eenmanszaken. Laat je e-mailadres achter en krijg als eerste toegang.',
+        buttonLabel: 'Zet mij op de wachtlijst',
+      };
+
 const {
-  id = 'wachtlijst',
+  id = defaults.id,
   tagline = '',
-  title = 'Klaar met handmatig inboeken?',
-  subtitle = 'Bob is in ontwikkeling voor Nederlandse eenmanszaken. Laat je e-mailadres achter en krijg als eerste toegang.',
-  buttonLabel = 'Zet mij op de wachtlijst',
+  title = defaults.title,
+  subtitle = defaults.subtitle,
+  buttonLabel = defaults.buttonLabel,
   isDark = false,
 } = Astro.props;
 ---
@@ -36,6 +56,6 @@ const {
         subtitle: 'text-base sm:text-lg',
       }}
     />
-    <WaitlistForm buttonLabel={buttonLabel} showToolSelector={true} />
+    <WaitlistForm lang={lang} buttonLabel={buttonLabel} showToolSelector={true} />
   </div>
 </WidgetWrapper>

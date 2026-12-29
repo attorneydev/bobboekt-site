@@ -1,0 +1,417 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import Waitlist from '~/components/widgets/Waitlist.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+const metadata = {
+  title: 'Moneybird alternative for Dutch freelancers (eenmanszaak) | bob',
+  description:
+    'Looking for a modern, agentic Moneybird alternative in English for your Dutch sole proprietorship (eenmanszaak)? Switch easily via Moneybird export and compare bob honestly.',
+};
+
+interface ComparisonRow {
+  group: string;
+  label: string;
+  description?: string;
+  values: [boolean | string, boolean | string, boolean | string];
+}
+
+const comparisonGroups: Array<{ group: string; rows: ComparisonRow[] }> = [
+  {
+    group: 'Switching',
+    rows: [
+      {
+        group: 'Switching',
+        label: 'Move over with a Moneybird export',
+        description: 'Contacts, invoices, VAT codes, and documents imported with quarterly total checks',
+        values: ['Easy switch', 'Current tool', 'Manual'],
+      },
+    ],
+  },
+  {
+    group: 'Daily bookkeeping',
+    rows: [
+      {
+        group: 'Daily bookkeeping',
+        label: 'Agentic AI booking draft from pdf or photo',
+        description: 'Supplier, line items, VAT code, currency, and category proposed automatically',
+        values: [true, 'Partial (OCR / rules)', false],
+      },
+      {
+        group: 'Daily bookkeeping',
+        label: 'Review beside the original document',
+        description: 'Document on the left, draft on the right. Saved only after you confirm',
+        values: [true, true, false],
+      },
+      {
+        group: 'Daily bookkeeping',
+        label: 'Automatic ECB exchange rates for foreign currencies',
+        values: [true, 'Limited / manual', false],
+      },
+      {
+        group: 'Daily bookkeeping',
+        label: 'EU reverse charge VAT (btw verlegd, 4b / 3b) detected',
+        values: [true, 'Manual setup', false],
+      },
+    ],
+  },
+  {
+    group: 'Invoicing and Dutch VAT',
+    rows: [
+      {
+        group: 'Invoicing and Dutch VAT',
+        label: 'Sales invoices, quotes, and credit notes (pdf)',
+        values: [true, true, 'Manual'],
+      },
+      {
+        group: 'Invoicing and Dutch VAT',
+        label: 'Automatic Dutch invoice checks (KvK, VAT ID, KOR)',
+        values: [true, 'Partial', false],
+      },
+      {
+        group: 'Invoicing and Dutch VAT',
+        label: 'Quarterly VAT return (btw-aangifte) in official 1a–5g boxes',
+        values: [true, true, 'Add up manually'],
+      },
+      {
+        group: 'Invoicing and Dutch VAT',
+        label: 'Business assets (from €450), depreciation, and KIA',
+        values: [true, 'Manual setup', false],
+      },
+    ],
+  },
+  {
+    group: 'Honest about v1',
+    rows: [
+      {
+        group: 'Honest about v1',
+        label: 'Live bank feeds',
+        description: 'Planned after v1',
+        values: ['After v1', true, false],
+      },
+      {
+        group: 'Honest about v1',
+        label: 'Direct filing via Digipoort',
+        description: 'In v1, you copy the rounded figures straight into Mijn Belastingdienst',
+        values: ['After v1', true, false],
+      },
+    ],
+  },
+  {
+    group: 'Privacy and control',
+    rows: [
+      {
+        group: 'Privacy and control',
+        label: 'Isolated database per business (EU)',
+        values: [true, 'Shared database', 'Local files'],
+      },
+    ],
+  },
+];
+
+const reasons = [
+  {
+    icon: 'tabler:file-import',
+    title: 'Switch cleanly with your Moneybird export',
+    parts: [
+      'No need to start from scratch. ',
+      'bob',
+      ' brings across your contacts, invoices, VAT codes, and documents, then verifies that your quarterly totals match.',
+    ],
+  },
+  {
+    icon: 'tabler:sparkles',
+    title: 'Agentic prep instead of menu hunting',
+    parts: [
+      'No sprawling menus full of ledger codes and Dutch accounting jargon. ',
+      'bob',
+      ' reads your document and puts a complete draft in front of you.',
+    ],
+  },
+  {
+    icon: 'tabler:focus-2',
+    title: 'Built solely for Dutch sole proprietors',
+    parts: [
+      'Because ',
+      'bob',
+      ' focuses 100% on the Dutch sole proprietorship (eenmanszaak / zzp), you never wade through corporate (bv) or payroll features you do not need.',
+    ],
+  },
+  {
+    icon: 'tabler:users',
+    title: 'No duplicate suppliers or clients',
+    parts: [
+      'Suppliers and clients are matched consistently on VAT number and Chamber of Commerce (KvK) number, even when a name is spelled slightly differently.',
+    ],
+  },
+  {
+    icon: 'tabler:shield-check',
+    title: 'Strict bookkeeping guardrails',
+    parts: [
+      'Filed VAT quarters lock automatically, sales invoices keep gapless numbering, and confirmed entries cannot silently disappear.',
+    ],
+  },
+];
+
+const faqItems = [
+  {
+    questionPlain: 'Can I import my existing bookkeeping from Moneybird?',
+    questionParts: ['Can I import my existing bookkeeping from Moneybird?'],
+    answerPlain:
+      'Yes, switching is easy using your Moneybird export. bob imports your contacts, invoices, VAT codes, and documents and automatically checks that quarterly totals line up.',
+    answerParts: [
+      'Yes, switching is easy using your Moneybird export. ',
+      'bob',
+      ' imports your contacts, invoices, VAT codes, and documents and automatically checks that quarterly totals line up.',
+    ],
+  },
+  {
+    questionPlain: 'Why does v1 not have automatic bank feeds yet?',
+    questionParts: ['Why does v1 not have automatic bank feeds yet?'],
+    answerPlain:
+      'We are getting the core accounting ledger and agentic invoice processing right first, so every VAT box, depreciation entry, and invoice checks out cleanly. Bank feeds and direct filing follow after v1.',
+    answerParts: [
+      'We are getting the core accounting ledger and agentic invoice processing right first, so every VAT box, depreciation entry, and invoice checks out cleanly. Bank feeds and direct filing follow after v1.',
+    ],
+  },
+  {
+    questionPlain: 'Does bob work if I also run a Dutch bv?',
+    questionParts: ['Does ', 'bob', ' work if I also run a Dutch bv?'],
+    answerPlain:
+      'Not yet. bob is focused strictly on Dutch sole proprietorships (eenmanszaak / zzp) so the rules for VAT (btw), the small business scheme (KOR), assets, and KIA are exact.',
+    answerParts: [
+      'Not yet. ',
+      'bob',
+      ' is focused strictly on Dutch sole proprietorships (eenmanszaak / zzp) so the rules for VAT (btw), the small business scheme (KOR), assets, and KIA are exact.',
+    ],
+  },
+  {
+    questionPlain: 'Is bob a certified Dutch accountant?',
+    questionParts: ['Is ', 'bob', ' a certified Dutch accountant?'],
+    answerPlain:
+      'No. “Accountant” (RA/AA) is a protected title in the Netherlands. bob is an agentic AI bookkeeper and bookkeeping app: you remain responsible for reviewing your records and submitting tax returns.',
+    answerParts: [
+      'No. “Accountant” (RA/AA) is a protected title in the Netherlands. ',
+      'bob',
+      ' is an agentic AI bookkeeper and bookkeeping app: you remain responsible for reviewing your records and submitting tax returns.',
+    ],
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.questionPlain,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answerPlain,
+    },
+  })),
+};
+---
+
+<Layout metadata={metadata} lang="en">
+  <StructuredData slot="head" schema={faqSchema} />
+
+  <!-- Hero -->
+  <section class="relative overflow-x-clip">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12 md:pt-20 md:pb-14 text-center">
+      <h1
+        class="mx-auto max-w-3xl font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
+      >
+        An agentic Moneybird alternative for Dutch freelancers.
+      </h1>
+      <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
+        Move over easily with your Moneybird export and keep your contacts, invoices, and Dutch VAT codes tidy. Instead
+        of clicking through dozens of settings, <span class="font-brand">bob</span> prepares every booking and you just confirm.
+      </p>
+      <div class="mt-7 sm:mt-8 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <a
+          href="#waitlist"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-semibold text-neutral-100 transition hover:bg-neutral-800 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300"
+        >
+          Join the waitlist
+        </a>
+        <a
+          href="#comparison"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-6 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          See the comparison
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section id="comparison" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-2xl text-center mb-10">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          <span class="font-brand">bob</span> vs. traditional bookkeeping
+        </h2>
+        <p class="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-muted text-pretty">
+          An honest look at where <span class="font-brand">bob</span> saves time today, and what is intentionally saved for
+          after v1.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[42rem] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-neutral-400/70 dark:border-neutral-700">
+              <th scope="col" class="w-2/5 py-4 pr-4 align-bottom font-semibold text-neutral-700 dark:text-neutral-300">
+                Capability
+              </th>
+              <th scope="col" class="w-1/5 bg-[#e2e2e2]/80 px-4 py-4 text-center align-bottom dark:bg-neutral-900/90">
+                <span class="block font-brand text-xl font-bold text-heading">bob</span>
+                <span class="block text-xs font-normal text-muted">Agentic (v1 beta)</span>
+              </th>
+              <th scope="col" class="w-1/5 px-4 py-4 text-center align-bottom">
+                <span class="block font-heading text-base font-bold text-heading">Traditional app</span>
+                <span class="block text-xs font-normal text-muted">e.g. Moneybird</span>
+              </th>
+              <th scope="col" class="w-1/5 px-4 py-4 text-center align-bottom">
+                <span class="block font-heading text-base font-bold text-heading">Spreadsheets</span>
+                <span class="block text-xs font-normal text-muted">Manual</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              comparisonGroups.map(({ group, rows }) => (
+                <>
+                  <tr class="bg-[#e2e2e2]/55 dark:bg-neutral-900/50 border-b border-neutral-300 dark:border-neutral-800">
+                    <th
+                      scope="colgroup"
+                      colspan={4}
+                      class="py-2.5 px-3 text-xs font-semibold text-neutral-800 dark:text-neutral-300"
+                    >
+                      {group}
+                    </th>
+                  </tr>
+                  {rows.map(({ label, description, values }) => (
+                    <tr class="border-b border-neutral-300/80 dark:border-neutral-800">
+                      <th scope="row" class="py-3.5 pr-4 font-medium text-heading">
+                        <span>{label}</span>
+                        {description && (
+                          <span class="mt-0.5 block text-xs font-normal text-muted text-pretty">{description}</span>
+                        )}
+                      </th>
+                      {values.map((value, idx) => (
+                        <td
+                          class:list={[
+                            'px-4 py-3.5 text-center',
+                            idx === 0 ? 'bg-[#e2e2e2]/50 font-medium dark:bg-neutral-900/60' : 'text-muted',
+                          ]}
+                        >
+                          {value === true ? (
+                            <Icon
+                              name="tabler:circle-check-filled"
+                              class="mx-auto h-5 w-5 text-neutral-950 dark:text-neutral-200"
+                              aria-label="Included"
+                            />
+                          ) : value === false ? (
+                            <Icon
+                              name="tabler:minus"
+                              class="mx-auto h-5 w-5 text-neutral-500 dark:text-neutral-600"
+                              aria-label="Not included"
+                            />
+                          ) : (
+                            <span>{value}</span>
+                          )}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why switch -->
+  <section class="border-t border-neutral-300/80 bg-[#e2e2e2]/45 dark:border-neutral-800 dark:bg-neutral-900/40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Built out of frustration with manual data entry
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 max-w-4xl mx-auto">
+        {
+          reasons.map(({ icon, title, parts }) => (
+            <div class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <div class="flex items-start gap-2.5">
+                <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
+              </div>
+              <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
+                {parts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="/en/dutch-vat-return"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>See how the Dutch VAT return (1a–5g) works</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible FAQs -->
+  <section id="faq" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Questions about switching from Moneybird
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl divide-y divide-neutral-300 dark:divide-neutral-800">
+        {
+          faqItems.map((item) => (
+            <details class="group" name="faq-moneybird-en">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
+                  {item.questionParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                </h3>
+                <Icon
+                  name="tabler:chevron-down"
+                  class="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div class="pb-5 pr-8">
+                <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
+                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
+  <Waitlist
+    id="waitlist"
+    lang="en"
+    title="Ready for a calmer alternative?"
+    subtitle="Leave your email for early access to bob. Feel free to select that you currently use Moneybird."
+    buttonLabel="Join the waitlist"
+  />
+</Layout>

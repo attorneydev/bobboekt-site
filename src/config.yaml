@@ -1,5 +1,5 @@
 site:
-  name: Bob boekt
+  name: bob
   site: 'https://bobboekt.nl'
   base: '/'
   trailingSlash: false
@@ -10,14 +10,14 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: 'Bob boekt | Agentic boekhouding voor Nederlandse eenmanszaken'
-    template: '%s | Bob boekt'
-  description: 'Agentic boekhoudprogramma voor zzp’ers en eenmanszaken in Nederland. Upload je bon of factuur, Bob doet het boekingsvoorstel (incl. btw-rubrieken 1a–5g), jij controleert en bevestigt.'
+    default: 'bob | Agentic boekhouding voor Nederlandse eenmanszaken'
+    template: '%s | bob'
+  description: 'Agentic boekhoudprogramma voor zzp’ers en eenmanszaken in Nederland. Upload je bon of factuur, bob doet het boekingsvoorstel (incl. btw-rubrieken 1a–5g), jij controleert en bevestigt.'
   robots:
     index: true
     follow: true
   openGraph:
-    site_name: Bob boekt
+    site_name: bob
     images:
       - url: '~/assets/images/default.png'
         width: 1200
@@ -68,4 +68,4 @@ analytics:
       id: null
 
 ui:
-  theme: 'light' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"
+  theme: 'dark' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"

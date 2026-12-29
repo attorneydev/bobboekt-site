@@ -21,23 +21,27 @@ import type { MetaData as MetaDataType } from '~/types';
 
 export interface Props {
   metadata?: MetaDataType;
+  lang?: 'nl' | 'en';
+  alternates?: Array<{ hreflang: string; href: string }>;
 }
 
-const { metadata = {} } = Astro.props;
-const { language, textDirection } = I18N;
+const { metadata = {}, lang = (I18N.language as 'nl' | 'en') || 'nl', alternates = [] } = Astro.props;
+const { textDirection } = I18N;
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+<html lang={lang} dir={textDirection} class="2xl:text-[20px]">
   <head>
     <CommonMeta />
     <Favicons />
+    <Font cssVariable="--font-brand" preload />
     <Font cssVariable="--font-jakarta" preload />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-mono" />
     <CustomStyles />
     <ApplyColorMode />
     <Metadata {...metadata} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
     <SiteVerification />
     <Analytics />
 

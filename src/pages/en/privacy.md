@@ -1,0 +1,36 @@
+---
+title: 'Privacy policy'
+layout: '~/layouts/MarkdownLayout.astro'
+lang: 'en'
+---
+
+_Last updated: December 2026_
+
+**bob** (`bobboekt.nl`) is an agentic AI bookkeeper in development for Dutch sole proprietors (_eenmanszaak / zzp_). This page explains clearly what data we process through this website and its waitlist.
+
+## 1. What data do we collect?
+
+When you join the waitlist on `bobboekt.nl`, we only process:
+
+- **Your email address** (required): so we can notify you when early access (beta) opens.
+- **Your current bookkeeping method** (optional, e.g. Moneybird or spreadsheets): so we understand what freelancers in the Netherlands need most, including smooth Moneybird export migration.
+- **Signup attribution details** (which page on `bobboekt.nl`, optional UTM parameters, and country code via Cloudflare): to understand how visitors find us. We do not build advertising profiles or use third-party tracking cookies.
+
+## 2. How do we use your data?
+
+We use your email address **solely** to:
+
+1. let you know when **bob** opens for early access, and
+2. optionally send a single brief invitation to share feedback as an early tester.
+
+We never sell or rent your data to third parties and we do not send unsolicited marketing newsletters.
+
+## 3. Where is your data stored?
+
+This website and the waitlist run on **Cloudflare** infrastructure (Cloudflare Pages and Cloudflare D1). For the bookkeeping application itself, we use isolated databases per business in Europe, encrypted document storage, and zero-retention AI providers that never train models on your data. At launch, we will publish a full Data Processing Agreement (DPA) and sub-processor list.
+
+## 4. Retention and your rights (GDPR / AVG)
+
+We keep waitlist entries until beta invitations have been sent or until you ask us to delete your data. Under the GDPR (Dutch AVG), you have the right to access, correct, and delete your personal data.
+
+Once you receive an email from us, you can reply directly to request deletion at any time.

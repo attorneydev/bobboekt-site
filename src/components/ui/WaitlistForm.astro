@@ -4,27 +4,84 @@ export interface Props {
   buttonLabel?: string;
   showToolSelector?: boolean;
   formId?: string;
+  lang?: 'nl' | 'en';
 }
 
 const {
   compact = false,
-  buttonLabel = 'Zet mij op de wachtlijst',
+  lang = 'nl',
+  buttonLabel = lang === 'en' ? 'Join the waitlist' : 'Zet mij op de wachtlijst',
   showToolSelector = !compact,
   formId = `waitlist-${Math.random().toString(36).slice(2, 8)}`,
 } = Astro.props;
 
-const tools = [
-  'Moneybird',
-  'e-Boekhouden',
-  'Jortt',
-  'Excel / spreadsheets',
-  'Boekhouder',
-  'Nog niets (net gestart)',
-  'Anders',
-];
+const copy =
+  lang === 'en'
+    ? {
+        legend: 'What do you use today?',
+        optional: '(optional)',
+        emailLabel: 'Email address',
+        placeholder: 'you@yourbusiness.nl',
+        disclaimerPrefix: 'One email as soon as <span class="font-brand">bob</span> opens. No spam.',
+        privacyLabel: 'Privacy policy',
+        privacyHref: '/en/privacy',
+        msgInvalidEmail: 'Please enter a valid email address.',
+        msgSubmitting: 'Sending…',
+        msgAlready: "You're already on the waitlist. We'll reach out as soon as early access opens.",
+        msgSuccess: "You're on the waitlist! We'll email you as soon as early access opens.",
+        msgError: 'Something went wrong. Please try again later.',
+        msgNetwork: 'Connection failed. Check your internet and try again.',
+        fallbackLabel: 'Join',
+        tools: [
+          { value: 'Moneybird', label: 'Moneybird' },
+          { value: 'e-Boekhouden', label: 'e-Boekhouden' },
+          { value: 'Jortt', label: 'Jortt' },
+          { value: 'Excel / spreadsheets', label: 'Excel / spreadsheets' },
+          { value: 'Boekhouder', label: 'Bookkeeper / accountant' },
+          { value: 'Nog niets (net gestart)', label: 'Nothing yet (just started)' },
+          { value: 'Anders', label: 'Other' },
+        ],
+      }
+    : {
+        legend: 'Wat gebruik je nu?',
+        optional: '(optioneel)',
+        emailLabel: 'E-mailadres',
+        placeholder: 'naam@jouwbedrijf.nl',
+        disclaimerPrefix: 'Alleen een bericht zodra <span class="font-brand">bob</span> opent. Geen spam.',
+        privacyLabel: 'Privacyverklaring',
+        privacyHref: '/privacy',
+        msgInvalidEmail: 'Vul een geldig e-mailadres in.',
+        msgSubmitting: 'Bezig…',
+        msgAlready: 'Je stond al op de wachtlijst. We laten van ons horen zodra we live gaan.',
+        msgSuccess: 'Je staat op de wachtlijst! We mailen je zodra vroege toegang opengaat.',
+        msgError: 'Er ging iets mis. Probeer het later opnieuw.',
+        msgNetwork: 'Verbinding mislukt. Controleer je internet en probeer het opnieuw.',
+        fallbackLabel: 'Aanmelden',
+        tools: [
+          { value: 'Moneybird', label: 'Moneybird' },
+          { value: 'e-Boekhouden', label: 'e-Boekhouden' },
+          { value: 'Jortt', label: 'Jortt' },
+          { value: 'Excel / spreadsheets', label: 'Excel / spreadsheets' },
+          { value: 'Boekhouder', label: 'Boekhouder' },
+          { value: 'Nog niets (net gestart)', label: 'Nog niets (net gestart)' },
+          { value: 'Anders', label: 'Anders' },
+        ],
+      };
 ---
 
-<form data-waitlist-form id={formId} class={compact ? 'w-full max-w-xl mx-auto' : 'w-full max-w-lg mx-auto'} novalidate>
+<form
+  data-waitlist-form
+  data-msg-invalid={copy.msgInvalidEmail}
+  data-msg-submitting={copy.msgSubmitting}
+  data-msg-already={copy.msgAlready}
+  data-msg-success={copy.msgSuccess}
+  data-msg-error={copy.msgError}
+  data-msg-network={copy.msgNetwork}
+  data-fallback-label={copy.fallbackLabel}
+  id={formId}
+  class={compact ? 'w-full max-w-xl mx-auto' : 'w-full max-w-lg mx-auto'}
+  novalidate
+>
   <!-- Honeypot field for spam bots -->
   <div class="hidden" aria-hidden="true">
     <label for={`${formId}-website`}>Website</label>
@@ -35,14 +92,14 @@ const tools = [
     showToolSelector && (
       <fieldset class="mb-5 text-left">
         <legend class="mb-2.5 block text-xs font-semibold uppercase tracking-[0.14em] text-neutral-600 dark:text-neutral-400">
-          Wat gebruik je nu? <span class="font-normal normal-case tracking-normal">(optioneel)</span>
+          {copy.legend} <span class="font-normal normal-case tracking-normal">{copy.optional}</span>
         </legend>
         <div class="flex flex-wrap gap-2">
-          {tools.map((tool) => (
+          {copy.tools.map((tool) => (
             <label class="cursor-pointer">
-              <input type="radio" name="current_tool" value={tool} class="peer sr-only" />
+              <input type="radio" name="current_tool" value={tool.value} class="peer sr-only" />
               <span class="inline-flex min-h-[36px] items-center rounded-full border border-neutral-400/70 bg-[#ececec] px-3.5 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-700 peer-checked:border-neutral-950 peer-checked:bg-[#0d0d0f] peer-checked:text-neutral-200 dark:border-neutral-700 dark:bg-[#0d0d0f] dark:text-neutral-300 dark:hover:border-neutral-500 dark:peer-checked:border-neutral-300 dark:peer-checked:bg-neutral-200 dark:peer-checked:text-[#0d0d0f]">
-                {tool}
+                {tool.label}
               </span>
             </label>
           ))}
@@ -52,14 +109,14 @@ const tools = [
   }
 
   <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3 w-full">
-    <label for={`${formId}-email`} class="sr-only">E-mailadres</label>
+    <label for={`${formId}-email`} class="sr-only">{copy.emailLabel}</label>
     <input
       id={`${formId}-email`}
       name="email"
       type="email"
       required
       autocomplete="email"
-      placeholder="naam@jouwbedrijf.nl"
+      placeholder={copy.placeholder}
       class="w-full min-w-0 flex-1 min-h-[48px] rounded-full border border-neutral-400 bg-[#e2e2e2] px-5 py-3 text-base text-[#0d0d0f] placeholder:text-neutral-600 transition focus:border-neutral-950 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300 dark:focus:ring-neutral-300/20"
     />
     <button
@@ -80,9 +137,9 @@ const tools = [
   </p>
 
   <p class="mt-1 text-xs text-neutral-600 dark:text-neutral-500 text-center leading-relaxed">
-    Alleen een bericht zodra Bob opent. Geen spam.{' '}
-    <a href="/privacy" class="underline underline-offset-2 hover:text-[#0d0d0f] dark:hover:text-neutral-200">
-      Privacyverklaring
+    <Fragment set:html={copy.disclaimerPrefix} />{' '}
+    <a href={copy.privacyHref} class="underline underline-offset-2 hover:text-[#0d0d0f] dark:hover:text-neutral-200">
+      {copy.privacyLabel}
     </a>
   </p>
 </form>
@@ -96,7 +153,17 @@ const tools = [
       const submitBtn = form.querySelector<HTMLButtonElement>('[data-waitlist-submit]');
       const statusEl = form.querySelector<HTMLElement>('[data-waitlist-status]');
       const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
-      const defaultLabel = submitBtn?.textContent?.trim() || 'Aanmelden';
+      const defaultLabel = submitBtn?.textContent?.trim() || form.dataset.fallbackLabel || 'Aanmelden';
+
+      const msgInvalid = form.dataset.msgInvalid || 'Vul een geldig e-mailadres in.';
+      const msgSubmitting = form.dataset.msgSubmitting || 'Bezig…';
+      const msgAlready =
+        form.dataset.msgAlready || 'Je stond al op de wachtlijst. We laten van ons horen zodra we live gaan.';
+      const msgSuccess =
+        form.dataset.msgSuccess || 'Je staat op de wachtlijst! We mailen je zodra vroege toegang opengaat.';
+      const msgError = form.dataset.msgError || 'Er ging iets mis. Probeer het later opnieuw.';
+      const msgNetwork =
+        form.dataset.msgNetwork || 'Verbinding mislukt. Controleer je internet en probeer het opnieuw.';
 
       form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -104,7 +171,7 @@ const tools = [
 
         const email = emailInput.value.trim();
         if (!email || !emailInput.checkValidity()) {
-          statusEl.textContent = 'Vul een geldig e-mailadres in.';
+          statusEl.textContent = msgInvalid;
           emailInput.focus();
           return;
         }
@@ -114,7 +181,7 @@ const tools = [
         const params = new URLSearchParams(window.location.search);
 
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Bezig…';
+        submitBtn.textContent = msgSubmitting;
         statusEl.textContent = '';
 
         try {
@@ -140,15 +207,13 @@ const tools = [
           };
 
           if (response.ok && data.ok) {
-            statusEl.textContent = data.alreadyRegistered
-              ? 'Je stond al op de wachtlijst. We laten van ons horen zodra we live gaan.'
-              : 'Je staat op de wachtlijst! We mailen je zodra vroege toegang opengaat.';
+            statusEl.textContent = data.alreadyRegistered ? msgAlready : msgSuccess;
             emailInput.value = '';
           } else {
-            statusEl.textContent = data.error || 'Er ging iets mis. Probeer het later opnieuw.';
+            statusEl.textContent = data.error || msgError;
           }
         } catch {
-          statusEl.textContent = 'Verbinding mislukt. Controleer je internet en probeer het opnieuw.';
+          statusEl.textContent = msgNetwork;
         } finally {
           submitBtn.disabled = false;
           submitBtn.textContent = defaultLabel;

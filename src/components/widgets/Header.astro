@@ -5,6 +5,7 @@ import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
 import Button from '~/components/ui/Button.astro';
 
+import { getAlternatePath, type SiteLang } from '~/navigation';
 import { getHomePermalink, trimSlash, getAsset } from '~/utils/permalinks';
 import type { CallToAction } from '~/types';
 
@@ -29,6 +30,8 @@ export interface Props {
   showToggleTheme?: boolean;
   showRssFeed?: boolean;
   position?: string;
+  lang?: SiteLang;
+  homeHref?: string;
 }
 
 const {
@@ -41,14 +44,22 @@ const {
   showToggleTheme = false,
   showRssFeed = false,
   position = 'center',
+  lang = 'nl',
+  homeHref,
 } = Astro.props;
 
 const currentPath = `/${trimSlash(new URL(Astro.url).pathname)}`;
+const resolvedHomeHref = homeHref ?? (lang === 'en' ? '/en' : getHomePermalink());
+const nlHref = getAlternatePath(currentPath, 'nl');
+const enHref = getAlternatePath(currentPath, 'en');
+const navLabel = lang === 'en' ? 'Main navigation' : 'Hoofdnavigatie';
+const langGroupLabel = lang === 'en' ? 'Language selector' : 'Taalkeuze';
+
 const isActive = (href?: string) =>
   typeof href === 'string' && !href.includes('#') && `/${trimSlash(href)}` === currentPath;
 
 const persistKey = `header-${Array.from(
-  JSON.stringify({ links, actions, isSticky, isDark, isFullWidth, showToggleTheme, showRssFeed, position })
+  JSON.stringify({ links, actions, isSticky, isDark, isFullWidth, showToggleTheme, showRssFeed, position, lang })
 )
   .reduce((hash, char) => (hash * 31 + char.charCodeAt(0)) >>> 0, 7)
   .toString(36)}`;
@@ -79,10 +90,42 @@ const persistKey = `header-${Array.from(
       ]}
     >
       <div class:list={[{ 'mr-auto rtl:mr-0 rtl:ml-auto': position === 'right' }, 'flex items-center justify-between']}>
-        <a class="flex items-center" href={getHomePermalink()}>
+        <a class="flex items-center" href={resolvedHomeHref}>
           <Logo />
         </a>
-        <div class="flex items-center gap-1 lg:hidden">
+        <div class="flex items-center gap-1.5 lg:hidden">
+          <div
+            class="inline-flex items-center rounded-full border border-neutral-300 bg-[#e2e2e2]/80 p-0.5 text-xs font-semibold dark:border-neutral-700 dark:bg-neutral-900/90"
+            role="group"
+            aria-label={langGroupLabel}
+          >
+            <a
+              href={nlHref}
+              data-lang-switch="nl"
+              aria-current={lang === 'nl' ? 'true' : undefined}
+              class:list={[
+                'rounded-full px-2 py-1 leading-none transition-colors whitespace-nowrap',
+                lang === 'nl'
+                  ? 'bg-neutral-950 text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950'
+                  : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100',
+              ]}
+            >
+              NL
+            </a>
+            <a
+              href={enHref}
+              data-lang-switch="en"
+              aria-current={lang === 'en' ? 'true' : undefined}
+              class:list={[
+                'rounded-full px-2 py-1 leading-none transition-colors whitespace-nowrap',
+                lang === 'en'
+                  ? 'bg-neutral-950 text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950'
+                  : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100',
+              ]}
+            >
+              EN
+            </a>
+          </div>
           {
             showToggleTheme && (
               <ToggleTheme
@@ -97,7 +140,7 @@ const persistKey = `header-${Array.from(
 
       <nav
         class="items-center w-full lg:w-auto hidden lg:flex lg:mx-5 text-default bg-page lg:bg-transparent overflow-y-auto overflow-x-hidden lg:overflow-visible lg:justify-self-center"
-        aria-label="Hoofdnavigatie"
+        aria-label={navLabel}
       >
         <ul
           class="flex flex-col lg:flex-row lg:self-center w-full lg:w-auto px-2 lg:px-0 pt-2 lg:pt-0 text-lg lg:text-[0.9375rem] tracking-[0.01rem] font-medium lg:justify-center"
@@ -111,7 +154,7 @@ const persistKey = `header-${Array.from(
                       type="button"
                       class="w-full lg:w-auto hover:text-link dark:hover:text-neutral-200 px-4 py-3 flex items-center whitespace-nowrap"
                     >
-                      {text}{' '}
+                      <Fragment set:html={text} />{' '}
                       <Icon
                         name="tabler:chevron-down"
                         class="w-3.5 h-3.5 ml-0.5 rtl:ml-0 rtl:mr-0.5 hidden lg:inline"
@@ -127,7 +170,7 @@ const persistKey = `header-${Array.from(
                             ]}
                             href={href2}
                           >
-                            {text2}
+                            <Fragment set:html={text2} />
                           </a>
                         </li>
                       ))}
@@ -141,7 +184,9 @@ const persistKey = `header-${Array.from(
                     ]}
                     href={href}
                   >
-                    {text}
+                    <span>
+                      <Fragment set:html={text} />
+                    </span>
                   </a>
                 )}
               </li>
@@ -157,7 +202,39 @@ const persistKey = `header-${Array.from(
         ]}
       >
         <div class="items-center flex justify-between gap-2 w-full lg:w-auto">
-          <div class="hidden lg:flex items-center">
+          <div class="hidden lg:flex items-center gap-1.5">
+            <div
+              class="inline-flex items-center rounded-full border border-neutral-300 bg-[#e2e2e2]/80 p-0.5 text-xs font-semibold dark:border-neutral-700 dark:bg-neutral-900/90"
+              role="group"
+              aria-label={langGroupLabel}
+            >
+              <a
+                href={nlHref}
+                data-lang-switch="nl"
+                aria-current={lang === 'nl' ? 'true' : undefined}
+                class:list={[
+                  'rounded-full px-2.5 py-1 leading-none transition-colors whitespace-nowrap',
+                  lang === 'nl'
+                    ? 'bg-neutral-950 text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950'
+                    : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100',
+                ]}
+              >
+                NL
+              </a>
+              <a
+                href={enHref}
+                data-lang-switch="en"
+                aria-current={lang === 'en' ? 'true' : undefined}
+                class:list={[
+                  'rounded-full px-2.5 py-1 leading-none transition-colors whitespace-nowrap',
+                  lang === 'en'
+                    ? 'bg-neutral-950 text-neutral-200 dark:bg-neutral-200 dark:text-neutral-950'
+                    : 'text-neutral-600 hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100',
+                ]}
+              >
+                EN
+              </a>
+            </div>
             {
               showToggleTheme && (
                 <ToggleTheme
@@ -184,7 +261,7 @@ const persistKey = `header-${Array.from(
                 {actions.map((btnProps) => (
                   <Button
                     {...btnProps}
-                    class="w-full lg:w-auto py-3 lg:py-2 px-5 lg:px-6 font-semibold shadow-none text-sm"
+                    class="w-full lg:w-auto py-3 lg:py-2 px-5 lg:px-6 font-semibold shadow-none text-sm whitespace-nowrap"
                   />
                 ))}
               </span>
@@ -205,6 +282,25 @@ const persistKey = `header-${Array.from(
 </style>
 
 <script>
+  const ROUTE_PAIRS: Array<[string, string]> = [
+    ['/', '/en'],
+    ['/moneybird-alternatief', '/en/moneybird-alternative'],
+    ['/btw-aangifte-eenmanszaak', '/en/dutch-vat-return'],
+    ['/privacy', '/en/privacy'],
+    ['/voorwaarden', '/en/terms'],
+  ];
+
+  const getAltHref = (pathname: string, target: 'nl' | 'en') => {
+    const trimmed = pathname.replace(/^\/+|\/+$/g, '');
+    const current = trimmed ? '/' + trimmed : '/';
+    for (const [nlPath, enPath] of ROUTE_PAIRS) {
+      if (current === nlPath || current === enPath) {
+        return target === 'en' ? enPath : nlPath;
+      }
+    }
+    return target === 'en' ? '/en' : '/';
+  };
+
   class AwHeader extends HTMLElement {
     private onScroll?: () => void;
     private mql?: MediaQueryList;
@@ -296,6 +392,11 @@ const persistKey = `header-${Array.from(
         const isPathLink =
           url.origin === window.location.origin && !url.hash && !a.getAttribute('href')?.startsWith('#');
         a.classList.toggle('aw-link-active', isPathLink && norm(url.pathname) === current);
+      });
+
+      this.querySelectorAll<HTMLAnchorElement>('a[data-lang-switch]').forEach((a) => {
+        const target = a.dataset.langSwitch === 'en' ? 'en' : 'nl';
+        a.setAttribute('href', getAltHref(window.location.pathname, target));
       });
     }
   }

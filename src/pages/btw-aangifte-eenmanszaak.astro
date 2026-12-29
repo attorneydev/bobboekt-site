@@ -1,14 +1,13 @@
 ---
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import HeroText from '~/components/widgets/HeroText.astro';
-import Features from '~/components/widgets/Features.astro';
-import FAQs from '~/components/widgets/FAQs.astro';
 import Waitlist from '~/components/widgets/Waitlist.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
 
 const metadata = {
-  title: 'Btw-aangifte eenmanszaak zonder uitzoekwerk (rubrieken 1a–5g)',
+  title: 'Btw-aangifte eenmanszaak zonder uitzoekwerk (rubrieken 1a–5g) | bob',
   description:
-    'Hoe werkt de kwartaalaangifte omzetbelasting voor een eenmanszaak? Bob boekt berekent alle btw-rubrieken (1a t/m 5g), EU btw verlegd en voorbelasting automatisch vanuit je facturen.',
+    'Hoe werkt de kwartaalaangifte omzetbelasting voor een eenmanszaak? bob berekent alle btw-rubrieken (1a t/m 5g), EU btw verlegd en voorbelasting automatisch vanuit je facturen.',
 };
 
 const rubrieken = [
@@ -23,120 +22,249 @@ const rubrieken = [
   {
     code: '4a / 4b',
     label: 'Leveringen/diensten uit landen buiten (4a) of binnen de EU (4b)',
-    note: 'Bijv. buitenlandse SaaS- & cloudfacturen',
+    note: 'Bijv. buitenlandse SaaS- en cloudfacturen',
   },
-  { code: '5b', label: 'Voorbelasting', note: 'Aftrekbare btw op zakelijke inkoopfacturen & 4a/4b' },
+  { code: '5b', label: 'Voorbelasting', note: 'Aftrekbare btw op zakelijke inkoopfacturen en 4a/4b' },
 ];
+
+const pitfalls = [
+  {
+    icon: 'tabler:world',
+    title: 'Buitenlandse SaaS-facturen (4a en 4b)',
+    parts: [
+      'Cloudhosting, AI-tools of software uit de EU of VS? ',
+      'bob',
+      ' herkent btw verlegd en boekt zowel de verschuldigde btw als de aftrekbare voorbelasting (5b) correct.',
+    ],
+  },
+  {
+    icon: 'tabler:currency-euro',
+    title: 'Vreemde valuta met officiële ECB-koers',
+    parts: [
+      'Factuur in USD of GBP? ',
+      'bob',
+      ' haalt automatisch de ECB-wisselkoers van de factuurdatum op en bewaart zowel het oorspronkelijke bedrag als het eurobedrag.',
+    ],
+  },
+  {
+    icon: 'tabler:lock',
+    title: 'Kwartalen vergrendelen na indienen',
+    parts: [
+      'Zodra je een kwartaal als ingediend markeert, slaat ',
+      'bob',
+      ' de ingediende cijfers op en vergrendelt de periode. Vergeten bonnetjes komen netjes in het volgende open kwartaal.',
+    ],
+  },
+  {
+    icon: 'tabler:percentage',
+    title: 'Zakelijk gebruik en bedrijfsmiddelen (€ 450)',
+    parts: [
+      'Deels privégebruik (bijv. telefoon of internet) of een laptop boven € 450 excl. btw? ',
+      'bob',
+      ' past het zakelijk percentage toe en koppelt bedrijfsmiddelen aan je afschrijvingen.',
+    ],
+  },
+];
+
+const faqItems = [
+  {
+    questionPlain: 'Dient bob de btw-aangifte automatisch in bij de Belastingdienst?',
+    questionParts: ['Dient ', 'bob', ' de btw-aangifte automatisch in bij de Belastingdienst?'],
+    answerPlain:
+      'In v1 nog niet (geen Digipoort-koppeling). bob toont de exacte rubrieken 1a t/m 5g in de indeling van Mijn Belastingdienst, zodat je ze in een minuut overneemt en het kwartaal daarna in bob afsluit.',
+    answerParts: [
+      'In v1 nog niet (geen Digipoort-koppeling). ',
+      'bob',
+      ' toont de exacte rubrieken 1a t/m 5g in de indeling van Mijn Belastingdienst, zodat je ze in een minuut overneemt en het kwartaal daarna in ',
+      'bob',
+      ' afsluit.',
+    ],
+  },
+  {
+    questionPlain: 'Hoe zit het met de 7-jarige bewaarplicht?',
+    questionParts: ['Hoe zit het met de 7-jarige bewaarplicht?'],
+    answerPlain:
+      'Alle bevestigde facturen, bonnen en definitieve verkoopfacturen worden versleuteld opgeslagen met een SHA-256-controlegetal en volledig wijzigingslogboek, en blijven exporteerbaar voor de wettelijke bewaarplicht van 7 jaar.',
+    answerParts: [
+      'Alle bevestigde facturen, bonnen en definitieve verkoopfacturen worden versleuteld opgeslagen met een SHA-256-controlegetal en volledig wijzigingslogboek, en blijven exporteerbaar voor de wettelijke bewaarplicht van 7 jaar.',
+    ],
+  },
+  {
+    questionPlain: 'Ondersteunt bob de kleineondernemersregeling (KOR)?',
+    questionParts: ['Ondersteunt ', 'bob', ' de kleineondernemersregeling (KOR)?'],
+    answerPlain: 'Ja. Bij omzet onder € 20.000 kun je factureren met de juiste KOR-vermelding op je verkoopfacturen.',
+    answerParts: ['Ja. Bij omzet onder € 20.000 kun je factureren met de juiste KOR-vermelding op je verkoopfacturen.'],
+  },
+  {
+    questionPlain: 'Kan ik oude kwartalen meenemen uit Moneybird?',
+    questionParts: ['Kan ik oude kwartalen meenemen uit Moneybird?'],
+    answerPlain:
+      'Ja, via je Moneybird-export zet bob je relaties, facturen, btw-codes en documenten over en controleert automatisch of alle kwartaaltotalen kloppen.',
+    answerParts: [
+      'Ja, via je Moneybird-export zet ',
+      'bob',
+      ' je relaties, facturen, btw-codes en documenten over en controleert automatisch of alle kwartaaltotalen kloppen.',
+    ],
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqItems.map((item) => ({
+    '@type': 'Question',
+    name: item.questionPlain,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answerPlain,
+    },
+  })),
+};
 ---
 
-<Layout metadata={metadata}>
-  <HeroText
-    title="Je kwartaal-btw al klaar voordat het kwartaal voorbij is."
-    subtitle="Upload je facturen gedurende het kwartaal. Bob deelt elke regel in bij de juiste Belastingdienst-rubriek (1a t/m 5g) en zet de afgeronde cijfers direct voor je klaar."
-    callToAction={{ text: 'Zet mij op de wachtlijst', href: '#wachtlijst' }}
-  />
+<Layout metadata={metadata} lang="nl">
+  <StructuredData slot="head" schema={faqSchema} />
 
-  <!-- Rubric overview table -->
-  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-14">
-    <div class="mb-6 text-center">
-      <h2 class="text-3xl font-bold tracking-tight text-heading">Precies de indeling van Mijn Belastingdienst</h2>
-      <p class="mt-3 text-muted">
-        Geen losse rapporten die je nog moet omrekenen. Bob rekent met de officiële afrondingsregels van de
-        Belastingdienst.
+  <!-- Hero -->
+  <section class="relative overflow-x-clip">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 pt-12 pb-10 sm:pt-16 sm:pb-12 md:pt-20 md:pb-14 text-center">
+      <h1
+        class="mx-auto max-w-3xl font-heading text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
+      >
+        Je kwartaal-btw al klaar voordat het kwartaal voorbij is.
+      </h1>
+      <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
+        Upload je facturen gedurende het kwartaal. <span class="font-brand">bob</span> deelt elke regel in bij de juiste Belastingdienst-rubriek
+        (1a t/m 5g) en zet de afgeronde cijfers direct voor je klaar.
       </p>
-    </div>
-
-    <div
-      class="overflow-x-auto rounded-2xl border border-neutral-300 bg-neutral-200/70 dark:border-neutral-800 dark:bg-neutral-900/70"
-    >
-      <table class="w-full text-left text-sm border-collapse">
-        <thead>
-          <tr
-            class="border-b border-neutral-300 dark:border-neutral-800 text-xs uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
-          >
-            <th class="px-5 py-3.5 font-semibold">Rubriek</th>
-            <th class="px-5 py-3.5 font-semibold">Omschrijving</th>
-            <th class="px-5 py-3.5 font-semibold">Wanneer relevant</th>
-          </tr>
-        </thead>
-        <tbody class="divide-y divide-neutral-300/80 dark:divide-neutral-800">
-          {
-            rubrieken.map((r) => (
-              <tr>
-                <td class="px-5 py-3.5 font-mono font-bold text-heading whitespace-nowrap">{r.code}</td>
-                <td class="px-5 py-3.5 text-default font-medium">{r.label}</td>
-                <td class="px-5 py-3.5 text-muted">{r.note}</td>
-              </tr>
-            ))
-          }
-        </tbody>
-      </table>
+      <div class="mt-7 sm:mt-8">
+        <a
+          href="#wachtlijst"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-semibold text-neutral-100 transition hover:bg-neutral-800 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300"
+        >
+          Zet mij op de wachtlijst
+        </a>
+      </div>
     </div>
   </section>
 
-  <Features
-    title="Waar het bij zzp’ers meestal misgaat, en hoe Bob het voorkomt"
-    items={[
-      {
-        title: 'Buitenlandse SaaS-facturen (4a & 4b)',
-        description:
-          'Cloudhosting, AI-tools of software uit de EU of VS? Bob herkent btw verlegd en boekt zowel de verschuldigde btw als de aftrekbare voorbelasting (5b) correct.',
-        icon: 'tabler:world',
-      },
-      {
-        title: 'Vreemde valuta met officiële ECB-koers',
-        description:
-          'Factuur in USD of GBP? Bob haalt automatisch de ECB-wisselkoers van de factuurdatum op en bewaart zowel het oorspronkelijke bedrag als het eurobedrag.',
-        icon: 'tabler:currency-euro',
-      },
-      {
-        title: 'Kwartalen vergrendelen na indienen',
-        description:
-          'Zodra je een kwartaal als ingediend markeert, slaat Bob de ingediende cijfers op en vergrendelt de periode. Vergeten bonnetjes komen netjes in het volgende open kwartaal.',
-        icon: 'tabler:lock',
-      },
-      {
-        title: 'Zakelijk gebruik & bedrijfsmiddelen (€ 450)',
-        description:
-          'Deels privégebruik (bijv. telefoon of internet) of een laptop boven € 450 excl. btw? Bob past het zakelijk percentage toe en koppelt bedrijfsmiddelen aan je afschrijvingen.',
-        icon: 'tabler:percentage',
-      },
-    ]}
-  >
-    <Fragment slot="bg">
-      <div
-        class="absolute inset-0 bg-neutral-300/45 border-y border-neutral-300/80 dark:bg-neutral-900/50 dark:border-neutral-800"
-      >
+  <!-- Rubric overview table -->
+  <section class="border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 py-12 sm:py-16">
+      <div class="mx-auto max-w-2xl text-center mb-10">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Precies de indeling van Mijn Belastingdienst
+        </h2>
+        <p class="mt-3 max-w-2xl mx-auto text-base leading-relaxed text-muted text-pretty">
+          Geen losse rapporten die je nog moet omrekenen. <span class="font-brand">bob</span> rekent met de officiële afrondingsregels
+          van de Belastingdienst.
+        </p>
       </div>
-    </Fragment>
-  </Features>
 
-  <FAQs
-    title="Vragen over btw-aangifte met Bob"
-    schema
-    items={[
-      {
-        title: 'Dient Bob de btw-aangifte automatisch in bij de Belastingdienst?',
-        description:
-          'In v1 nog niet (geen Digipoort-koppeling). Bob toont de exacte rubrieken 1a t/m 5g in de indeling van Mijn Belastingdienst, zodat je ze in een minuut overneemt en het kwartaal daarna in Bob afsluit.',
-      },
-      {
-        title: 'Hoe zit het met de 7-jarige bewaarplicht?',
-        description:
-          'Alle bevestigde facturen, bonnen en definitieve verkoopfacturen worden versleuteld opgeslagen met een SHA-256-controlegetal en volledig wijzigingslogboek, en blijven exporteerbaar voor de wettelijke bewaarplicht van 7 jaar.',
-      },
-      {
-        title: 'Ondersteunt Bob de kleineondernemersregeling (KOR)?',
-        description:
-          'Ja. Bij omzet onder € 20.000 kun je factureren met de juiste KOR-vermelding op je verkoopfacturen.',
-      },
-    ]}
-  />
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[38rem] border-collapse text-left text-sm">
+          <thead>
+            <tr class="border-b border-neutral-400/70 dark:border-neutral-700">
+              <th scope="col" class="py-3.5 pr-4 font-semibold text-neutral-800 dark:text-neutral-200">Rubriek</th>
+              <th scope="col" class="px-4 py-3.5 font-semibold text-neutral-800 dark:text-neutral-200">Omschrijving</th>
+              <th scope="col" class="pl-4 py-3.5 font-semibold text-neutral-800 dark:text-neutral-200">
+                Wanneer relevant
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-300/80 dark:divide-neutral-800">
+            {
+              rubrieken.map((r) => (
+                <tr>
+                  <td class="py-3.5 pr-4 font-mono font-bold text-heading whitespace-nowrap">{r.code}</td>
+                  <td class="px-4 py-3.5 font-medium text-heading">{r.label}</td>
+                  <td class="pl-4 py-3.5 text-muted">{r.note}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
 
+  <!-- Pitfalls -->
+  <section class="border-t border-neutral-300/80 bg-[#e2e2e2]/45 dark:border-neutral-800 dark:bg-neutral-900/40">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Waar het bij zzp’ers meestal misgaat, en hoe <span class="font-brand">bob</span> het voorkomt
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10 max-w-4xl mx-auto">
+        {
+          pitfalls.map(({ icon, title, parts }) => (
+            <div class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <div class="flex items-start gap-2.5">
+                <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
+              </div>
+              <p class="mt-2.5 max-w-2xl text-sm sm:text-base leading-relaxed text-muted text-pretty">
+                {parts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 text-center">
+        <a
+          href="/moneybird-alternatief"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/80 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Vergelijk <span class="font-brand">bob</span> met Moneybird</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible FAQs -->
+  <section id="faq" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Vragen over btw-aangifte met <span class="font-brand">bob</span>
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl divide-y divide-neutral-300 dark:divide-neutral-800">
+        {
+          faqItems.map((item) => (
+            <details class="group" name="faq-btw-nl">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
+                  {item.questionParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                </h3>
+                <Icon
+                  name="tabler:chevron-down"
+                  class="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div class="pb-5 pr-8">
+                <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
+                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
   <Waitlist
     id="wachtlijst"
+    lang="nl"
     title="Volgend kwartaal sneller klaar met je btw?"
-    subtitle="Meld je aan voor de wachtlijst van Bob boekt en test als eerste mee."
+    subtitle="Meld je aan voor de wachtlijst van bob en test als eerste mee."
     buttonLabel="Zet mij op de wachtlijst"
   />
 </Layout>

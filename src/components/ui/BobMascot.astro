@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import bobMascotLight from '~/assets/images/bob-mascot-light.png';
+import bobMascotDark from '~/assets/images/bob-mascot-dark.png';
+
+export interface Props {
+  size?: number;
+  alt?: string;
+  class?: string;
+  eager?: boolean;
+  framed?: boolean;
+}
+
+const { size = 36, alt = '', class: className = '', eager = false, framed = true } = Astro.props;
+const loading = eager ? 'eager' : 'lazy';
+const decoding = eager ? 'sync' : 'async';
+const padClass = size > 36 ? 'p-1.5' : 'p-1';
+---
+
+{
+  framed ? (
+    <span
+      class:list={[
+        'inline-flex items-center justify-center rounded-full shrink-0 bg-neutral-950 dark:bg-neutral-200',
+        padClass,
+        className,
+      ]}
+    >
+      <Image
+        src={bobMascotDark}
+        alt={alt}
+        width={size}
+        height={size}
+        loading={loading}
+        decoding={decoding}
+        class="block dark:hidden object-contain shrink-0"
+      />
+      <Image
+        src={bobMascotLight}
+        alt={alt}
+        width={size}
+        height={size}
+        loading={loading}
+        decoding={decoding}
+        class="hidden dark:block object-contain shrink-0"
+      />
+    </span>
+  ) : (
+    <>
+      <Image
+        src={bobMascotLight}
+        alt={alt}
+        width={size}
+        height={size}
+        loading={loading}
+        decoding={decoding}
+        class:list={['block dark:hidden object-contain shrink-0', className]}
+      />
+      <Image
+        src={bobMascotDark}
+        alt={alt}
+        width={size}
+        height={size}
+        loading={loading}
+        decoding={decoding}
+        class:list={['hidden dark:block object-contain shrink-0', className]}
+      />
+    </>
+  )
+}

@@ -1,22 +1,43 @@
 ---
-import Layout from '~/layouts/Layout.astro';
+import Layout from '~/layouts/PageLayout.astro';
 import { getHomePermalink } from '~/utils/permalinks';
 
-const title = 'Pagina niet gevonden (404)';
+const metadata = {
+  title: 'Pagina niet gevonden (404) | bob',
+  description: 'Deze pagina bestaat niet. Ga terug naar de startpagina van bob.',
+  robots: {
+    index: false,
+    follow: false,
+  },
+};
 ---
 
-<Layout metadata={{ title }}>
-  <section class="flex items-center h-full p-16">
-    <div class="container flex flex-col items-center justify-center px-5 mx-auto my-8">
-      <div class="max-w-md text-center">
-        <h2 class="mb-6 font-bold text-8xl text-neutral-900 dark:text-neutral-200">
-          <span class="sr-only">Fout</span>404
-        </h2>
-        <p class="text-2xl font-semibold md:text-3xl text-heading">Deze pagina bestaat niet.</p>
-        <p class="mt-4 mb-8 text-base text-muted">
-          Geen zorgen: op de startpagina zie je alles over Bob boekt en kun je je aanmelden voor de wachtlijst.
-        </p>
-        <a rel="noopener noreferrer" href={getHomePermalink()} class="btn-primary">Terug naar de startpagina</a>
+<Layout metadata={metadata} lang="nl">
+  <section class="flex items-center justify-center px-4 sm:px-6 py-20 sm:py-28">
+    <div class="max-w-md text-center">
+      <h1 class="mb-4 font-heading text-7xl sm:text-8xl font-extrabold tracking-tight text-heading text-balance">
+        <span class="sr-only">Fout </span>404
+      </h1>
+      <h2 class="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-heading text-balance">
+        Deze pagina bestaat niet.
+      </h2>
+      <p class="mt-4 mb-8 max-w-md mx-auto text-base leading-relaxed text-muted text-pretty">
+        Geen zorgen: op de startpagina zie je alles over <span class="font-brand">bob</span> en kun je je aanmelden voor de
+        wachtlijst.
+      </p>
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <a
+          href={getHomePermalink()}
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full bg-neutral-950 px-6 py-2.5 text-sm font-semibold text-neutral-100 transition hover:bg-neutral-800 dark:bg-neutral-200 dark:text-neutral-950 dark:hover:bg-neutral-300"
+        >
+          Terug naar de startpagina
+        </a>
+        <a
+          href="/en"
+          class="inline-flex min-h-[44px] items-center justify-center rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-6 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          English homepage
+        </a>
       </div>
     </div>
   </section>

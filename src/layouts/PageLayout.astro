@@ -4,18 +4,35 @@ import Header from '~/components/widgets/Header.astro';
 import Footer from '~/components/widgets/Footer.astro';
 import Announcement from '~/components/widgets/Announcement.astro';
 
-import { headerData, footerData } from '~/navigation';
+import { SITE } from 'astrowind:config';
+import { getHeaderData, getFooterData, getAlternatePath } from '~/navigation';
 
 import type { MetaData } from '~/types';
 
 export interface Props {
   metadata?: MetaData;
+  lang?: 'nl' | 'en';
+  alternates?: Array<{ hreflang: string; href: string }>;
 }
 
-const { metadata } = Astro.props;
+const { metadata, lang = 'nl', alternates } = Astro.props;
+
+const siteOrigin = SITE.site || 'https://bobboekt.nl';
+const nlHref = new URL(getAlternatePath(Astro.url.pathname, 'nl'), siteOrigin).href;
+const enHref = new URL(getAlternatePath(Astro.url.pathname, 'en'), siteOrigin).href;
+
+const resolvedAlternates = alternates ?? [
+  { hreflang: 'nl-NL', href: nlHref },
+  { hreflang: 'en', href: enHref },
+  { hreflang: 'x-default', href: nlHref },
+];
+
+const homeHref = lang === 'en' ? '/en' : '/';
+const headerProps = getHeaderData(lang);
+const footerProps = getFooterData(lang);
 ---
 
-<Layout metadata={metadata}>
+<Layout metadata={metadata} lang={lang} alternates={resolvedAlternates}>
   <slot name="head" slot="head" />
   {
     /*
@@ -26,10 +43,16 @@ const { metadata } = Astro.props;
     goes missing on that page.
   */
   }
-  {Astro.slots.has('announcement') ? <slot name="announcement" /> : <Announcement />}
-  {Astro.slots.has('header') ? <slot name="header" /> : <Header {...headerData} isSticky showToggleTheme />}
+  {Astro.slots.has('announcement') ? <slot name="announcement" /> : <Announcement lang={lang} />}
+  {
+    Astro.slots.has('header') ? (
+      <slot name="header" />
+    ) : (
+      <Header {...headerProps} lang={lang} homeHref={homeHref} isSticky showToggleTheme />
+    )
+  }
   <main class="flex-1">
     <slot />
   </main>
-  {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerData} />}
+  {Astro.slots.has('footer') ? <slot name="footer" /> : <Footer {...footerProps} lang={lang} homeHref={homeHref} />}
 </Layout>

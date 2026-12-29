@@ -33,10 +33,19 @@ export default defineConfig({
     defaultStrategy: 'viewport',
   },
 
-  // Native Fonts API: self-hosts + subsets + preloads Plus Jakarta Sans (headings),
-  // Inter (body) and JetBrains Mono (amounts/rubrics/tool traces) via Fontsource.
-  // Injected via <Font /> in Layout.astro and consumed in CustomStyles.astro.
+  // Native Fonts API: self-hosts + subsets + preloads Bricolage Grotesque (brand),
+  // Plus Jakarta Sans (headings), Inter (body) and JetBrains Mono (amounts/rubrics/tool traces)
+  // via Fontsource. Injected via <Font /> in Layout.astro and consumed in CustomStyles.astro.
   fonts: [
+    {
+      provider: fontProviders.fontsource(),
+      name: 'Bricolage Grotesque',
+      cssVariable: '--font-brand',
+      weights: ['700', '800'],
+      styles: ['normal'],
+      subsets: ['latin'],
+      fallbacks: ['system-ui', 'sans-serif'],
+    },
     {
       provider: fontProviders.fontsource(),
       name: 'Plus Jakarta Sans',
@@ -103,6 +112,7 @@ export default defineConfig({
       HTML: {
         'html-minifier-terser': {
           removeAttributeQuotes: false,
+          conservativeCollapse: true,
         },
       },
       Image: false,

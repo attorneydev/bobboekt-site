@@ -1,0 +1,285 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import BobMascot from '~/components/ui/BobMascot.astro';
+import AgenticShowcase from '~/components/widgets/AgenticShowcase.astro';
+import CompetitorDiff from '~/components/widgets/CompetitorDiff.astro';
+import Waitlist from '~/components/widgets/Waitlist.astro';
+import WaitlistForm from '~/components/ui/WaitlistForm.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+import favIconSvg from '~/assets/favicons/favicon.svg';
+
+const siteUrl = 'https://bobboekt.nl';
+const pageUrl = `${siteUrl}/en`;
+
+const metadata = {
+  title: 'bob | Agentic AI bookkeeper for Dutch freelancers (eenmanszaak)',
+  description:
+    'Meet bob, your agentic AI bookkeeper for sole proprietors (eenmanszaak / zzp) in the Netherlands. Upload a receipt, check your Dutch quarterly VAT return (btw-aangifte), or draft an invoice. You just confirm.',
+  ignoreTitleTemplate: true,
+};
+
+const trustChips = [
+  { label: 'Dutch sole proprietorship (eenmanszaak)', icon: 'tabler:map-pin' },
+  { label: 'Switch easily via Moneybird export', icon: 'tabler:file-import' },
+  { label: 'Isolated EU database, no AI training', icon: 'tabler:shield-lock' },
+  { label: 'Nothing booked blindly', icon: 'tabler:circle-check' },
+];
+
+const architectureCards = [
+  {
+    icon: 'tabler:database',
+    title: 'Isolated database per business',
+    description: 'Dedicated EU storage with encrypted documents and clean 7-year tax retention exports.',
+  },
+  {
+    icon: 'tabler:eye-off',
+    title: 'Zero-retention AI processing',
+    description: 'No model training on your numbers. Only the uploaded document is parsed, never your entire archive.',
+  },
+  {
+    icon: 'tabler:lock',
+    title: 'Strict accounting rules (BK001–BK011)',
+    description: 'Gapless invoice numbering, locked VAT quarters, and a complete audit trail for peace of mind.',
+  },
+];
+
+const faqItems = [
+  {
+    questionPlain: 'What is an agentic AI bookkeeper?',
+    questionParts: ['What is an agentic AI bookkeeper?'],
+    answerPlain:
+      'Instead of figuring out Dutch VAT codes and ledger accounts yourself, bob does the prep work. It reads your receipt or invoice, checks your existing records, and drafts a complete booking for you to approve.',
+    answerParts: [
+      'Instead of figuring out Dutch VAT codes and ledger accounts yourself, ',
+      'bob',
+      ' does the prep work. It reads your receipt or invoice, checks your existing records, and drafts a complete booking for you to approve.',
+    ],
+  },
+  {
+    questionPlain: 'Can I bring my records over from Moneybird?',
+    questionParts: ['Can I bring my records over from Moneybird?'],
+    answerPlain:
+      'Yes, switching is straightforward with your Moneybird export. bob imports your contacts, invoices, VAT codes, and documents and automatically checks that your quarterly totals match.',
+    answerParts: [
+      'Yes, switching is straightforward with your Moneybird export. ',
+      'bob',
+      ' imports your contacts, invoices, VAT codes, and documents and automatically checks that your quarterly totals match.',
+    ],
+  },
+  {
+    questionPlain: 'Does bob ever book anything without my approval?',
+    questionParts: ['Does ', 'bob', ' ever book anything without my approval?'],
+    answerPlain:
+      'No, never. Every draft sits right next to the original document so you can verify it. Only after you confirm is the entry saved and validated against strict accounting rules.',
+    answerParts: [
+      'No, never. Every draft sits right next to the original document so you can verify it. Only after you confirm is the entry saved and validated against strict accounting rules.',
+    ],
+  },
+  {
+    questionPlain: 'Is bob a certified Dutch accountant?',
+    questionParts: ['Is ', 'bob', ' a certified Dutch accountant?'],
+    answerPlain:
+      'No. In the Netherlands, “accountant” (RA/AA) is a legally protected title. bob is an agentic AI bookkeeper and bookkeeping app for sole proprietors (eenmanszaak): you remain responsible for your records and tax filings.',
+    answerParts: [
+      'No. In the Netherlands, “accountant” (RA/AA) is a legally protected title. ',
+      'bob',
+      ' is an agentic AI bookkeeper and bookkeeping app for sole proprietors (eenmanszaak): you remain responsible for your records and tax filings.',
+    ],
+  },
+  {
+    questionPlain: 'Does bob support EU reverse charge VAT, foreign currencies, and KOR?',
+    questionParts: ['Does ', 'bob', ' support EU reverse charge VAT, foreign currencies, and KOR?'],
+    answerPlain:
+      'Yes. bob supports official European Central Bank (ECB) exchange rates, EU B2B reverse charge (btw verlegd, boxes 3b and 4b), non-EU service imports (box 4a), and invoices under the Dutch small business scheme (KOR).',
+    answerParts: [
+      'Yes. ',
+      'bob',
+      ' supports official European Central Bank (ECB) exchange rates, EU B2B reverse charge (btw verlegd, boxes 3b and 4b), non-EU service imports (box 4a), and invoices under the Dutch small business scheme (KOR).',
+    ],
+  },
+  {
+    questionPlain: 'What is intentionally left out of v1?',
+    questionParts: ['What is intentionally left out of v1?'],
+    answerPlain:
+      'v1 focuses on rock-solid AI purchase processing, sales invoices, quotes, business assets, and the Dutch quarterly VAT return (btw-aangifte). Live bank feeds, direct Digipoort filing, and annual income tax come later.',
+    answerParts: [
+      'v1 focuses on rock-solid AI purchase processing, sales invoices, quotes, business assets, and the Dutch quarterly VAT return (btw-aangifte). Live bank feeds, direct Digipoort filing, and annual income tax come later.',
+    ],
+  },
+];
+
+const organizationId = `${siteUrl}/#organization`;
+const structuredData = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteUrl}/en#website`,
+    name: 'bob',
+    url: pageUrl,
+    inLanguage: 'en',
+    publisher: { '@id': organizationId },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': organizationId,
+    name: 'bob',
+    url: siteUrl,
+    logo: new URL(favIconSvg.src, siteUrl).toString(),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'bob',
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    inLanguage: 'en',
+    description:
+      'Agentic AI bookkeeper for Dutch sole proprietors (eenmanszaak / zzp): AI booking drafts for receipts and purchase invoices, sales invoices, quotes, Dutch quarterly VAT return (btw-aangifte, boxes 1a–5g), and business assets.',
+    url: pageUrl,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqItems.map((item) => ({
+      '@type': 'Question',
+      name: item.questionPlain,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: item.answerPlain,
+      },
+    })),
+  },
+];
+---
+
+<Layout metadata={metadata} lang="en">
+  <StructuredData slot="head" schema={structuredData} />
+
+  <!-- Hero -->
+  <section class="relative overflow-x-clip">
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 pt-10 pb-12 sm:pt-14 sm:pb-16 md:pt-20 md:pb-20 text-center">
+      <h1
+        class="mx-auto max-w-4xl font-heading text-4xl sm:text-6xl font-extrabold tracking-tight leading-[1.08] text-heading text-balance"
+      >
+        <BobMascot size={48} framed eager alt="bob mascot" class="align-[-0.18em] mr-2 sm:mr-3" />Meet{' '}<span
+          class="font-brand">bob</span
+        >.{' '}<span class="text-neutral-600 dark:text-neutral-400">Your agentic AI bookkeeper.</span>
+      </h1>
+
+      <p class="mt-5 sm:mt-6 mx-auto max-w-2xl text-base sm:text-lg leading-relaxed text-muted text-pretty">
+        Upload a receipt, check your Dutch quarterly VAT return (btw-aangifte), or draft an invoice.{' '}<span
+          class="font-brand">bob</span
+        > reads your records, prepares every booking, and reminds you before deadlines. You just confirm.
+      </p>
+
+      <div class="mt-7 sm:mt-8">
+        <WaitlistForm compact={true} buttonLabel="Early access" formId="hero-waitlist-en" lang="en" />
+      </div>
+
+      <ul class="mt-6 sm:mt-8 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5" aria-label="Core promises">
+        {
+          trustChips.map(({ label, icon }) => (
+            <li class="inline-flex items-center gap-1.5 rounded-full border border-neutral-300 bg-[#e2e2e2]/80 px-3 py-1.5 text-xs font-medium text-neutral-800 dark:border-neutral-800 dark:bg-neutral-900/90 dark:text-neutral-300">
+              <Icon name={icon} class="h-3.5 w-3.5 shrink-0 text-neutral-700 dark:text-neutral-400" />
+              <span>{label}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Interactive Agentic Showcase -->
+  <AgenticShowcase id="how-it-works" lang="en" />
+
+  <!-- Interactive Competitor Diff -->
+  <CompetitorDiff id="comparison" lang="en" />
+
+  <!-- Privacy & Architecture Strip -->
+  <section id="architecture" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Built like serious Dutch bookkeeping.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-10">
+        {
+          architectureCards.map(({ icon, title, description }) => (
+            <div class="flex flex-col border-t border-neutral-400/60 pt-5 dark:border-neutral-700">
+              <div class="flex items-start gap-2.5">
+                <Icon name={icon} class="mt-1 h-5 w-5 shrink-0 text-neutral-950 dark:text-neutral-200" />
+                <h3 class="text-base sm:text-lg font-bold tracking-tight text-heading text-balance">{title}</h3>
+              </div>
+              <p class="mt-2.5 max-w-2xl text-sm leading-relaxed text-muted text-pretty">{description}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
+        <a
+          href="/en/moneybird-alternative"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Moneybird alternative</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+        <a
+          href="/en/dutch-vat-return"
+          class="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-full border border-neutral-400/80 bg-[#e2e2e2]/60 px-5 py-2.5 text-sm font-semibold text-neutral-900 transition hover:border-neutral-800 hover:bg-[#e2e2e2] dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-200 dark:hover:border-neutral-500"
+        >
+          <span>Dutch VAT return (1a–5g)</span>
+          <Icon name="tabler:arrow-right" class="h-4 w-4 shrink-0" />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Collapsible FAQs -->
+  <section id="faq" class="scroll-mt-20 border-t border-neutral-300/80 dark:border-neutral-800">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6 py-14 sm:py-20">
+      <div class="mx-auto max-w-2xl text-center mb-10 sm:mb-12">
+        <h2 class="font-heading text-2xl sm:text-4xl font-bold tracking-tight text-heading text-balance">
+          Short, honest answers
+        </h2>
+      </div>
+
+      <div class="mx-auto max-w-3xl divide-y divide-neutral-300 dark:divide-neutral-800">
+        {
+          faqItems.map((item) => (
+            <details class="group" name="faq-home-en">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 outline-offset-4 [&::-webkit-details-marker]:hidden">
+                <h3 class="text-lg font-semibold text-heading md:text-xl text-balance">
+                  {item.questionParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                </h3>
+                <Icon
+                  name="tabler:chevron-down"
+                  class="h-5 w-5 shrink-0 text-neutral-700 dark:text-neutral-400 transition-transform duration-200 group-open:rotate-180"
+                />
+              </summary>
+              <div class="pb-5 pr-8">
+                <p class="max-w-2xl text-base leading-relaxed text-muted text-pretty">
+                  {item.answerParts.map((part) => (part === 'bob' ? <span class="font-brand">bob</span> : part))}
+                </p>
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist CTA -->
+  <Waitlist
+    id="waitlist"
+    lang="en"
+    title="Join the early access waitlist"
+    subtitle="Get first access to the beta for Dutch sole proprietors (eenmanszaak / zzp). Leave your email and let us know if you currently use Moneybird or spreadsheets."
+    buttonLabel="Join the waitlist"
+  />
+</Layout>

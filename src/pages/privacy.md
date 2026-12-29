@@ -1,11 +1,12 @@
 ---
 title: 'Privacyverklaring'
 layout: '~/layouts/MarkdownLayout.astro'
+lang: 'nl'
 ---
 
 _Laatst bijgewerkt: december 2026_
 
-**Bob boekt** (`bobboekt.nl`) is een initiatief voor agentic boekhoudsoftware gericht op Nederlandse eenmanszaken. Op deze pagina leggen we kort en helder uit welke gegevens we verwerken via deze website en de wachtlijst.
+**bob** (`bobboekt.nl`) is een initiatief voor agentic boekhoudsoftware gericht op Nederlandse eenmanszaken. Op deze pagina leggen we kort en helder uit welke gegevens we verwerken via deze website en de wachtlijst.
 
 ## 1. Welke gegevens verzamelen we?
 
@@ -19,14 +20,14 @@ Wanneer je je inschrijft voor de wachtlijst op `bobboekt.nl`, verwerken we uitsl
 
 We gebruiken je e-mailadres **alleen** om:
 
-1. je op de hoogte te brengen wanneer Bob boekt opent voor vroege toegang, en
+1. je op de hoogte te brengen wanneer **bob** opent voor vroege toegang, en
 2. eventueel eenmalig een korte uitnodiging te sturen om feedback te geven als vroege tester.
 
 We verkopen of verhuren je gegevens nooit aan derden en sturen geen ongewenste marketingnieuwsbrieven.
 
 ## 3. Waar worden gegevens opgeslagen?
 
-Deze website en de wachtlijst draaien op infrastructuur van **Cloudflare** (Cloudflare Pages & Cloudflare D1). Voor de latere boekhoudapplicatie zelf gebruiken we geïsoleerde databases per onderneming in Europa, versleutelde documentopslag en AI-aanbieders zonder dataretentie of modeltraining. Daarvan publiceren we bij lancering een aparte verwerkersovereenkomst en subverwerkerslijst.
+Deze website en de wachtlijst draaien op infrastructuur van **Cloudflare** (Cloudflare Pages en Cloudflare D1). Voor de latere boekhoudapplicatie zelf gebruiken we geïsoleerde databases per onderneming in Europa, versleutelde documentopslag en AI-aanbieders zonder dataretentie of modeltraining. Daarvan publiceren we bij lancering een aparte verwerkersovereenkomst en subverwerkerslijst.
 
 ## 4. Bewaartermijn en jouw rechten (AVG / GDPR)
 
