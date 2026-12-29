@@ -1,5 +1,6 @@
 interface D1PreparedStatement {
   bind(...values: unknown[]): D1PreparedStatement;
+  first<T = Record<string, unknown>>(): Promise<T | null>;
   run(): Promise<{ success: boolean; error?: string }>;
 }
 
@@ -16,6 +17,8 @@ interface KVNamespace {
 interface Env {
   WAITLIST_DB?: D1Database;
   WAITLIST_KV?: KVNamespace;
+  MAX_DAILY_SIGNUPS?: string;
+  MAX_TOTAL_SIGNUPS?: string;
 }
 
 interface PagesContext {
@@ -24,6 +27,9 @@ interface PagesContext {
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MAX_BODY_BYTES = 4096;
+const DEFAULT_MAX_DAILY_SIGNUPS = 500;
+const DEFAULT_MAX_TOTAL_SIGNUPS = 10000;
 
 const ALLOWED_TOOLS = new Set([
   'Moneybird',
@@ -34,6 +40,29 @@ const ALLOWED_TOOLS = new Set([
   'Nog niets (net gestart)',
   'Anders',
 ]);
+
+function isAllowedOrigin(origin: string | null): boolean {
+  if (!origin) return true;
+  try {
+    const url = new URL(origin);
+    const host = url.hostname.toLowerCase();
+    return (
+      host === 'bobboekt.nl' ||
+      host === 'www.bobboekt.nl' ||
+      host === 'bobboekt-site.pages.dev' ||
+      host.endsWith('.bobboekt-site.pages.dev') ||
+      host === 'localhost' ||
+      host === '127.0.0.1'
+    );
+  } catch {
+    return false;
+  }
+}
+
+function parseLimit(raw: string | undefined, fallback: number): number {
+  const n = raw ? Number.parseInt(raw, 10) : Number.NaN;
+  return Number.isFinite(n) && n > 0 ? n : fallback;
+}
 
 function json(data: Record<string, unknown>, status = 200): Response {
   return new Response(JSON.stringify(data), {
@@ -53,9 +82,22 @@ function cleanText(value: unknown, maxLen: number): string | null {
 }
 
 export async function onRequestPost(context: PagesContext): Promise<Response> {
+  if (!isAllowedOrigin(context.request.headers.get('origin'))) {
+    return json({ ok: false, error: 'Ongeldige herkomst.' }, 403);
+  }
+
+  const contentLength = Number.parseInt(context.request.headers.get('content-length') ?? '0', 10);
+  if (Number.isFinite(contentLength) && contentLength > MAX_BODY_BYTES) {
+    return json({ ok: false, error: 'Verzoek is te groot.' }, 413);
+  }
+
   let body: Record<string, unknown>;
   try {
-    body = (await context.request.json()) as Record<string, unknown>;
+    const rawText = await context.request.text();
+    if (rawText.length > MAX_BODY_BYTES) {
+      return json({ ok: false, error: 'Verzoek is te groot.' }, 413);
+    }
+    body = JSON.parse(rawText) as Record<string, unknown>;
   } catch {
     return json({ ok: false, error: 'Ongeldig verzoek.' }, 400);
   }
@@ -80,10 +122,26 @@ export async function onRequestPost(context: PagesContext): Promise<Response> {
   const country = cleanText(context.request.cf?.country, 8);
 
   if (context.env.WAITLIST_DB) {
+    const maxDaily = parseLimit(context.env.MAX_DAILY_SIGNUPS, DEFAULT_MAX_DAILY_SIGNUPS);
+    const maxTotal = parseLimit(context.env.MAX_TOTAL_SIGNUPS, DEFAULT_MAX_TOTAL_SIGNUPS);
+
     try {
-      await context.env.WAITLIST_DB.exec(
-        "CREATE TABLE IF NOT EXISTS waitlist (id INTEGER PRIMARY KEY AUTOINCREMENT, email TEXT NOT NULL UNIQUE, current_tool TEXT, source_page TEXT, utm_source TEXT, utm_medium TEXT, utm_campaign TEXT, referrer TEXT, country TEXT, created_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now')))"
-      );
+      // Cost & quota guard: enforce daily write cap and total storage ceiling before INSERT.
+      const todayRow = await context.env.WAITLIST_DB.prepare(
+        "SELECT COUNT(*) AS cnt FROM waitlist WHERE created_at >= strftime('%Y-%m-%dT00:00:00.000Z', 'now')"
+      ).first<{ cnt: number }>();
+
+      if ((todayRow?.cnt ?? 0) >= maxDaily) {
+        return json({ ok: false, error: 'Het is vandaag erg druk. Probeer het morgen opnieuw.' }, 429);
+      }
+
+      const totalRow = await context.env.WAITLIST_DB.prepare('SELECT MAX(id) AS max_id FROM waitlist').first<{
+        max_id: number | null;
+      }>();
+
+      if ((totalRow?.max_id ?? 0) >= maxTotal) {
+        return json({ ok: false, error: 'De wachtlijst zit tijdelijk vol. Probeer het later opnieuw.' }, 429);
+      }
 
       await context.env.WAITLIST_DB.prepare(
         `INSERT INTO waitlist (email, current_tool, source_page, utm_source, utm_medium, utm_campaign, referrer, country)

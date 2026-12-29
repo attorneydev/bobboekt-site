@@ -1,10 +1,15 @@
-// Cloudflare Pages / Workers configuration for bobboekt.nl.
-// On Cloudflare Pages, `functions/api/waitlist.ts` is automatically deployed
-// alongside the static `./dist` directory. Attach a Cloudflare D1 database
-// binding named `WAITLIST_DB` (or KV namespace `WAITLIST_KV`) in Pages settings.
+// Cloudflare Pages configuration for bobboekt.nl.
+// `functions/api/waitlist.ts` is deployed automatically alongside `./dist`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bobboekt-site",
   "compatibility_date": "2026-09-01",
   "pages_build_output_dir": "./dist",
+  "d1_databases": [
+    {
+      "binding": "WAITLIST_DB",
+      "database_name": "bobboekt-waitlist",
+      "database_id": "1ff1fc3b-df57-4e11-9481-f983ed793b44",
+    },
+  ],
 }
