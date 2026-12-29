@@ -1,0 +1,41 @@
+---
+import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import Headline from '~/components/ui/Headline.astro';
+import WaitlistForm from '~/components/ui/WaitlistForm.astro';
+
+export interface Props {
+  id?: string;
+  tagline?: string;
+  title?: string;
+  subtitle?: string;
+  buttonLabel?: string;
+  isDark?: boolean;
+}
+
+const {
+  id = 'wachtlijst',
+  tagline = 'Vroege toegang',
+  title = 'Klaar met handmatig inboeken?',
+  subtitle = 'Bob boekt is momenteel in ontwikkeling voor Nederlandse eenmanszaken. Laat je e-mailadres achter en krijg als eerste toegang tot de bèta.',
+  buttonLabel = 'Zet mij op de wachtlijst',
+  isDark = false,
+} = Astro.props;
+---
+
+<WidgetWrapper id={id} isDark={isDark} containerClass="max-w-4xl mx-auto">
+  <div
+    class="rounded-2xl border border-neutral-300 bg-neutral-200/70 p-6 sm:p-10 md:p-12 dark:border-neutral-800 dark:bg-neutral-900/80"
+  >
+    <Headline
+      tagline={tagline}
+      title={title}
+      subtitle={subtitle}
+      classes={{
+        container: 'mb-8 md:mb-8 max-w-2xl',
+        title: 'text-3xl md:text-4xl',
+        subtitle: 'text-lg',
+      }}
+    />
+    <WaitlistForm buttonLabel={buttonLabel} showToolSelector={true} />
+  </div>
+</WidgetWrapper>

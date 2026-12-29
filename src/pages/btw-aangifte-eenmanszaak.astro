@@ -1,0 +1,149 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Features from '~/components/widgets/Features.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Waitlist from '~/components/widgets/Waitlist.astro';
+
+const metadata = {
+  title: 'BTW-aangifte eenmanszaak zonder uitzoekwerk (rubrieken 1a–5g)',
+  description:
+    'Hoe werkt de kwartaalaangifte omzetbelasting voor een eenmanszaak? Bob boekt berekent alle btw-rubrieken (1a t/m 5g), EU btw verlegd en voorbelasting automatisch vanuit je facturen.',
+};
+
+const rubrieken = [
+  { code: '1a', label: 'Leveringen/diensten belast met hoog tarief (21%)', note: 'Binnenlandse omzet 21% btw' },
+  { code: '1b', label: 'Leveringen/diensten belast met laag tarief (9%)', note: 'Binnenlandse omzet 9% btw' },
+  { code: '1e', label: 'Leveringen/diensten belast met 0% of niet bij u belast', note: 'O.a. vrijgesteld of verlegd' },
+  {
+    code: '3a / 3b',
+    label: 'Leveringen naar landen buiten (3a) of binnen de EU (3b)',
+    note: '3b wordt ook op de ICP-opgave vermeld',
+  },
+  {
+    code: '4a / 4b',
+    label: 'Leveringen/diensten uit landen buiten (4a) of binnen de EU (4b)',
+    note: 'Bijv. buitenlandse SaaS & cloud-facturen',
+  },
+  { code: '5b', label: 'Voorbelasting', note: 'Aftrekbare btw op zakelijke inkoopfacturen & 4a/4b' },
+];
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    badge="BTW-aangifte · Eenmanszaak"
+    title="Je kwartaal-btw al klaar voordat het kwartaal voorbij is."
+    subtitle="Upload je facturen gedurende het kwartaal. Bob classificeert elke regel in de juiste Belastingdienst-rubriek (1a t/m 5g) en zet de afgeronde cijfers direct voor je klaar."
+    callToAction={{ text: 'Zet mij op de wachtlijst', href: '#wachtlijst' }}
+  />
+
+  <!-- Rubric overview table -->
+  <section class="max-w-4xl mx-auto px-4 sm:px-6 py-10 md:py-14">
+    <div class="mb-6 text-center">
+      <p class="text-sm font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400 mb-2">
+        Overzicht rubrieken
+      </p>
+      <h2 class="text-3xl font-bold tracking-tight text-heading">Precies de indeling van Mijn Belastingdienst</h2>
+      <p class="mt-3 text-muted">
+        Geen losse rapporten die je nog moet omrekenen. Bob rekent met de officiële afrondingsregels van de
+        Belastingdienst.
+      </p>
+    </div>
+
+    <div
+      class="overflow-x-auto rounded-2xl border border-neutral-300 bg-neutral-200/70 dark:border-neutral-800 dark:bg-neutral-900/70"
+    >
+      <table class="w-full text-left text-sm border-collapse">
+        <thead>
+          <tr
+            class="border-b border-neutral-300 dark:border-neutral-800 text-xs uppercase tracking-wider text-neutral-600 dark:text-neutral-400"
+          >
+            <th class="px-5 py-3.5 font-semibold">Rubriek</th>
+            <th class="px-5 py-3.5 font-semibold">Omschrijving</th>
+            <th class="px-5 py-3.5 font-semibold">Wanneer relevant</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-neutral-300/80 dark:divide-neutral-800">
+          {
+            rubrieken.map((r) => (
+              <tr>
+                <td class="px-5 py-3.5 font-mono font-bold text-heading whitespace-nowrap">{r.code}</td>
+                <td class="px-5 py-3.5 text-default font-medium">{r.label}</td>
+                <td class="px-5 py-3.5 text-muted">{r.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <Features
+    tagline="Slimme btw-controles"
+    title="Waar het bij ZZP’ers meestal misgaat — en hoe Bob het voorkomt"
+    items={[
+      {
+        title: 'Buitenlandse SaaS-facturen (4a & 4b)',
+        description:
+          'Cloudhosting, AI-tools of software uit de EU of VS? Bob herkent btw verlegd en boekt zowel de verschuldigde btw als de aftrekbare voorbelasting (5b) correct.',
+        icon: 'tabler:world',
+      },
+      {
+        title: 'Vreemde valuta met officiële ECB-koers',
+        description:
+          'Factuur in USD of GBP? Bob haalt automatisch de ECB-wisselkoers van de factuurdatum op en bewaart zowel het oorspronkelijke bedrag als het eurobedrag.',
+        icon: 'tabler:currency-euro',
+      },
+      {
+        title: 'Kwartalen vergrendelen na indienen',
+        description:
+          'Zodra je een kwartaal als ingediend markeert, slaat Bob de ingediende cijfers op en vergrendelt de periode. Vergeten bonnetjes komen netjes in het volgende open kwartaal.',
+        icon: 'tabler:lock',
+      },
+      {
+        title: 'Zakelijk gebruik & bedrijfsmiddelen (€450)',
+        description:
+          'Deels privégebruik (bijv. telefoon of internet) of een laptop boven €450 excl. btw? Bob past het zakelijk percentage toe en koppelt bedrijfsmiddelen aan je afschrijvingen.',
+        icon: 'tabler:percentage',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div
+        class="absolute inset-0 bg-neutral-300/45 border-y border-neutral-300/80 dark:bg-neutral-900/50 dark:border-neutral-800"
+      >
+      </div>
+    </Fragment>
+  </Features>
+
+  <FAQs
+    tagline="Veelgestelde vragen"
+    title="Vragen over btw-aangifte met Bob"
+    schema
+    items={[
+      {
+        title: 'Dient Bob de btw-aangifte automatisch in bij de Belastingdienst?',
+        description:
+          'In v1 nog niet (geen Digipoort-koppeling). Bob toont de exacte rubrieken 1a t/m 5g in de lay-out van Mijn Belastingdienst zodat je ze in een minuut overneemt en het kwartaal daarna in Bob afsluit.',
+      },
+      {
+        title: 'Hoe zit het met de 7-jarige bewaarplicht?',
+        description:
+          'Alle bevestigde facturen, bonnen en definitieve verkoopfacturen worden versleuteld opgeslagen met checksum (SHA-256) en volledige auditlog, en blijven exporteerbaar voor de wettelijke bewaarplicht van 7 jaar.',
+      },
+      {
+        title: 'Ondersteunt Bob de Kleineondernemersregeling (KOR)?',
+        description:
+          'Ja. Bij omzet onder €20.000 kun je factureren met de juiste KOR-vermelding op je verkoopfacturen.',
+      },
+    ]}
+  />
+
+  <Waitlist
+    id="wachtlijst"
+    tagline="Vroege toegang"
+    title="Volgend kwartaal sneller klaar met je btw?"
+    subtitle="Meld je aan voor de wachtlijst van Bob boekt en test als eerste mee."
+    buttonLabel="Zet mij op de wachtlijst"
+  />
+</Layout>

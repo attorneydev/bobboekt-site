@@ -10,9 +10,18 @@ export interface Props {
 }
 
 const variants = {
-  info: { icon: 'tabler:info-square', classes: 'bg-blue-50 dark:bg-slate-800' },
-  success: { icon: 'tabler:circle-check', classes: 'bg-emerald-50 dark:bg-emerald-950/40' },
-  warning: { icon: 'tabler:alert-triangle', classes: 'bg-amber-50 dark:bg-amber-950/40' },
+  info: {
+    icon: 'tabler:info-square',
+    classes: 'bg-neutral-300/60 border-y border-neutral-300 dark:bg-neutral-900 dark:border-neutral-800',
+  },
+  success: {
+    icon: 'tabler:circle-check',
+    classes: 'bg-neutral-300/60 border-y border-neutral-300 dark:bg-neutral-900 dark:border-neutral-800',
+  },
+  warning: {
+    icon: 'tabler:alert-triangle',
+    classes: 'bg-neutral-300/60 border-y border-neutral-300 dark:bg-neutral-900 dark:border-neutral-800',
+  },
 } as const;
 
 const { variant = 'info' } = Astro.props;

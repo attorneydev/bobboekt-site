@@ -1,7 +1,7 @@
 {
-  "name": "@arthelokyo/astrowind",
-  "version": "1.0.0-beta.66",
-  "description": "AstroWind: A free template using Astro 7 and Tailwind CSS v4. Astro starter theme.",
+  "name": "bobboekt-site",
+  "version": "0.1.0",
+  "description": "bobboekt.nl — Agentic boekhouding voor Nederlandse eenmanszaken (Astro + Tailwind CSS + Cloudflare Pages)",
   "type": "module",
   "private": true,
   "engines": {

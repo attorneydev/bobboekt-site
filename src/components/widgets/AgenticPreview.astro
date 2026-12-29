@@ -1,0 +1,154 @@
+---
+// Monochrome interactive-style UI mockup illustrating Bob's core agentic booking review flow.
+// Pure HTML/CSS/SVG (zero external images, instant load, crisp in both light-gray and dark mode).
+---
+
+<div
+  class="mx-auto max-w-5xl rounded-2xl border border-neutral-300 bg-neutral-200/80 p-3 sm:p-5 shadow-sm dark:border-neutral-800 dark:bg-neutral-900/90"
+  aria-label="Voorbeeld van Bob's agentic boekingsvoorstel"
+>
+  <!-- Window chrome -->
+  <div
+    class="flex items-center justify-between border-b border-neutral-300 pb-3 mb-4 text-xs text-neutral-600 dark:border-neutral-800 dark:text-neutral-400"
+  >
+    <div class="flex items-center gap-2">
+      <span class="h-2.5 w-2.5 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+      <span class="h-2.5 w-2.5 rounded-full bg-neutral-400 dark:bg-neutral-700"></span>
+      <span class="ml-2 font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+        bobboekt.nl / inkoop / beoordelen
+      </span>
+    </div>
+    <span
+      class="rounded-full border border-neutral-400/70 bg-neutral-300/70 px-2.5 py-0.5 text-[11px] font-semibold text-neutral-800 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-200"
+    >
+      AI-voorstel · wacht op bevestiging
+    </span>
+  </div>
+
+  <!-- Split review screen: document left, Bob's agentic proposal right -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-left">
+    <!-- Left: Source invoice document -->
+    <div
+      class="lg:col-span-5 rounded-xl border border-neutral-300 bg-neutral-100/80 p-5 flex flex-col justify-between dark:border-neutral-800 dark:bg-neutral-950/80"
+    >
+      <div>
+        <div class="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400 mb-4">
+          <span class="font-mono">factuur-2026-0418.pdf</span>
+          <span>PDF · 84 KB</span>
+        </div>
+
+        <div class="border-b border-neutral-300/80 dark:border-neutral-800 pb-3 mb-3">
+          <div class="text-sm font-bold text-neutral-900 dark:text-neutral-100">Hetzner Online GmbH</div>
+          <div class="text-xs text-neutral-600 dark:text-neutral-400">Industriestr. 25, Gunzenhausen (DE)</div>
+          <div class="text-xs font-mono text-neutral-500 dark:text-neutral-500 mt-1">USt-IdNr: DE812871812</div>
+        </div>
+
+        <div class="space-y-2 text-xs">
+          <div class="flex justify-between">
+            <span class="text-neutral-600 dark:text-neutral-400">Factuurnummer</span>
+            <span class="font-mono text-neutral-900 dark:text-neutral-200">082000491822</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-neutral-600 dark:text-neutral-400">Factuurdatum</span>
+            <span class="font-mono text-neutral-900 dark:text-neutral-200">14-04-2026</span>
+          </div>
+          <div class="flex justify-between pt-2 border-t border-neutral-300/70 dark:border-neutral-800">
+            <span class="text-neutral-700 dark:text-neutral-300">CX32 Cloud Server (apr)</span>
+            <span class="font-mono font-semibold text-neutral-950 dark:text-neutral-100">€ 14,90</span>
+          </div>
+          <div class="flex justify-between text-neutral-500 dark:text-neutral-400">
+            <span>Reverse charge (EU B2B)</span>
+            <span class="font-mono">€ 0,00</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="mt-5 pt-3 border-t border-neutral-300/80 dark:border-neutral-800 flex items-center justify-between text-xs font-semibold text-neutral-900 dark:text-neutral-100"
+      >
+        <span>Totaal op factuur</span>
+        <span class="font-mono text-sm">€ 14,90</span>
+      </div>
+    </div>
+
+    <!-- Right: Bob's Agentic Proposal -->
+    <div
+      class="lg:col-span-7 rounded-xl border border-neutral-400/70 bg-neutral-200/60 p-5 flex flex-col justify-between dark:border-neutral-700 dark:bg-neutral-950"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2">
+            <span
+              class="inline-flex h-6 w-6 items-center justify-center rounded-md bg-neutral-950 text-[11px] font-extrabold text-neutral-100 dark:bg-neutral-200 dark:text-neutral-950"
+            >
+              B
+            </span>
+            <span class="text-sm font-bold text-neutral-950 dark:text-neutral-100">Bob’s boekingsvoorstel</span>
+          </div>
+          <span class="text-[11px] font-mono text-neutral-600 dark:text-neutral-400">Kwartaal 2026-Q2</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div
+            class="rounded-lg border border-neutral-300 bg-neutral-100/70 p-3 dark:border-neutral-800 dark:bg-neutral-900"
+          >
+            <div class="text-neutral-500 dark:text-neutral-400 mb-0.5">Relatie (herkend via btw-id)</div>
+            <div class="font-semibold text-neutral-950 dark:text-neutral-100">Hetzner Online GmbH</div>
+            <div class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+              DE812871812 · bestaand contact
+            </div>
+          </div>
+
+          <div
+            class="rounded-lg border border-neutral-300 bg-neutral-100/70 p-3 dark:border-neutral-800 dark:bg-neutral-900"
+          >
+            <div class="text-neutral-500 dark:text-neutral-400 mb-0.5">Categorie</div>
+            <div class="font-semibold text-neutral-950 dark:text-neutral-100">Hosting &amp; software</div>
+            <div class="text-[11px] text-neutral-600 dark:text-neutral-400">100% zakelijk · kosten</div>
+          </div>
+
+          <div
+            class="rounded-lg border border-neutral-300 bg-neutral-100/70 p-3 dark:border-neutral-800 dark:bg-neutral-900"
+          >
+            <div class="text-neutral-500 dark:text-neutral-400 mb-0.5">BTW-rubriek</div>
+            <div class="font-semibold text-neutral-950 dark:text-neutral-100">4b · EU-diensten (verlegd)</div>
+            <div class="font-mono text-[11px] text-neutral-600 dark:text-neutral-400">
+              € 3,13 verschuldigd / € 3,13 voorbelasting (5b)
+            </div>
+          </div>
+
+          <div
+            class="rounded-lg border border-neutral-300 bg-neutral-100/70 p-3 dark:border-neutral-800 dark:bg-neutral-900"
+          >
+            <div class="text-neutral-500 dark:text-neutral-400 mb-0.5">Boekhoudcontroles</div>
+            <div class="font-semibold text-neutral-950 dark:text-neutral-100">Alle regels akkoord</div>
+            <div class="text-[11px] text-neutral-600 dark:text-neutral-400">
+              Geen bedrijfsmiddel (&lt; €450) · Q2 open
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="mt-5 pt-4 border-t border-neutral-300 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-3"
+      >
+        <span class="text-xs text-neutral-600 dark:text-neutral-400">
+          AI doet het voorstel — niets wordt opgeslagen zonder jouw bevestiging.
+        </span>
+        <div class="flex items-center gap-2">
+          <span
+            class="rounded-full border border-neutral-400 px-3.5 py-1.5 text-xs font-medium text-neutral-800 dark:border-neutral-700 dark:text-neutral-300"
+          >
+            Aanpassen
+          </span>
+          <span
+            class="rounded-full bg-neutral-950 px-4 py-1.5 text-xs font-semibold text-neutral-100 dark:bg-neutral-200 dark:text-neutral-950"
+          >
+            Bevestigen &amp; boeken
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -29,11 +29,11 @@
   --popover-foreground: var(--aw-color-text-default);
 
   --primary: var(--aw-color-primary);
-  --primary-foreground: #fff;
+  --primary-foreground: #ececec;
   --secondary: var(--aw-color-secondary);
-  --secondary-foreground: #fff;
+  --secondary-foreground: #ececec;
   --accent: var(--aw-color-accent);
-  --accent-foreground: #fff;
+  --accent-foreground: #ececec;
 
   --muted: color-mix(in oklab, var(--aw-color-text-default) 6%, var(--aw-color-bg-page));
   --muted-foreground: var(--aw-color-text-muted);
@@ -56,11 +56,18 @@
   --sidebar: var(--aw-color-bg-page);
   --sidebar-foreground: var(--aw-color-text-default);
   --sidebar-primary: var(--aw-color-primary);
-  --sidebar-primary-foreground: #fff;
+  --sidebar-primary-foreground: #ececec;
   --sidebar-accent: color-mix(in oklab, var(--aw-color-text-default) 6%, var(--aw-color-bg-page));
   --sidebar-accent-foreground: var(--aw-color-text-default);
   --sidebar-border: color-mix(in oklab, var(--aw-color-text-default) 15%, var(--aw-color-bg-page));
   --sidebar-ring: var(--aw-color-primary);
+}
+
+.dark {
+  --primary-foreground: #09090b;
+  --secondary-foreground: #09090b;
+  --accent-foreground: #09090b;
+  --sidebar-primary-foreground: #09090b;
 }
 
 /*

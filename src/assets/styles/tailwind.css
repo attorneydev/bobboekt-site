@@ -55,11 +55,11 @@
 }
 
 @utility btn {
-  @apply inline-flex items-center justify-center rounded-full border-gray-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-blue-500 focus:ring-offset-blue-200 focus:ring-2 focus:ring-offset-2 hover:bg-gray-100 hover:border-gray-600 dark:text-slate-300 dark:border-slate-500 dark:hover:bg-slate-800 dark:hover:border-slate-800 cursor-pointer;
+  @apply inline-flex items-center justify-center rounded-full border-neutral-400 border bg-transparent font-medium text-center text-base text-page leading-snug transition py-3.5 px-6 md:px-8 ease-in duration-200 focus:ring-neutral-500 focus:ring-offset-neutral-200 focus:ring-2 focus:ring-offset-2 hover:bg-neutral-300/70 hover:border-neutral-600 dark:text-neutral-200 dark:border-neutral-700 dark:hover:bg-neutral-800 dark:hover:border-neutral-500 dark:focus:ring-neutral-400 dark:focus:ring-offset-neutral-950 cursor-pointer;
 }
 
 @utility btn-primary {
-  @apply btn font-semibold bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white dark:text-white dark:bg-primary dark:border-primary dark:hover:border-secondary dark:hover:bg-secondary;
+  @apply btn font-semibold bg-neutral-950 text-neutral-100 border-neutral-950 hover:bg-neutral-800 hover:border-neutral-800 hover:text-neutral-100 dark:text-neutral-950 dark:bg-neutral-200 dark:border-neutral-200 dark:hover:border-neutral-300 dark:hover:bg-neutral-300 dark:hover:text-neutral-950;
 }
 
 @utility btn-secondary {
@@ -67,7 +67,7 @@
 }
 
 @utility btn-tertiary {
-  @apply btn border-none shadow-none text-muted hover:text-gray-900 dark:text-gray-400 dark:hover:text-white;
+  @apply btn border-none shadow-none text-muted hover:text-neutral-950 dark:text-neutral-400 dark:hover:text-neutral-100;
 }
 
 /* Sticky header: solid page background on phones, translucent page background with blur on desktop. */

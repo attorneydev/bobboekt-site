@@ -1,7 +1,7 @@
 ---
 // Font family is provided by Astro's native Fonts API (see `fonts` in
 // astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
-// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
+// Monochrome matte black & light gray palette (no pure white).
 ---
 
 <style is:inline>
@@ -10,19 +10,22 @@
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-inter);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(17 17 17);
+    --aw-color-secondary: rgb(68 68 68);
+    --aw-color-accent: rgb(115 115 115);
+    --aw-color-link: rgb(17 17 17);
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
-    --aw-color-bg-page: rgb(255 255 255);
+    --aw-color-text-heading: rgb(12 12 12);
+    --aw-color-text-default: rgb(28 28 28);
+    --aw-color-text-muted: rgb(89 89 89);
+    --aw-color-bg-page: rgb(236 236 236);
+    --aw-color-bg-surface: rgb(224 224 224);
 
-    --aw-color-bg-page-dark: rgb(8 9 10);
+    --aw-color-bg-page-dark: rgb(13 13 15);
 
     ::selection {
-      background-color: lavender;
+      background-color: rgb(23 23 23);
+      color: rgb(236 236 236);
     }
   }
 
@@ -31,18 +34,20 @@
     --aw-font-serif: var(--font-inter);
     --aw-font-heading: var(--font-inter);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-primary: rgb(212 212 212);
+    --aw-color-secondary: rgb(163 163 163);
+    --aw-color-accent: rgb(120 120 120);
+    --aw-color-link: rgb(229 229 229);
 
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
+    --aw-color-text-heading: rgb(229 229 229);
+    --aw-color-text-default: rgb(204 204 204);
+    --aw-color-text-muted: rgb(142 142 142);
+    --aw-color-bg-page: rgb(13 13 15);
+    --aw-color-bg-surface: rgb(22 22 24);
 
     ::selection {
-      background-color: black;
-      color: snow;
+      background-color: rgb(212 212 212);
+      color: rgb(13 13 15);
     }
   }
 </style>

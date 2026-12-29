@@ -1,0 +1,168 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import HeroText from '~/components/widgets/HeroText.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
+import Features from '~/components/widgets/Features.astro';
+import FAQs from '~/components/widgets/FAQs.astro';
+import Waitlist from '~/components/widgets/Waitlist.astro';
+
+const metadata = {
+  title: 'Moneybird alternatief voor ZZP & eenmanszaak',
+  description:
+    'Op zoek naar een modern, agentic Moneybird alternatief voor je Nederlandse eenmanszaak? Vergelijk Bob boekt eerlijk met traditionele boekhoudpakketten en Excel.',
+};
+---
+
+<Layout metadata={metadata}>
+  <HeroText
+    badge="Vergelijking · Nederlandse eenmanszaak"
+    title="Een agentic Moneybird alternatief voor ZZP’ers."
+    subtitle="Veel eenmanszaken willen geen ingewikkeld boekhoudpakket vol losse instellingen, maar gewoon hun bonnetjes en facturen kwijt kunnen terwijl de btw-cijfers kloppen."
+    callToAction={{ text: 'Zet mij op de wachtlijst', href: '#wachtlijst' }}
+    callToAction2={{ text: 'Bekijk de vergelijking', href: '#vergelijking' }}
+  />
+
+  <Comparison
+    id="vergelijking"
+    mode="versus"
+    tagline="Eerlijke vergelijking"
+    title="Bob boekt vs. traditionele boekhouding"
+    subtitle="We zeggen eerlijk waar Bob sterker is — én wat in v1 bewust nog niet is ingebouwd."
+    firstColumnLabel="Onderdeel"
+    columns={[
+      { title: 'Bob boekt', subtitle: 'Agentic (v1 bèta)', highlight: true },
+      { title: 'Traditioneel pakket', subtitle: 'o.a. Moneybird' },
+      { title: 'Excel / mappen', subtitle: 'Handmatig' },
+    ]}
+    rows={[
+      {
+        group: 'Dagelijks boeken',
+        label: 'Agentic AI-boekingsvoorstel uit PDF/foto',
+        description: 'Leverancier, regels, btw-code, valuta & categorie automatisch voorgesteld',
+        values: [true, 'Deels (OCR / regels)', false],
+      },
+      {
+        group: 'Dagelijks boeken',
+        label: 'Beoordelen naast het originele document',
+        description: 'Document links, voorstel rechts — pas opslaan na bevestiging',
+        values: [true, true, false],
+      },
+      {
+        group: 'Dagelijks boeken',
+        label: 'Automatische ECB-wisselkoers bij vreemde valuta',
+        values: [true, 'Beperkt / handmatig', false],
+      },
+      {
+        group: 'Dagelijks boeken',
+        label: 'EU btw verlegd (4b / 3b) automatisch herkend',
+        values: [true, 'Handmatige instelling', false],
+      },
+      {
+        group: 'Factureren & btw',
+        label: 'Verkoopfacturen, offertes & creditnota’s (PDF)',
+        values: [true, true, 'Handmatig'],
+      },
+      {
+        group: 'Factureren & btw',
+        label: 'Automatische factuurvereisten-check (KvK, btw-id, KOR)',
+        values: [true, 'Deels', false],
+      },
+      {
+        group: 'Factureren & btw',
+        label: 'BTW-overzicht exact in Mijn Belastingdienst rubrieken (1a–5g)',
+        values: [true, true, 'Zelf optellen'],
+      },
+      {
+        group: 'Factureren & btw',
+        label: 'Bedrijfsmiddelen (≥ €450), afschrijving & KIA',
+        values: [true, 'Handmatig aanmaken', false],
+      },
+      {
+        group: 'Eerlijk over v1',
+        label: 'Automatische bankkoppeling',
+        description: 'Staat op de roadmap na v1',
+        values: ['Na v1', true, false],
+      },
+      {
+        group: 'Eerlijk over v1',
+        label: 'Direct indienen via Digipoort',
+        description: 'In v1 neem je de berekende rubrieken over in Mijn Belastingdienst',
+        values: ['Na v1', true, false],
+      },
+      {
+        group: 'Privacy & controle',
+        label: 'Geïsoleerde database per onderneming (EU)',
+        values: [true, 'Gedeelde SaaS-DB', 'Lokaal'],
+      },
+    ]}
+  />
+
+  <Features
+    tagline="Waarom overstappen?"
+    title="Gebouwd vanuit frustratie met handmatig inkloppen"
+    items={[
+      {
+        title: 'Agentic in plaats van klikwerk',
+        description:
+          'Geen tientallen menu’s voor grootboekrekeningen en btw-regels. Bob leest je document en zet direct een compleet voorstel klaar.',
+        icon: 'tabler:sparkles',
+      },
+      {
+        title: 'Alleen voor Nederlandse eenmanszaken',
+        description:
+          'Omdat Bob zich 100% richt op één rechtsvorm en één belastingstelsel, zit de hele interface niet vol met BV- of mkb-opties die je nooit gebruikt.',
+        icon: 'tabler:focus-2',
+      },
+      {
+        title: 'Geen dubbele contacten meer',
+        description:
+          'Leveranciers en klanten worden eenduidig herkend op btw-nummer en KvK-nummer — ook als een factuur net iets anders gespeld is.',
+        icon: 'tabler:users',
+      },
+      {
+        title: 'Waterdichte boekhoudregels',
+        description:
+          'Gesloten btw-kwartalen worden vergrendeld, verkoopfacturen zijn gapless genummerd en niets kan per ongeluk verdwijnen.',
+        icon: 'tabler:shield-check',
+      },
+    ]}
+  >
+    <Fragment slot="bg">
+      <div
+        class="absolute inset-0 bg-neutral-300/45 border-y border-neutral-300/80 dark:bg-neutral-900/50 dark:border-neutral-800"
+      >
+      </div>
+    </Fragment>
+  </Features>
+
+  <FAQs
+    tagline="Overstappen"
+    title="Veelgestelde vragen over overstappen van Moneybird"
+    schema
+    items={[
+      {
+        title: 'Kan ik mijn administratie uit Moneybird importeren?',
+        description:
+          'In v1 starten nieuwe gebruikers met een schone administratie (bijvoorbeeld bij aanvang van een nieuw kwartaal of boekjaar). Een gecontroleerde Moneybird-import staat direct op de planning daarna.',
+      },
+      {
+        title: 'Waarom heeft v1 nog geen bankkoppeling?',
+        description:
+          'We bouwen eerst de boekhoudkern en de agentic factuurverwerking foutloos — zodat elke btw-rubriek, afschrijving en factuur 100% klopt. Daarna voegen we bankkoppelingen en directe verzending toe.',
+      },
+      {
+        title: 'Is Bob geschikt als ik ook een BV heb?',
+        description:
+          'Op dit moment niet. Bob is bewust gebouwd voor Nederlandse eenmanszaken (ZZP) zodat alle regels voor btw, KOR, bedrijfsmiddelen en KIA precies kloppen.',
+      },
+    ]}
+  />
+
+  <Waitlist
+    id="wachtlijst"
+    tagline="Vroege toegang"
+    title="Benieuwd naar een simpeler alternatief?"
+    subtitle="Laat je e-mailadres achter voor vroege toegang tot Bob boekt. Selecteer gerust dat je nu Moneybird gebruikt."
+    buttonLabel="Zet mij op de wachtlijst"
+  />
+</Layout>

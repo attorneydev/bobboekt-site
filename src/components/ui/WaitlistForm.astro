@@ -1,0 +1,161 @@
+---
+export interface Props {
+  compact?: boolean;
+  buttonLabel?: string;
+  showToolSelector?: boolean;
+  formId?: string;
+}
+
+const {
+  compact = false,
+  buttonLabel = 'Zet mij op de wachtlijst',
+  showToolSelector = !compact,
+  formId = `waitlist-${Math.random().toString(36).slice(2, 8)}`,
+} = Astro.props;
+
+const tools = [
+  'Moneybird',
+  'e-Boekhouden',
+  'Jortt',
+  'Excel / spreadsheets',
+  'Boekhouder',
+  'Nog niets (net gestart)',
+  'Anders',
+];
+---
+
+<form data-waitlist-form id={formId} class={compact ? 'w-full max-w-xl mx-auto' : 'w-full max-w-lg mx-auto'} novalidate>
+  <!-- Honeypot field for spam bots -->
+  <div class="hidden" aria-hidden="true">
+    <label for={`${formId}-website`}>Website</label>
+    <input id={`${formId}-website`} name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+
+  {
+    showToolSelector && (
+      <fieldset class="mb-5 text-left">
+        <legend class="block text-xs font-semibold uppercase tracking-widest text-neutral-600 dark:text-neutral-400 mb-2.5">
+          Wat gebruik je nu voor je boekhouding?{' '}
+          <span class="font-normal normal-case tracking-normal">(optioneel)</span>
+        </legend>
+        <div class="flex flex-wrap gap-2">
+          {tools.map((tool) => (
+            <label class="cursor-pointer">
+              <input type="radio" name="current_tool" value={tool} class="peer sr-only" />
+              <span class="inline-block rounded-full border border-neutral-400/70 bg-neutral-200/70 px-3 py-1.5 text-xs font-medium text-neutral-800 transition hover:border-neutral-700 peer-checked:border-neutral-950 peer-checked:bg-neutral-950 peer-checked:text-neutral-100 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:border-neutral-500 dark:peer-checked:border-neutral-200 dark:peer-checked:bg-neutral-200 dark:peer-checked:text-neutral-950">
+                {tool}
+              </span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+    )
+  }
+
+  <div class="flex flex-col sm:flex-row gap-3">
+    <label for={`${formId}-email`} class="sr-only">E-mailadres</label>
+    <input
+      id={`${formId}-email`}
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder="naam@jouwbedrijf.nl"
+      class="flex-1 rounded-full border border-neutral-400 bg-neutral-100/80 px-5 py-3.5 text-base text-neutral-950 placeholder:text-neutral-500 focus:border-neutral-950 focus:outline-none focus:ring-2 focus:ring-neutral-900/20 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus:border-neutral-300 dark:focus:ring-neutral-300/20"
+    />
+    <button
+      type="submit"
+      data-waitlist-submit
+      class="btn-primary shrink-0 whitespace-nowrap disabled:opacity-60 disabled:cursor-not-allowed"
+    >
+      {buttonLabel}
+    </button>
+  </div>
+
+  <p
+    data-waitlist-status
+    role="status"
+    aria-live="polite"
+    class="mt-3 min-h-[1.25rem] text-sm font-medium text-neutral-700 dark:text-neutral-300 text-center"
+  >
+  </p>
+
+  <p class="mt-1 text-xs text-neutral-600 dark:text-neutral-500 text-center">
+    Alleen een bericht zodra Bob opent voor vroege toegang. Geen spam.{' '}
+    <a href="/privacy" class="underline hover:text-neutral-950 dark:hover:text-neutral-200">Privacyverklaring</a>.
+  </p>
+</form>
+
+<script>
+  function initWaitlistForms() {
+    document.querySelectorAll<HTMLFormElement>('form[data-waitlist-form]').forEach((form) => {
+      if (form.dataset.bound === 'true') return;
+      form.dataset.bound = 'true';
+
+      const submitBtn = form.querySelector<HTMLButtonElement>('[data-waitlist-submit]');
+      const statusEl = form.querySelector<HTMLElement>('[data-waitlist-status]');
+      const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+      const defaultLabel = submitBtn?.textContent?.trim() || 'Aanmelden';
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!emailInput || !submitBtn || !statusEl) return;
+
+        const email = emailInput.value.trim();
+        if (!email || !emailInput.checkValidity()) {
+          statusEl.textContent = 'Vul een geldig e-mailadres in.';
+          emailInput.focus();
+          return;
+        }
+
+        const checkedTool = form.querySelector<HTMLInputElement>('input[name="current_tool"]:checked')?.value ?? null;
+        const honeypot = form.querySelector<HTMLInputElement>('input[name="website"]')?.value ?? '';
+        const params = new URLSearchParams(window.location.search);
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Bezig…';
+        statusEl.textContent = '';
+
+        try {
+          const response = await fetch('/api/waitlist', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              email,
+              current_tool: checkedTool,
+              website: honeypot,
+              source_page: window.location.pathname,
+              utm_source: params.get('utm_source'),
+              utm_medium: params.get('utm_medium'),
+              utm_campaign: params.get('utm_campaign'),
+              referrer: document.referrer || null,
+            }),
+          });
+
+          const data = (await response.json().catch(() => ({}))) as {
+            ok?: boolean;
+            alreadyRegistered?: boolean;
+            error?: string;
+          };
+
+          if (response.ok && data.ok) {
+            statusEl.textContent = data.alreadyRegistered
+              ? 'Je stond al op de wachtlijst — we laten van ons horen zodra we live gaan.'
+              : 'Je staat op de wachtlijst! We mailen je zodra vroege toegang opengaat.';
+            emailInput.value = '';
+          } else {
+            statusEl.textContent = data.error || 'Er ging iets mis. Probeer het later opnieuw.';
+          }
+        } catch {
+          statusEl.textContent = 'Verbinding mislukt. Controleer je internet en probeer het opnieuw.';
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.textContent = defaultLabel;
+        }
+      });
+    });
+  }
+
+  initWaitlistForms();
+  document.addEventListener('astro:page-load', initWaitlistForms);
+</script>
