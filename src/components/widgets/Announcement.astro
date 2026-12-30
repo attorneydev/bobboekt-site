@@ -13,13 +13,13 @@ const { lang = 'nl' } = Astro.props;
 const defaults =
   lang === 'en'
     ? {
-        badge: 'EARLY ACCESS',
-        text: `${BOB_MARK_ON_DARK_HTML} is in development for Dutch sole proprietors (eenmanszaken). Join the waitlist →`,
+        badge: 'LAUNCHING SOON',
+        text: `${BOB_MARK_ON_DARK_HTML} is opening soon for Dutch sole proprietors. Join the waitlist for first access →`,
         href: '/en#waitlist',
       }
     : {
-        badge: 'VROEGE TOEGANG',
-        text: `${BOB_MARK_ON_DARK_HTML} is in ontwikkeling voor Nederlandse eenmanszaken. Meld je aan voor de wachtlijst →`,
+        badge: 'BINNENKORT OPEN',
+        text: `${BOB_MARK_ON_DARK_HTML} gaat binnenkort open voor eenmanszaken. Meld je aan voor de wachtlijst en krijg als eerste toegang →`,
         href: '/#wachtlijst',
       };
 
@@ -27,7 +27,7 @@ const { badge = defaults.badge, text = defaults.text, href = defaults.href } = A
 ---
 
 <div
-  class="text-sm bg-neutral-950 text-neutral-300 border-b border-neutral-800 hidden lg:flex items-center justify-center gap-2.5 overflow-hidden px-4 py-2 relative text-ellipsis whitespace-nowrap"
+  class="text-xs sm:text-sm bg-neutral-950 text-neutral-300 border-b border-neutral-800 flex items-center justify-center gap-2 sm:gap-2.5 overflow-hidden px-3 sm:px-4 py-2 relative text-center"
 >
   {
     badge && (
